@@ -1,0 +1,260 @@
+<title>Arah Desain Landing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Halaman pembanding: empat arah layout, masing-masing dalam bingkai pratinjau. Tampilan terang saja (sengaja). */
+:root {
+    --page: #eef0f2; --fg: #16181c; --muted: #5d636e; --line: #d5d9de; --card: #ffffff;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+ul, ol { list-style: none; }
+.page { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 80px; }
+.intro h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.intro p { margin-top: 10px; color: var(--muted); max-width: 64ch; }
+.toc { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 500; color: var(--fg); }
+.toc a:hover { border-color: var(--fg); }
+.dir { margin-top: 64px; }
+.dir-head { display: grid; grid-template-columns: 1fr; gap: 6px 32px; margin-bottom: 18px; }
+.dir-head h2 { font-size: 24px; letter-spacing: -0.015em; display: flex; gap: 12px; align-items: baseline; }
+.dir-head h2 span { font-size: 14px; font-weight: 700; color: var(--card); background: var(--fg); border-radius: 6px; padding: 2px 9px; }
+.dir-head p { color: var(--muted); font-size: 15px; }
+.dir-head p b { color: var(--fg); font-weight: 600; }
+.frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); background: var(--card); }
+.frame > * { min-width: 0; }
+.wrapx { padding-left: 20px; padding-right: 20px; }
+@media (min-width: 900px) { .dir-head { grid-template-columns: 1fr 1.3fr; } .wrapx { padding-left: 48px; padding-right: 48px; } }
+
+/* ---------- A · Produk di depan ---------- */
+.dA { --a: #e8590c; --ink: #111418; --mut: #5b616b; --bg: #ffffff; --soft: #f5f6f8; --ln: #e4e7eb; font-family: "Plus Jakarta Sans", var(--sans); color: var(--ink); background: var(--bg); }
+.dA nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--ln); }
+.dA .logo { font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.dA .logo i { width: 22px; height: 22px; border-radius: 6px; background: var(--a); }
+.dA .links { display: none; gap: 22px; font-size: 14px; color: var(--mut); }
+.dA .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; }
+.dA .btn.p { background: var(--a); color: #fff; }
+.dA .btn.s { border: 1.5px solid var(--ln); color: var(--ink); }
+.dA .btn.sm { min-height: 38px; padding: 0 14px; font-size: 13px; }
+.dA .hero { display: grid; grid-template-columns: 1fr; gap: 36px; padding-block: 44px; align-items: center; }
+.dA .hero > * { min-width: 0; }
+.dA .ey { font-size: 13px; font-weight: 700; color: var(--a); }
+.dA h3.h { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; margin-top: 10px; text-wrap: balance; }
+.dA .lead { margin-top: 14px; color: var(--mut); font-size: 17px; max-width: 46ch; }
+.dA .cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.dA .note { margin-top: 12px; font-size: 13px; color: var(--mut); }
+.dA .app { background: var(--soft); border: 1px solid var(--ln); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.dA .app .top { display: flex; justify-content: space-between; font-size: 12px; color: var(--mut); }
+.dA .app table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dA .app td { padding: 9px 12px; border-bottom: 1px solid var(--ln); }
+.dA .app td:last-child { text-align: right; }
+.dA .app .sum { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: #fff; border-radius: 10px; padding: 12px 14px; }
+.dA .app .sum b { font-size: 22px; letter-spacing: -0.02em; }
+.dA .app .side { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dA .app .side div { background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--mut); }
+.dA .app .side b { display: block; font-size: 17px; color: var(--ink); }
+.dA .row { display: grid; grid-template-columns: 1fr; gap: 24px; padding-block: 36px; border-top: 1px solid var(--ln); align-items: center; }
+.dA .row > * { min-width: 0; }
+.dA .row h4 { font-size: 24px; letter-spacing: -0.02em; line-height: 1.15; font-weight: 800; }
+.dA .row p { margin-top: 8px; color: var(--mut); }
+.dA .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dA .chips span { background: var(--soft); border: 1px solid var(--ln); border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; }
+.dA .chips span + span::before { content: "→ "; color: var(--a); }
+.dA .price { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; background: var(--ink); color: #fff; padding-block: 28px; }
+.dA .price b { font-size: 34px; letter-spacing: -0.03em; }
+.dA .price span { color: #aab0ba; font-size: 14px; }
+@media (min-width: 900px) { .dA .links { display: flex; } .dA .hero { grid-template-columns: 1fr 1.1fr; padding-block: 64px; } .dA .row { grid-template-columns: 1fr 1fr; } .dA .row.flip > :first-child { order: 2; } .dA .app { grid-template-columns: 1.5fr 1fr; } .dA .app .top, .dA .app .sum { grid-column: 1 / 2; } .dA .app .side { grid-column: 2; grid-row: 1 / span 3; grid-template-columns: 1fr; align-content: start; } }
+
+/* ---------- B · Bento ---------- */
+.dB { --a: #e8590c; --ink: #0f1115; --mut: #626873; --bg: #f3f4f6; --t: #ffffff; font-family: var(--sans); color: var(--ink); background: var(--bg); padding-bottom: 28px; }
+.dB nav { display: flex; justify-content: space-between; align-items: center; padding-block: 16px; }
+.dB .logo { font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.dB .logo i { width: 20px; height: 20px; border-radius: 50%; background: var(--a); }
+.dB .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; background: var(--ink); color: #fff; }
+.dB .btn.o { background: var(--a); }
+.dB .hero { text-align: center; padding-block: 36px 28px; }
+.dB .hero h3 { font-size: clamp(30px, 4.8vw, 52px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; max-width: 18ch; margin: 0 auto; text-wrap: balance; }
+.dB .hero p { margin: 12px auto 0; color: var(--mut); max-width: 50ch; }
+.dB .hero .cta { margin-top: 20px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.dB .bento { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.dB .t { background: var(--t); border-radius: 20px; padding: 20px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.dB .t small { font-size: 12px; font-weight: 600; color: var(--mut); }
+.dB .t h4 { font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; }
+.dB .t p { font-size: 14px; color: var(--mut); }
+.dB .t.dark { background: var(--ink); color: #fff; }
+.dB .t.dark p, .dB .t.dark small { color: #a3a9b4; }
+.dB .t.acc { background: var(--a); color: #fff; }
+.dB .t.acc p, .dB .t.acc small { color: #ffe3d3; }
+.dB .big { font-size: 48px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.dB .cart { margin-top: 8px; display: grid; gap: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dB .cart div { display: flex; justify-content: space-between; background: var(--bg); border-radius: 10px; padding: 8px 10px; }
+.dB .bar { margin-top: 10px; display: flex; height: 34px; border-radius: 10px; overflow: hidden; font-size: 12px; font-weight: 600; }
+.dB .bar span { display: grid; place-items: center; }
+.dB .roles { margin-top: 6px; display: grid; gap: 5px; font-size: 13px; }
+.dB .roles span { background: var(--bg); border-radius: 8px; padding: 6px 10px; }
+@media (min-width: 760px) { .dB .bento { grid-template-columns: repeat(4, 1fr); } .dB .w2 { grid-column: span 2; } .dB .h2 { grid-row: span 2; } }
+
+/* ---------- C · Surat penjualan ---------- */
+.dC { --ink: #1c1a17; --mut: #5f5a52; --hl: #ffe58f; --a: #c2410c; --bg: #ffffff; --ln: #e7e2da; font-family: var(--sans); color: var(--ink); background: var(--bg); }
+.dC nav { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--ln); font-size: 14px; }
+.dC nav b { font-family: "Newsreader", Georgia, serif; font-size: 20px; font-weight: 600; }
+.dC .col { max-width: 640px; margin: 0 auto; padding-block: 44px 40px; }
+.dC .kick { font-size: 13px; font-weight: 600; color: var(--a); }
+.dC h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.015em; margin-top: 10px; text-wrap: balance; }
+.dC h4 { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15; margin-top: 36px; text-wrap: balance; }
+.dC p { margin-top: 14px; font-size: 18px; line-height: 1.65; color: var(--mut); }
+.dC p b { color: var(--ink); }
+.dC mark { background: linear-gradient(transparent 55%, var(--hl) 55%); color: var(--ink); font-weight: 600; }
+.dC .btn { display: flex; justify-content: center; align-items: center; min-height: 54px; margin-top: 24px; border-radius: 12px; background: #25d366; color: #072611; font-weight: 700; text-decoration: none; font-size: 16px; }
+.dC .small { font-size: 13px; text-align: center; color: var(--mut); margin-top: 8px; }
+.dC .list { margin-top: 16px; display: grid; gap: 10px; }
+.dC .list li { font-size: 17px; padding-left: 28px; position: relative; color: var(--mut); }
+.dC .list li::before { content: "✕"; position: absolute; left: 0; color: var(--a); font-weight: 700; }
+.dC .list b { color: var(--ink); }
+.dC blockquote { margin-top: 28px; padding: 20px 22px; background: #faf7f1; border-left: 4px solid var(--a); font-family: "Newsreader", Georgia, serif; font-size: 22px; line-height: 1.35; }
+.dC .receipt { margin: 28px auto 0; max-width: 300px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; background: #fbfaf6; border: 1px dashed #c9c2b5; padding: 16px 18px; color: #2b2925; }
+.dC .receipt div { display: flex; justify-content: space-between; gap: 10px; }
+.dC .receipt hr { border: 0; border-top: 1px dashed #b5ae9f; margin: 8px 0; }
+.dC .receipt figcaption { margin-top: 8px; font-family: var(--sans); font-size: 12px; color: var(--mut); text-align: center; }
+
+/* ---------- D · Promo tebal ---------- */
+.dD { --a: #ff5a1f; --y: #ffd43b; --ink: #141414; --cream: #fff8ec; font-family: "Bricolage Grotesque", var(--sans); color: var(--ink); background: var(--cream); }
+.dD nav { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; background: var(--ink); color: #fff; }
+.dD nav b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.dD nav b i { font-style: normal; color: var(--a); }
+.dD .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); background: var(--y); color: var(--ink); font-weight: 800; font-size: 16px; text-decoration: none; font-family: "Bricolage Grotesque", var(--sans); }
+.dD .btn.sm { min-height: 36px; padding: 0 12px; font-size: 13px; box-shadow: 2px 2px 0 var(--y); border-color: var(--y); background: var(--ink); color: var(--y); }
+.dD .hero { background: var(--a); color: var(--ink); padding-block: 40px 48px; position: relative; overflow: hidden; }
+.dD .hero h3 { font-size: clamp(40px, 7.5vw, 84px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 800; max-width: 14ch; text-wrap: balance; }
+.dD .hero p { margin-top: 16px; font-family: var(--sans); font-size: 17px; max-width: 46ch; font-weight: 500; }
+.dD .hero .cta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dD .sticker { display: inline-grid; place-items: center; text-align: center; width: 120px; height: 120px; border-radius: 50%; background: var(--y); border: 2.5px solid var(--ink); font-weight: 800; font-size: 15px; line-height: 1.05; transform: rotate(-10deg); margin-top: 24px; }
+.dD .sticker b { display: block; font-size: 26px; letter-spacing: -0.03em; }
+.dD .vs { display: grid; grid-template-columns: 1fr; gap: 12px; padding-block: 36px; }
+.dD .vs > div { border: 2.5px solid var(--ink); border-radius: 16px; padding: 18px; background: #fff; box-shadow: 5px 5px 0 var(--ink); min-width: 0; }
+.dD .vs h4 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.dD .vs li { font-family: var(--sans); font-size: 15px; padding: 7px 0; border-bottom: 1.5px dashed #d6cdbd; }
+.dD .vs li:last-child { border-bottom: 0; }
+.dD .vs .old li { text-decoration: line-through; color: #8a8173; }
+.dD .vs .new { background: var(--y); }
+.dD .tag { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-block: 24px; background: var(--ink); color: #fff; }
+.dD .tag b { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--y); }
+.dD .tag span { font-family: var(--sans); color: #d9d2c4; font-size: 14px; }
+@media (min-width: 760px) { .dD .vs { grid-template-columns: 1fr 1fr; } .dD .sticker { position: absolute; right: 48px; top: 40px; margin: 0; width: 150px; height: 150px; } .dD .sticker b { font-size: 32px; } }
+</style>
+
+<div class="page">
+    <header class="intro">
+        <h1>Pilih arah layout landing produk</h1>
+        <p>Empat arah yang berbeda dari dasarnya, bukan cuma beda warna. Semua memakai isi ExaPOS supaya mudah dibandingkan. Arah yang dipilih nanti diterapkan ke Exa Commerce, ExaPOS, dan Exa Media dengan warna masing-masing.</p>
+        <nav class="toc" aria-label="Arah desain"><a href="#a">A · Produk di depan</a><a href="#b">B · Bento</a><a href="#c">C · Surat penjualan</a><a href="#d">D · Promo tebal</a></nav>
+    </header>
+
+    <!-- A -->
+    <section class="dir" id="a">
+        <div class="dir-head">
+            <h2><span>A</span>Produk di depan</h2>
+            <p>Hero dua kolom: kiri janji, kanan tampilan aplikasi. Fitur disusun zig-zag teks dan potongan layar. <b>Cocok kalau</b> kita mau terlihat seperti produk software yang serius. Paling kuat untuk ExaPOS, cukup kuat untuk Exa Commerce (diganti screenshot website klien).</p>
+        </div>
+        <div class="frame dA">
+            <nav class="wrapx"><span class="logo"><i></i>ExaPOS</span><span class="links"><span>Fitur</span><span>Harga</span><span>Demo</span></span><a class="btn p sm" href="#a">Pakai sekarang</a></nav>
+            <div class="hero wrapx">
+                <div>
+                    <p class="ey">Aplikasi kasir + pembukuan</p>
+                    <h3 class="h">Jualan di kasir, pembukuan beres sendiri.</h3>
+                    <p class="lead">Setiap barang yang laku langsung mengurangi stok, masuk catatan kas, dan jadi laporan untung-rugi toko Anda.</p>
+                    <div class="cta"><a class="btn p" href="#a">Pakai ExaPOS sekarang</a><a class="btn s" href="#a">Lihat demo dulu</a></div>
+                    <p class="note">Rp5 juta setahun · nggak sampai Rp14 ribu sehari</p>
+                </div>
+                <div class="app" aria-label="Contoh layar kasir">
+                    <div class="top"><span>Kasir · Dewi</span><span>Contoh</span></div>
+                    <table><tbody><tr><td>Kaos polos hitam L × 2</td><td>85.000</td></tr><tr><td>Topi baseball (diskon 10%)</td><td>40.500</td></tr><tr><td>PPN</td><td>termasuk</td></tr></tbody></table>
+                    <div class="sum"><span>Total · QRIS</span><b>Rp125.500</b></div>
+                    <div class="side"><div>Omzet hari ini<b>Rp4,8 jt</b></div><div>Untung kotor<b>Rp1,3 jt</b></div><div>Segera kulakan<b>Topi navy</b></div></div>
+                </div>
+            </div>
+            <div class="row wrapx">
+                <div><h4>Sekali catat di kasir, semua laporan ikut jalan.</h4><p>Stok berkurang, kas bertambah, pajak tercatat, modal dan untung dihitung.</p></div>
+                <div class="chips"><span>Stok</span><span>Kas</span><span>Pajak</span><span>Untung</span><span>Laporan</span></div>
+            </div>
+            <div class="price wrapx"><div><b>Rp5 jt/tahun</b><br><span>Kasir, stok, kulakan, utang grosir, untung-rugi, neraca, semua cabang</span></div><a class="btn p" href="#a">Pakai ExaPOS</a></div>
+        </div>
+    </section>
+
+    <!-- B -->
+    <section class="dir" id="b">
+        <div class="dir-head">
+            <h2><span>B</span>Bento</h2>
+            <p>Hero pendek di tengah, lalu semua fitur, bukti, dan harga dalam satu grid kotak berbagai ukuran. <b>Cocok kalau</b> pengunjung cuma mau sekilas lihat isi paket. Halaman jadi jauh lebih pendek; copy panjang perlu dipadatkan.</p>
+        </div>
+        <div class="frame dB">
+            <nav class="wrapx"><span class="logo"><i></i>ExaPOS</span><a class="btn" href="#b">Lihat demo</a></nav>
+            <div class="hero wrapx">
+                <h3>Kasir beres. Pembukuan beres. Hati tenang.</h3>
+                <p>Setiap barang yang laku langsung jadi stok, kas, dan laporan untung-rugi.</p>
+                <div class="cta"><a class="btn o" href="#b">Pakai ExaPOS sekarang</a><a class="btn" href="#b">Lihat demo dulu</a></div>
+            </div>
+            <div class="bento wrapx">
+                <div class="t w2 h2"><small>Kasir</small><h4>Kasir tinggal klik. Hitungan biar sistem yang urus.</h4><p>Diskon sekali klik, PPN otomatis, tunai/QRIS/debit, struk 58/80 mm.</p><div class="cart"><div><span>Kaos polos L × 2</span><span>85.000</span></div><div><span>Topi baseball −10%</span><span>40.500</span></div><div><b>Total</b><b>125.500</b></div></div></div>
+                <div class="t dark"><small>Harga</small><span class="big">Rp5 jt</span><p>per tahun · &lt; Rp14 ribu sehari</p></div>
+                <div class="t"><small>Utang grosir</small><h4>Nggak ada yang kelewat.</h4><p>Tempo, DP, cicilan, pengingat jatuh tempo.</p></div>
+                <div class="t w2"><small>Dari setiap Rp100 penjualan</small><div class="bar"><span style="flex:0 0 62%;background:#e6e8ec">Modal 62</span><span style="flex:0 0 23%;background:#cfd3da">Biaya 23</span><span style="flex:0 0 15%;background:var(--a);color:#fff">15</span></div></div>
+                <div class="t acc"><small>Cabang</small><h4>Semua cabang dari satu HP.</h4></div>
+                <div class="t"><small>Hak akses</small><div class="roles"><span>Kasir: jualan saja</span><span>Admin: stok &amp; kulakan</span><span>Pemilik: untung-rugi</span></div></div>
+                <div class="t"><small>Laporan</small><h4>PDF &amp; Excel sekali klik.</h4></div>
+                <div class="t w2"><small>Stok</small><h4>Setiap perubahan stok ada jejaknya.</h4><p>Peringatan stok mau habis, stock opname langsung ketahuan selisihnya.</p></div>
+                <div class="t w2 dark"><small>Demo 20 menit</small><h4>Pakai nama toko Anda di struknya.</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- C -->
+    <section class="dir" id="c">
+        <div class="dir-head">
+            <h2><span>C</span>Surat penjualan</h2>
+            <p>Satu kolom sempit, judul serif, kalimat penting distabilo, tombol WhatsApp diselipkan di beberapa titik. <b>Cocok kalau</b> copy panjang yang sudah ditulis memang mau dibaca utuh, dan target utamanya pemilik usaha yang datang dari iklan atau broadcast WA. Gambar paling sedikit, paling ringan di HP.</p>
+        </div>
+        <div class="frame dC">
+            <nav class="wrapx"><b>ExaPOS</b><span>WhatsApp +62 823-3712-3533</span></nav>
+            <div class="col wrapx">
+                <p class="kick">Untuk pemilik toko yang capek rekap malam-malam</p>
+                <h3>Omzet ramai, tapi untungnya ke mana?</h3>
+                <p>Hampir semua pemilik toko tahu omzet hari ini. Tapi coba tanya: <b>untung bersihnya berapa?</b> Biasanya jawabannya: "Kira-kira segitu lah." Wajar. Catatannya di mana-mana:</p>
+                <ul class="list"><li><b>Kulakan</b> di nota yang numpuk di laci.</li><li><b>Utang ke grosir</b> cuma diingat-ingat.</li><li><b>Uang laci</b> sering nggak cocok.</li></ul>
+                <p><mark>Akhirnya, keputusan penting diambil pakai perasaan, bukan pakai angka.</mark></p>
+                <h4>Jualan di kasir, pembukuan beres sendiri.</h4>
+                <p>Setiap barang yang laku langsung mengurangi stok, masuk catatan kas, dan jadi laporan untung-rugi.</p>
+                <figure class="receipt"><div><span>Kaos polos L × 2</span><span>85.000</span></div><div><span>Topi baseball −10%</span><span>40.500</span></div><hr><div><b>TOTAL</b><b>125.500</b></div><figcaption>Satu struk, langsung jadi laporan (contoh)</figcaption></figure>
+                <blockquote>Kasir beres. Pembukuan beres. Hati tenang.</blockquote>
+                <a class="btn" href="#c">Pakai ExaPOS sekarang</a>
+                <p class="small">Rp5 juta/tahun · atau minta demo 20 menit dulu</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- D -->
+    <section class="dir" id="d">
+        <div class="dir-head">
+            <h2><span>D</span>Promo tebal</h2>
+            <p>Blok warna penuh, huruf besar dan tebal, stiker harga, kotak bergaris hitam tegas. <b>Cocok kalau</b> landing dipakai untuk iklan Instagram/TikTok ke UMKM dan harus langsung "teriak". Paling mencolok, tapi paling tidak terkesan premium.</p>
+        </div>
+        <div class="frame dD">
+            <nav class="wrapx"><b>Exa<i>POS</i></b><a class="btn sm" href="#d">Lihat demo</a></nav>
+            <div class="hero wrapx">
+                <h3>Jualan di kasir, pembukuan beres sendiri.</h3>
+                <p>Setiap barang yang laku langsung ngurangin stok, nyatat kas, dan jadi laporan untung-rugi.</p>
+                <div class="cta"><a class="btn" href="#d">Pakai ExaPOS sekarang</a></div>
+                <span class="sticker"><span>cuma<b>Rp14rb</b>sehari</span></span>
+            </div>
+            <div class="vs wrapx">
+                <div class="old"><h4>Dulu</h4><ul><li>Omzet tahu, untung bersih nggak tahu</li><li>Utang ke grosir diingat-ingat</li><li>Rekap di Excel tiap malam</li></ul></div>
+                <div class="new"><h4>Pakai ExaPOS</h4><ul><li>Untung bersih kelihatan kapan saja</li><li>Jatuh tempo diingatkan</li><li>Unduh PDF &amp; Excel sekali klik</li></ul></div>
+            </div>
+            <div class="tag wrapx"><div><b>Rp5 jt/tahun</b><br><span>Kasir beres. Pembukuan beres. Hati tenang.</span></div><a class="btn" href="#d">Pakai sekarang</a></div>
+        </div>
+    </section>
+</div>

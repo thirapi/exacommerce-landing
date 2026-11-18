@@ -1,0 +1,163 @@
+/* Arah C · Surat penjualan — dipakai Exa Commerce & Exa Media.
+   Satu kolom sempit, judul serif, kalimat kunci distabilo, tombol WhatsApp di beberapa titik.
+   Tampilan terang saja (sengaja, seperti kertas surat). Aksen per produk lewat body[data-product]. */
+:root {
+    --ink: #1c1a17;
+    --muted: #5f5a52;
+    --faint: #8e877c;
+    --paper: #ffffff;
+    --paper2: #faf7f1;
+    --line: #e7e2da;
+    --hl: #ffe58f;
+    --wa: #25d366;
+    --wa-hover: #2ee070;
+    --wa-ink: #072611;
+    --accent: #2445d6;
+    --accent-soft: #eef1ff;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --gl: max(20px, env(safe-area-inset-left, 0px));
+    --gr: max(20px, env(safe-area-inset-right, 0px));
+    color-scheme: light;
+}
+body[data-product="exacommerce"] { --accent: #2445d6; --accent-soft: #eef1ff; }
+body[data-product="examedia"]    { --accent: #b0275f; --accent-soft: #fdeef4; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.7; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+ul, ol { list-style: none; }
+b, strong { font-weight: 600; color: var(--ink); }
+
+/* Kepala surat */
+.top { border-bottom: 1px solid var(--line); background: var(--paper); }
+.top .in { max-width: 1120px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand img { width: 28px; height: 28px; }
+.brand b { font-family: var(--sans); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.brand span { font-size: 13px; color: var(--faint); }
+.top .wa-txt { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.top .wa-txt b { font-weight: 600; }
+
+/* Kolom surat */
+.col { max-width: 800px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+.part { padding-block: 56px; }
+.part + .part { border-top: 1px solid var(--line); }
+.part.tint { background: var(--paper2); border-top: 0; }
+.part.tint + .part { border-top: 0; }
+
+.kick { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.01em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); text-wrap: balance; letter-spacing: -0.02em; }
+h1 { font-size: clamp(42px, 7.4vw, 72px); line-height: 1.02; margin-top: 14px; }
+h2 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; }
+h3 { font-size: 26px; line-height: 1.2; margin-top: 32px; }
+.col > p, .part p { margin-top: 18px; color: var(--muted); }
+.lead { font-size: clamp(20px, 2.4vw, 23px); line-height: 1.55; color: var(--ink) !important; }
+mark { background: linear-gradient(transparent 58%, var(--hl) 58%); color: var(--ink); font-weight: 600; padding: 0 1px; }
+.step { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+
+/* Tombol WhatsApp */
+.btn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-top: 28px; padding: 0 22px; border-radius: 12px; background: var(--wa); color: var(--wa-ink); font: 700 17px/1.2 var(--sans); text-decoration: none; text-align: center; transition: background-color .15s ease, transform .15s ease; }
+.btn:hover { background: var(--wa-hover); }
+.btn:active { transform: scale(0.99); }
+.btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.btn-note { margin-top: 10px !important; font-size: 14px; text-align: center; color: var(--faint) !important; }
+:is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Daftar */
+.x, .v { margin-top: 18px; display: grid; gap: 12px; }
+.x li, .v li { position: relative; padding-left: 30px; color: var(--muted); }
+.x li, .v li { padding-left: 22px; }
+.x li::before, .v li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; background: var(--faint); }
+.v li::before { background: var(--accent); }
+
+blockquote { margin-top: 32px; font-family: var(--serif); font-size: clamp(24px, 3.8vw, 31px); line-height: 1.28; color: var(--ink); text-wrap: balance; }
+
+/* Gambar lebar keluar dari kolom */
+.wide { max-width: 1120px; margin: 36px auto 0; padding-left: var(--gl); padding-right: var(--gr); }
+.wide img { border-radius: 14px; width: 100%; }
+figcaption, .cap { margin-top: 10px; font-size: 14px; color: var(--faint); text-align: center; }
+
+/* Bukti: daftar klien */
+.clients { margin-top: 24px; border-top: 2px solid var(--ink); }
+.clients li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.clients q { font-family: var(--serif); font-size: 22px; color: var(--ink); line-height: 1.3; }
+.clients span { font-size: 15px; color: var(--muted); }
+
+/* Tabel dulu vs sekarang */
+.vs { margin-top: 24px; border-top: 2px solid var(--ink); }
+.vs li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.vs s { color: var(--faint); font-size: 16px; text-decoration-color: rgba(142, 135, 124, 0.6); }
+.vs span { color: var(--ink); }
+@media (min-width: 640px) { .vs li { grid-template-columns: 1fr 1fr; gap: 24px; } }
+
+/* Kotak harga */
+.price { margin-top: 28px; border: 2px solid var(--ink); border-radius: 16px; padding: 28px 24px; background: var(--paper); }
+.price .amt { color: var(--ink) !important; font-family: var(--serif); font-size: clamp(64px, 13vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -0.03em; }
+.price .amt small { font-family: var(--sans); font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+.price .per { margin-top: 10px; font-weight: 600; color: var(--ink); }
+.price p { margin-top: 12px; color: var(--muted); font-size: 17px; }
+.price .row { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 16px; color: var(--muted); }
+.price .row b { font-size: 20px; }
+.fine { margin-top: 14px !important; font-size: 14px; color: var(--faint) !important; }
+
+/* Angka besar (paket) */
+.counts { margin-top: 18px; display: grid; gap: 8px; }
+.counts.c3 { grid-template-columns: repeat(3, 1fr); }
+.counts.c2 { grid-template-columns: 1fr 1fr; }
+.counts div { border-top: 2px solid var(--ink); padding-top: 10px; min-width: 0; }
+.counts b { display: block; font-family: var(--serif); font-size: clamp(36px, 7vw, 48px); line-height: 1; color: var(--ink); }
+.counts span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.35; color: var(--ink); }
+
+/* Langkah / timeline */
+.tl { margin-top: 22px; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.tl li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.tl li > b { color: var(--accent); }
+@media (max-width: 480px) { .tl li { grid-template-columns: 1fr; gap: 2px; } }
+.need { margin-top: 16px; padding-left: 1.3em; list-style: decimal; color: var(--ink); font-weight: 500; }
+.need li { padding: 3px 0 3px 4px; }
+
+/* FAQ */
+.faq { margin-top: 24px; border-top: 2px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; position: relative; padding: 18px 40px 18px 0; font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-family: var(--sans); font-size: 26px; font-weight: 400; color: var(--accent); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 0 0 20px; color: var(--muted); }
+
+/* Penutup & tanda tangan */
+.sign { margin-top: 36px; color: var(--muted); }
+.sign b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; margin-top: 4px; }
+.tagline { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 22px; color: var(--ink); }
+
+footer { border-top: 1px solid var(--line); background: var(--paper2); padding-block: 28px calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--muted); }
+footer .in { max-width: 1120px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover, footer a[aria-current="page"] { color: var(--ink); }
+.mock { flex-basis: 100%; font-size: 13px; color: var(--faint); }
+
+/* Bar WhatsApp menempel di bawah (HP) */
+.sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    display: flex; align-items: center; gap: 12px;
+}
+.sticky span { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.sticky span b { display: block; font-size: 15px; }
+.sticky a { flex-shrink: 0; min-height: 46px; padding: 0 18px; border-radius: 10px; background: var(--wa); color: var(--wa-ink); font-weight: 700; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; }
+
+@media (min-width: 720px) {
+    body { font-size: 19px; }
+    .part { padding-block: 88px; }
+    .sticky { display: none; }
+    footer { padding-bottom: 28px; }
+    .btn { width: auto; display: inline-flex; min-width: 340px; }
+    .btn-note { text-align: left; }
+}
+@media (max-width: 420px) { .top .wa-txt { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

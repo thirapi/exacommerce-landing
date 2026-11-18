@@ -1,0 +1,152 @@
+/* Arah C · Surat penjualan — dipakai Exa Commerce & Exa Media.
+   Satu kolom sempit, judul serif, kalimat kunci distabilo, tombol WhatsApp di beberapa titik.
+   Tampilan terang saja (sengaja, seperti kertas surat). Aksen per produk lewat data-product. Semua selektor di bawah .lp-letter.
+   Sumber desain: design/letter.css (mockup). */
+.lp-letter {
+    --ink: #1c1a17;
+    --muted: #5f5a52;
+    --faint: #8e877c;
+    --paper: #ffffff;
+    --paper2: #faf7f1;
+    --line: #e7e2da;
+    --hl: #ffe58f;
+    --wa: #25d366;
+    --wa-hover: #2ee070;
+    --wa-ink: #072611;
+    --accent: #2445d6;
+    --accent-soft: #eef1ff;
+    --serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+    --sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --gl: max(20px, env(safe-area-inset-left, 0px));
+    --gr: max(20px, env(safe-area-inset-right, 0px));
+    color-scheme: light;
+}
+.lp-letter[data-product="exacommerce"] { --accent: #2445d6; --accent-soft: #eef1ff; }
+.lp-letter[data-product="examedia"] { --accent: #b0275f; --accent-soft: #fdeef4; }
+.lp-letter *, .lp-letter *::before, .lp-letter *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.lp-letter { min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.7; }
+.lp-letter img { max-width: 100%; height: auto; display: block; }
+.lp-letter a { color: var(--accent); text-underline-offset: 3px; }
+.lp-letter ul, .lp-letter ol { list-style: none; }
+.lp-letter b, .lp-letter strong { font-weight: 600; color: var(--ink); }
+/* Kepala surat */
+.lp-letter .top { border-bottom: 1px solid var(--line); background: var(--paper); }
+.lp-letter .top .in { max-width: 1120px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lp-letter .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.lp-letter .brand img { width: 28px; height: 28px; }
+.lp-letter .brand b { font-family: var(--sans); font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.lp-letter .brand span { font-size: 13px; color: var(--faint); }
+.lp-letter .top .wa-txt { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.lp-letter .top .wa-txt b { font-weight: 600; }
+/* Kolom surat */
+.lp-letter .col { max-width: 800px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); }
+.lp-letter .part { padding-block: 56px; }
+.lp-letter .part + .part { border-top: 1px solid var(--line); }
+.lp-letter .part.tint { background: var(--paper2); border-top: 0; }
+.lp-letter .part.tint + .part { border-top: 0; }
+.lp-letter .kick { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.01em; }
+.lp-letter h1, .lp-letter h2, .lp-letter h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); text-wrap: balance; letter-spacing: -0.02em; }
+.lp-letter h1 { font-size: clamp(42px, 7.4vw, 72px); line-height: 1.02; margin-top: 14px; }
+.lp-letter h2 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; }
+.lp-letter h3 { font-size: 26px; line-height: 1.2; margin-top: 32px; }
+.lp-letter .col > p, .lp-letter .part p { margin-top: 18px; color: var(--muted); }
+.lp-letter .lead { font-size: clamp(20px, 2.4vw, 23px); line-height: 1.55; color: var(--ink) !important; }
+.lp-letter mark { background: linear-gradient(transparent 58%, var(--hl) 58%); color: var(--ink); font-weight: 600; padding: 0 1px; }
+.lp-letter .step { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+/* Tombol WhatsApp */
+.lp-letter .btn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-top: 28px; padding: 0 22px; border-radius: 12px; background: var(--wa); color: var(--wa-ink); font: 700 17px/1.2 var(--sans); text-decoration: none; text-align: center; transition: background-color .15s ease, transform .15s ease; }
+.lp-letter .btn:hover { background: var(--wa-hover); }
+.lp-letter .btn:active { transform: scale(0.99); }
+.lp-letter .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.lp-letter .btn-note { margin-top: 10px !important; font-size: 14px; text-align: center; color: var(--faint) !important; }
+.lp-letter :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Daftar */
+.lp-letter .x, .lp-letter .v { margin-top: 18px; display: grid; gap: 12px; }
+.lp-letter .x li, .lp-letter .v li { position: relative; padding-left: 30px; color: var(--muted); }
+.lp-letter .x li, .lp-letter .v li { padding-left: 22px; }
+.lp-letter .x li::before, .lp-letter .v li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; background: var(--faint); }
+.lp-letter .v li::before { background: var(--accent); }
+.lp-letter blockquote { margin-top: 32px; font-family: var(--serif); font-size: clamp(24px, 3.8vw, 31px); line-height: 1.28; color: var(--ink); text-wrap: balance; }
+/* Gambar lebar keluar dari kolom */
+.lp-letter .wide { max-width: 1120px; margin: 36px auto 0; padding-left: var(--gl); padding-right: var(--gr); }
+.lp-letter .wide img { border-radius: 14px; width: 100%; }
+.lp-letter figcaption, .lp-letter .cap { margin-top: 10px; font-size: 14px; color: var(--faint); text-align: center; }
+/* Bukti: daftar klien */
+.lp-letter .clients { margin-top: 24px; border-top: 2px solid var(--ink); }
+.lp-letter .clients li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.lp-letter .clients q { font-family: var(--serif); font-size: 22px; color: var(--ink); line-height: 1.3; }
+.lp-letter .clients span { font-size: 15px; color: var(--muted); }
+/* Tabel dulu vs sekarang */
+.lp-letter .vs { margin-top: 24px; border-top: 2px solid var(--ink); }
+.lp-letter .vs li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.lp-letter .vs s { color: var(--faint); font-size: 16px; text-decoration-color: rgba(142, 135, 124, 0.6); }
+.lp-letter .vs span { color: var(--ink); }
+@media (min-width: 640px) {
+    .lp-letter .vs li { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+/* Kotak harga */
+.lp-letter .price { margin-top: 28px; border: 2px solid var(--ink); border-radius: 16px; padding: 28px 24px; background: var(--paper); }
+.lp-letter .price .amt { color: var(--ink) !important; font-family: var(--serif); font-size: clamp(64px, 13vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -0.03em; }
+.lp-letter .price .amt small { font-family: var(--sans); font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+.lp-letter .price .per { margin-top: 10px; font-weight: 600; color: var(--ink); }
+.lp-letter .price p { margin-top: 12px; color: var(--muted); font-size: 17px; }
+.lp-letter .price .row { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 16px; color: var(--muted); }
+.lp-letter .price .row b { font-size: 20px; }
+.lp-letter .fine { margin-top: 14px !important; font-size: 14px; color: var(--faint) !important; }
+/* Angka besar (paket) */
+.lp-letter .counts { margin-top: 18px; display: grid; gap: 8px; }
+.lp-letter .counts.c3 { grid-template-columns: repeat(3, 1fr); }
+.lp-letter .counts.c2 { grid-template-columns: 1fr 1fr; }
+.lp-letter .counts div { border-top: 2px solid var(--ink); padding-top: 10px; min-width: 0; }
+.lp-letter .counts b { display: block; font-family: var(--serif); font-size: clamp(36px, 7vw, 48px); line-height: 1; color: var(--ink); }
+.lp-letter .counts span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.35; color: var(--ink); }
+/* Langkah / timeline */
+.lp-letter .tl { margin-top: 22px; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.lp-letter .tl li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.lp-letter .tl li > b { color: var(--accent); }
+@media (max-width: 480px) {
+    .lp-letter .tl li { grid-template-columns: 1fr; gap: 2px; }
+}
+.lp-letter .need { margin-top: 16px; padding-left: 1.3em; list-style: decimal; color: var(--ink); font-weight: 500; }
+.lp-letter .need li { padding: 3px 0 3px 4px; }
+/* FAQ */
+.lp-letter .faq { margin-top: 24px; border-top: 2px solid var(--ink); }
+.lp-letter .faq details { border-bottom: 1px solid var(--line); }
+.lp-letter .faq summary { list-style: none; cursor: pointer; position: relative; padding: 18px 40px 18px 0; font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+.lp-letter .faq summary::-webkit-details-marker { display: none; }
+.lp-letter .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-family: var(--sans); font-size: 26px; font-weight: 400; color: var(--accent); }
+.lp-letter .faq details[open] summary::after { content: "–"; }
+.lp-letter .faq details p { margin: 0 0 20px; color: var(--muted); }
+/* Penutup & tanda tangan */
+.lp-letter .sign { margin-top: 36px; color: var(--muted); }
+.lp-letter .sign b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; margin-top: 4px; }
+.lp-letter .tagline { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.lp-letter footer { border-top: 1px solid var(--line); background: var(--paper2); padding-block: 28px calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--muted); }
+.lp-letter footer .in { max-width: 1120px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.lp-letter footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.lp-letter footer a { color: var(--muted); text-decoration: none; }
+.lp-letter footer a:hover, .lp-letter footer a[aria-current="page"] { color: var(--ink); }
+/* Bar WhatsApp menempel di bawah (HP) */
+.lp-letter .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    display: flex; align-items: center; gap: 12px;
+}
+.lp-letter .sticky span { flex: 1; min-width: 0; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.lp-letter .sticky span b { display: block; font-size: 15px; }
+.lp-letter .sticky a { flex-shrink: 0; min-height: 46px; padding: 0 18px; border-radius: 10px; background: var(--wa); color: var(--wa-ink); font-weight: 700; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; }
+@media (min-width: 720px) {
+    .lp-letter { font-size: 19px; }
+    .lp-letter .part { padding-block: 88px; }
+    .lp-letter .sticky { display: none; }
+    .lp-letter footer { padding-bottom: 28px; }
+    .lp-letter .btn { width: auto; display: inline-flex; min-width: 340px; }
+    .lp-letter .btn-note { text-align: left; }
+}
+@media (max-width: 420px) {
+    .lp-letter .top .wa-txt { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lp-letter * { transition: none !important; }
+}

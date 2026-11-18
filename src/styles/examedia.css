@@ -1,0 +1,33 @@
+/* Tambahan khusus Exa Media (dua feed, alur sebulan, perbandingan, alasan). Dimuat setelah letter.css. */
+/* Cerita dua toko: dua feed berdampingan */
+.lp-letter .two-shops { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 560px; }
+.lp-letter .shop { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--paper); min-width: 0; }
+.lp-letter .shop b { display: block; font-size: 15px; }
+.lp-letter .shop small { display: block; font-size: 13px; color: var(--faint); line-height: 1.35; }
+.lp-letter .grid9 { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.lp-letter .grid9 i { aspect-ratio: 1; max-width: 100%; border-radius: 3px; background: #e9e4dc; }
+.lp-letter .grid9 i.e { background: transparent; border: 1px dashed #d8d1c6; }
+.lp-letter .shop.on .grid9 i { background: #f3c9a8; }
+.lp-letter .shop.on .grid9 i:is(:nth-child(1), :nth-child(6), :nth-child(8)) { background: var(--accent); }
+.lp-letter .shop.on .grid9 i:is(:nth-child(3), :nth-child(4), :nth-child(9)) { background: #7a4a2b; }
+.lp-letter .shop.on .grid9 i:nth-child(5) { background: #e9d7c4; }
+.lp-letter .month { margin-top: 22px; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.lp-letter .month li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 2px; }
+.lp-letter .month li > b { font-size: 14px; color: var(--accent); }
+.lp-letter .month li span { color: var(--muted); }
+@media (min-width: 640px) {
+    .lp-letter .month li { grid-template-columns: 150px 1fr; gap: 16px; }
+}
+.lp-letter .pkg-label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; color: var(--accent); }
+.lp-letter .cmp { margin-top: 24px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.lp-letter .cmp > div { border-top: 2px solid var(--ink); padding-top: 14px; min-width: 0; }
+.lp-letter .cmp .us h3 { color: var(--accent); }
+.lp-letter .cmp h3 { margin-top: 0; font-size: 24px; }
+.lp-letter .cmp li { padding: 8px 0; border-bottom: 1px solid rgba(28,26,23,.08); color: var(--muted); font-size: 16px; }
+.lp-letter .cmp li:last-child { border-bottom: 0; }
+@media (min-width: 640px) {
+    .lp-letter .cmp { grid-template-columns: 1fr 1fr; }
+}
+.lp-letter .why { margin-top: 22px; display: grid; gap: 18px; }
+.lp-letter .why b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.lp-letter .why p { margin-top: 2px !important; }
