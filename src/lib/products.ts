@@ -39,7 +39,11 @@ export function productFromHost(host: string): Product | null {
     return Object.hasOwn(PRODUCTS, label) ? PRODUCTS[label as ProductKey] : null;
 }
 
-/** Link antar-produk di footer: URL publik di production, path lokal saat development. */
+/**
+ * Link antar-produk (footer, "Satu keluarga Exantara" di Exa Media).
+ * Sementara selalu path di domain yang sama (/exapos, ...), belum ke subdomain, karena
+ * subdomain produk belum semuanya mengarah ke app ini. Bila sudah, ganti ke productOrigin(key).
+ */
 export function productHref(key: ProductKey): string {
-    return process.env.NODE_ENV === "production" ? productOrigin(key) : PRODUCTS[key].path;
+    return PRODUCTS[key].path;
 }
