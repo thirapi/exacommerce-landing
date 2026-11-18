@@ -59,7 +59,7 @@ export const TRUSTED = {
 
 // quote = headline asli di website klien. Hanya klien yang boleh ditampilkan di landing.
 export const CLIENTS = [
-    { name: "Java Management", kind: "event organizer", domain: "javamanagement.id", quote: "Create Unforgettable Event Experiences." },
+    { name: "Java Management", kind: "event organizer", domain: "javamanagement.id", quote: "Mewujudkan Pengalaman yang Menginspirasi." },
     { name: "Coco Katapiang", kind: "arang kelapa", domain: "cocokatapiang.com", quote: "The Value of Coconut, Reimagined." },
 ];
 
