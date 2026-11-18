@@ -6,7 +6,7 @@ import { Tracker } from "@/components/tracker";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
-import heroImg from "../../../public/assets/commerce-hero.webp";
+import heroImg from "../../../public/assets/commerce-coco.webp";
 import jmImg from "../../../public/assets/commerce-jm.webp";
 import { CLIENTS, CONTACTED, FAQ, FINAL, FOUND, HERO, INCLUDED, META, PRICE, PROBLEM, PROCESS, STICKY, TRUSTED, WA } from "./_content";
 import "@/styles/letter.css";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         title: META.title,
         description: META.description,
         url: "/",
-        images: [{ url: "/assets/commerce-hero.webp", width: 1600, height: 1000 }],
+        images: [{ url: "/assets/commerce-coco.webp", width: 1600, height: 1000 }],
     },
     twitter: { card: "summary_large_image", title: META.title, description: META.description },
 };

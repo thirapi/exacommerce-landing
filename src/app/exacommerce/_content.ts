@@ -27,8 +27,8 @@ export const HERO = {
     sub: "Kami yang membangun semuanya. Anda tinggal membalas pesan yang masuk.",
     cta: "Konsultasi gratis via WhatsApp",
     note: "Rp3 jt tahun pertama, sudah termasuk domain, hosting, maintenance & keamanan. Online sekitar 3 minggu.",
-    imgAlt: "Contoh website buatan Exa Commerce di laptop dan ponsel",
-    imgCaption: "Website buatan Exa Commerce, rapi di laptop dan di ponsel.",
+    imgAlt: "Website Coco Katapiang buatan Exa Commerce, tampil di laptop dan ponsel",
+    imgCaption: "cocokatapiang.com, website buatan Exa Commerce, rapi di laptop dan di ponsel.",
 };
 
 export const PROBLEM = {
@@ -53,17 +53,14 @@ export const TRUSTED = {
     proofTitle: "Bukti, bukan janji.",
     imgAlt: "Website Java Management buatan Exa Commerce",
     imgCaption: "javamanagement.id, salah satu website yang kami bangun.",
-    closer: "Dari panggung event sampai kolam ikan koki. Bidangnya berbeda, hasilnya sama: tampil meyakinkan. **Bisnis Anda berikutnya.**",
+    closer: "Dari panggung event sampai arang kelapa. Bidangnya berbeda, hasilnya sama: tampil meyakinkan. **Bisnis Anda berikutnya.**",
     quoteNote: "Kutipan adalah headline asli dari website masing-masing klien.",
 };
 
-// quote = headline asli di website klien.
+// quote = headline asli di website klien. Hanya klien yang boleh ditampilkan di landing.
 export const CLIENTS = [
     { name: "Java Management", kind: "event organizer", domain: "javamanagement.id", quote: "Create Unforgettable Event Experiences." },
     { name: "Coco Katapiang", kind: "arang kelapa", domain: "cocokatapiang.com", quote: "The Value of Coconut, Reimagined." },
-    { name: "Hancoco", kind: "kopra, arang & minyak kelapa", domain: "hancoco.exantara.com", quote: "From Coconut Harvest to Global Markets." },
-    { name: "SPJ Teak Furniture", kind: "furnitur jati", domain: "spjteakfurniture.com", quote: "Trusted Manufacturing Partner for Professional Buyers." },
-    { name: "Kokitopia", kind: "budidaya ikan koki", domain: "kokitopia.com", quote: "Premium Goldfish, Raised with Care." },
 ];
 
 export const CONTACTED = {
