@@ -1,0 +1,20 @@
+/* Marquee tagline lebar penuh di atas footer, dipakai semua landing.
+   Selektor .marquee.marquee supaya menang dari reset "* { padding: 0 }" milik tiap landing.
+   Gaya footer cocokatapiang.com: pita gradasi, teks putih kapital, logo Exantara sebagai pemisah.
+   Warna: biru tua → ungu → pink. */
+.marquee.marquee { position: relative; overflow: hidden; background: linear-gradient(90deg, #1b2470, #6a2bd1 50%, #e0418f); padding-block: 20px; }
+.marquee.marquee .mq-track { display: flex; width: max-content; animation: lp-mq 32s linear infinite; }
+.marquee.marquee:hover .mq-track { animation-play-state: paused; }
+.marquee.marquee .mq-group, .marquee .mq-item { display: flex; flex-shrink: 0; align-items: center; }
+.marquee.marquee .mq-item > span { white-space: nowrap; padding-inline: 24px; font: 800 30px/1 var(--font-jakarta), system-ui, sans-serif; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; }
+.marquee.marquee .mq-item svg { width: 36px; height: 24px; flex-shrink: 0; fill: #fff; }
+.marquee.marquee .sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes lp-mq { to { transform: translateX(-50%); } }
+@media (min-width: 720px) {
+    .marquee.marquee { padding-block: 28px; }
+    .marquee.marquee .mq-item > span { font-size: 48px; padding-inline: 32px; }
+    .marquee.marquee .mq-item svg { width: 48px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .marquee.marquee .mq-track { animation: none; }
+}

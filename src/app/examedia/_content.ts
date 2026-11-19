@@ -1,5 +1,5 @@
 // Copy landing Exa Media (Bahasa Indonesia).
-// Format: **tebal**, ==stabilo== (satu kali per halaman), _miring_.
+// Format: **tebal**, ==stabilo== (kalimat penting, warna biru-ungu Exantara), _miring_.
 //
 // Fakta paket: kelola sosmed Rp2 jt/bulan (16 feed, 4 Reels, 12 Story); video company
 // profile Rp5 jt/video (1 utama + 3 pendek). Label "Paling dipilih" hanya bila memang
@@ -25,10 +25,10 @@ export const WA = {
 export const HERO = {
     kicker: "Kelola sosmed & video company profile",
     title: "Produk Anda bagus. Pastikan Instagram Anda juga.",
-    lead: "Kelola media sosial dan video company profile untuk bisnis Anda: 32 konten setiap bulan, dikerjakan satu tim kreatif lengkap.",
+    lead: "Kelola media sosial dan video company profile untuk bisnis Anda: ==32 konten setiap bulan==, dikerjakan satu tim kreatif lengkap.",
     sub: "Anda fokus jualan, kami yang urus kontennya.",
     cta: "Konsultasi gratis via WhatsApp",
-    note: "Kelola sosmed Rp2 juta/bulan, video company profile Rp5 juta/video.",
+    note: "Kelola sosmed Rp2 juta/bulan, kurang dari Rp67 ribu per hari. Video company profile Rp5 juta/video.",
     noteLink: "Lihat paket",
 };
 
@@ -36,7 +36,7 @@ export const STORY = {
     title: "Dua toko. Produk sama bagus. Satu sepi, satu ramai.",
     paras: [
         "Rasa kuenya sama enak. Harganya mirip. Pemiliknya sama-sama kerja keras dari subuh.",
-        "Bedanya cuma satu: toko pertama posting di Instagram _kalau sempat_. Toko kedua tampil rapi setiap hari, dengan video yang bikin lapar dan promo yang jelas.",
+        "Bedanya cuma satu: toko pertama posting di Instagram _kalau sempat_. Toko kedua ==tampil rapi setiap hari==, dengan video yang bikin lapar dan promo yang jelas.",
     ],
     shops: [
         { name: "Toko pertama", last: "Posting terakhir 3 minggu lalu", posted: [true, false, false, false, true, false, false, false, false] },
@@ -47,7 +47,7 @@ export const STORY = {
 
 export const PROBLEM = {
     title: "Pelanggan yang batal membeli tidak pernah bilang alasannya.",
-    body: "Mereka tidak menelepon untuk bilang _“Saya nggak jadi beli karena Instagram Anda sepi.”_ Mereka cukup menutup aplikasi, lalu membuka akun kompetitor Anda.",
+    body: "Mereka tidak menelepon untuk bilang _“Saya nggak jadi beli karena Instagram Anda sepi.”_ Mereka cukup menutup aplikasi, lalu ==membuka akun kompetitor Anda.==",
     triedLabel: "Mungkin Anda sudah pernah mencoba:",
     tried: [
         "**Posting sendiri:** semangat di minggu pertama, lalu tenggelam oleh kesibukan.",
@@ -64,7 +64,7 @@ export const MONTH = {
         { when: "Sepanjang bulan", what: "**Kami jalankan.** Desain, Reels, dan Story tayang rutin. Akun Anda hidup tanpa Anda sentuh." },
         { when: "Akhir bulan", what: "**Anda lihat hasilnya.** Laporan performa: berapa yang melihat, konten mana yang paling disukai, dan apa yang ditingkatkan bulan depan." },
     ],
-    closer: "Tidak perlu buka Canva. Tidak perlu begadang edit video. **Bisnis Anda tetap terlihat seperti brand besar.**",
+    closer: "Tidak perlu buka Canva. Tidak perlu begadang edit video. ==Bisnis Anda tetap terlihat seperti brand besar.==",
 };
 
 export type Package = {
@@ -90,7 +90,7 @@ export const PACKAGES: Package[] = [
         title: "Kelola Media Sosial",
         amount: "Rp2 jt",
         unit: "/bulan",
-        per: "Sekitar Rp62 ribu per konten, dikerjakan satu tim: strategist, desainer, copywriter, video editor.",
+        per: "==Kurang dari Rp67 ribu per hari==, sekitar Rp62 ribu per konten. Dikerjakan satu tim: strategist, desainer, copywriter, video editor.",
         counts: [
             { n: "16", what: "desain feed & carousel" },
             { n: "4", what: "video Reels" },
@@ -142,7 +142,7 @@ export const COMPARE = {
         title: "Exa Media",
         items: ["**Rp2 juta/bulan**, harga tetap", "Semua alat sudah kami siapkan", "Cukup setujui kalender di awal bulan", "**Satu tim kreatif lengkap**", "Konten tetap jalan setiap bulan"],
     },
-    closer: "Pertanyaannya bukan “mahal atau tidak”. **Berapa nilai satu pelanggan baru yang datang karena melihat konten Anda?**",
+    closer: "Pertanyaannya bukan “mahal atau tidak”. ==Berapa nilai satu pelanggan baru yang datang karena melihat konten Anda?==",
 };
 
 export const WHY = {
@@ -169,10 +169,10 @@ export const STEPS = {
 export const FAQ: { title: string; items: Qa[] } = {
     title: "Yang biasanya ditanyakan sebelum mulai",
     items: [
-        { q: "Saya takut buang uang kalau hasilnya nggak kelihatan.", a: "Wajar. Karena itu setiap bulan Anda menerima laporan performa: berapa yang melihat, konten mana yang berhasil, dan apa yang diperbaiki. Anda tahu persis ke mana uang Anda pergi." },
-        { q: "Apakah followers dan penjualan dijamin naik?", a: "Kami tidak menjanjikan angka, karena penjualan dipengaruhi banyak hal: produk, harga, pelayanan, dan iklan. Yang kami janjikan dan tulis di depan: 32 konten sesuai strategi setiap bulan, dikerjakan dengan serius." },
+        { q: "Saya takut buang uang kalau hasilnya nggak kelihatan.", a: "Wajar. Karena itu setiap bulan Anda menerima ==laporan performa==: berapa yang melihat, konten mana yang berhasil, dan apa yang diperbaiki. Anda tahu persis ke mana uang Anda pergi." },
+        { q: "Apakah followers dan penjualan dijamin naik?", a: "Kami tidak menjanjikan angka, karena penjualan dipengaruhi banyak hal: produk, harga, pelayanan, dan iklan. Yang kami janjikan dan tulis di depan: ==32 konten sesuai strategi setiap bulan==, dikerjakan dengan serius." },
         { q: "Bisnis saya masih kecil, apa perlu?", a: "Justru bisnis yang sedang tumbuh paling butuh terlihat profesional. Konten yang konsisten membuat bisnis kecil terlihat setara dengan yang besar." },
-        { q: "Bagaimana kalau kontennya tidak sesuai keinginan saya?", a: "Kalender konten Anda setujui sebelum tayang, dan setiap konten bisa direvisi hingga 2 kali." },
+        { q: "Bagaimana kalau kontennya tidak sesuai keinginan saya?", a: "Kalender konten Anda setujui sebelum tayang, dan ==setiap konten bisa direvisi hingga 2 kali.==" },
         { q: "Saya tidak punya foto produk yang bagus.", a: "Kirim saja yang ada. Tim kami mengolahnya dan melengkapinya dengan desain grafis. Untuk bahan yang lebih profesional, tambahkan video company profile: satu kali syuting, bahannya bisa dipakai berbulan-bulan." },
         { q: "Biaya iklan sudah termasuk?", a: "Belum. Biaya iklan dibayar langsung ke Instagram/Facebook sesuai anggaran Anda." },
         { q: "Bisa syuting di luar kota?", a: "Bisa. Transport dan akomodasi tim dihitung terpisah sesuai lokasi." },
@@ -182,7 +182,7 @@ export const FAQ: { title: string; items: Qa[] } = {
 export const FINAL = {
     title: "Mulai dari obrolan 15 menit. Gratis.",
     paras: [
-        "Ceritakan bisnis Anda lewat WhatsApp. Kami pelajari akun Anda, lalu kirimkan **ide konten pertama khusus untuk bisnis Anda**, tanpa komitmen apa pun.",
+        "Ceritakan bisnis Anda lewat WhatsApp. Kami pelajari akun Anda, lalu kirimkan ==ide konten pertama khusus untuk bisnis Anda==.",
         "Kalau cocok, kita jalan. Kalau belum, Anda tetap membawa pulang ide gratis.",
     ],
     cta: "Konsultasi gratis via WhatsApp",

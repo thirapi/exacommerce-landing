@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FamilyFooter } from "@/components/family-footer";
+import { Marquee } from "@/components/marquee";
 import { Tracker } from "@/components/tracker";
 import { WaLink } from "@/components/wa-link";
 import { PRODUCTS, productOrigin } from "@/lib/products";
@@ -52,7 +53,7 @@ export default function ExaPosPage() {
                 <div className="wrap">
                     <a className="logo" href="#top">
                         <Image src="/assets/exapos-icon.png" alt="" width={30} height={30} priority />
-                        ExaPOS <small>by Exantara</small>
+                        ExaPOS
                     </a>
                     <nav className="links" aria-label="Halaman">
                         {NAV.map((n) => (
@@ -73,7 +74,7 @@ export default function ExaPosPage() {
                         <div>
                             <p className="ey">{HERO.eyebrow}</p>
                             <h1 style={{ marginTop: 12 }}>{kern(HERO.title)}</h1>
-                            <p className="lead">{HERO.lead}</p>
+                            <p className="lead">{rich(HERO.lead)}</p>
                             <p className="body">{rich(HERO.audience)}</p>
                             <div className="cta">
                                 <WaLink className="btn btn-p" message={WA.use} cta="hero">
@@ -83,7 +84,7 @@ export default function ExaPosPage() {
                                     {HERO.ctaDemo}
                                 </a>
                             </div>
-                            <p className="note">{HERO.note}</p>
+                            <p className="note">{rich(HERO.note)}</p>
                         </div>
                         <div>
                             <div className="shots">
@@ -118,7 +119,7 @@ export default function ExaPosPage() {
                                     </li>
                                 ))}
                             </ul>
-                            <p className="punch">{PROBLEM.punch}</p>
+                            <p className="punch">{rich(PROBLEM.punch)}</p>
                         </div>
                     </div>
                 </section>
@@ -201,7 +202,7 @@ export default function ExaPosPage() {
                                 <h3>{kern(CALM.reportTitle)}</h3>
                                 <p className="body">{rich(CALM.reportBody)}</p>
                                 <h3 style={{ marginTop: 32 }}>{kern(CALM.rolesTitle)}</h3>
-                                <p className="body">{CALM.rolesBody}</p>
+                                <p className="body">{rich(CALM.rolesBody)}</p>
                             </div>
                             <div className="frame" style={{ background: "#fff" }}>
                                 <div className="ui">
@@ -308,7 +309,7 @@ export default function ExaPosPage() {
                             {FAQ.items.map((item, i) => (
                                 <details key={item.q} open={i === 0}>
                                     <summary>&ldquo;{item.q}&rdquo;</summary>
-                                    <p>{item.a}</p>
+                                    <p>{rich(item.a)}</p>
                                 </details>
                             ))}
                         </div>
@@ -327,7 +328,6 @@ export default function ExaPosPage() {
                                 {FINAL.ctaDemo}
                             </WaLink>
                         </div>
-                        <p className="tagline">{kern(FINAL.tagline)}</p>
                         <p className="note">
                             {FINAL.note} WhatsApp {formatWhatsapp()}
                         </p>
@@ -335,6 +335,7 @@ export default function ExaPosPage() {
                 </section>
             </main>
 
+            <Marquee text={FINAL.tagline} />
             <FamilyFooter current={product.key} />
 
             <div className="sticky">

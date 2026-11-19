@@ -58,6 +58,9 @@
 .lp-product .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 .lp-product .cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
 .lp-product .note { margin-top: 14px; font-size: 14px; color: var(--faint); }
+/* Stabilo biru → ungu Exantara (sama dengan letter.css) */
+.lp-product mark { background: linear-gradient(90deg, #b9c4ff, #d4c2ff) 0 88% / 100% 44% no-repeat; color: var(--ink); font-weight: 600; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lp-product .dark mark { background-image: linear-gradient(90deg, rgba(110, 125, 255, 0.55), rgba(150, 100, 255, 0.55)); color: #fff; }
 .lp-product :is(a, summary, button):focus-visible { outline: 2px solid var(--a); outline-offset: 3px; }
 /* Nav */
 .lp-product .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }

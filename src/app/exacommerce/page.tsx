@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FamilyFooter } from "@/components/family-footer";
-import { Caption, Col, Faq, LetterTop, Marquee, Paras, Part, Sign, StickyBar, WaButton } from "@/components/letter";
+import { Caption, Col, Faq, LetterTop, Paras, Part, Sign, StickyBar, WaButton } from "@/components/letter";
+import { Marquee } from "@/components/marquee";
 import { Tracker } from "@/components/tracker";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
@@ -187,7 +188,7 @@ export default function ExaCommercePage() {
             </main>
 
             <Marquee text={FINAL.tagline} />
-            <FamilyFooter current={product.key} links={false} />
+            <FamilyFooter current={product.key} />
             <StickyBar title={STICKY.title} sub={STICKY.sub} label={STICKY.label} message={WA.hero} />
         </div>
     );

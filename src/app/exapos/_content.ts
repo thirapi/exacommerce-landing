@@ -1,4 +1,4 @@
-// Copy landing ExaPOS (Bahasa Indonesia). Format: **tebal**, _miring_.
+// Copy landing ExaPOS (Bahasa Indonesia). Format: **tebal**, ==stabilo== (kalimat penting, biru-ungu Exantara), _miring_.
 // Gaya bahasa: "Anda" tetap dipakai, kata santai ("nggak", "kulakan", "cuan") sesuai brief copy.
 //
 // Fakta: Rp5 juta/tahun; kasir + stok + kulakan/utang grosir + kas + untung-rugi + neraca + multi-cabang;
@@ -26,11 +26,11 @@ export const NAV = [
 export const HERO = {
     eyebrow: "Aplikasi kasir + pembukuan dari Exantara",
     title: "Jualan di kasir, pembukuan beres sendiri.",
-    lead: "Setiap barang yang laku langsung mengurangi stok, masuk catatan kas, dan jadi laporan untung-rugi toko Anda. Nggak perlu lagi rekap malam-malam di buku atau Excel.",
+    lead: "Setiap barang yang laku langsung mengurangi stok, masuk catatan kas, dan ==jadi laporan untung-rugi toko Anda.== Nggak perlu lagi rekap malam-malam di buku atau Excel.",
     audience: "Untuk toko baju, aksesoris, minimarket, toko bangunan, sembako, dan toko apa pun yang pengin tahu **cuan sebenarnya**. Satu toko atau banyak cabang.",
     cta: "Pakai ExaPOS sekarang",
     ctaDemo: "Lihat demo dulu",
-    note: "Rp5 juta setahun, nggak sampai Rp14 ribu sehari. Cukup buka di HP, tablet, atau laptop.",
+    note: "Rp5 juta setahun, ==nggak sampai Rp14 ribu sehari.== Cukup buka di HP, tablet, atau laptop.",
     dashAlt: "Dashboard ExaPOS: penjualan hari ini, jumlah transaksi, laba kotor, saldo kas, grafik penjualan, dan metode pembayaran",
     kasirAlt: "Layar kasir ExaPOS di HP",
     caption: "Tampilan asli ExaPOS. Dashboard di laptop, kasir di HP.",
@@ -39,7 +39,7 @@ export const HERO = {
 export const PROBLEM = {
     title: "Omzet ramai, tapi untungnya ke mana?",
     paras: [
-        "Hampir semua pemilik toko tahu omzet hari ini. Tapi coba tanya: **untung bersihnya berapa?** Setelah dipotong modal barang, gaji karyawan, sewa, listrik, iklan, dan utang ke grosir?",
+        "Hampir semua pemilik toko tahu omzet hari ini. Tapi coba tanya: ==untung bersihnya berapa?== Setelah dipotong modal barang, gaji karyawan, sewa, listrik, iklan, dan utang ke grosir?",
         "Biasanya jawabannya: _“Kira-kira segitu lah.”_ Wajar. Catatannya di mana-mana.",
     ],
     scattered: [
@@ -49,7 +49,7 @@ export const PROBLEM = {
         { what: "Uang laci", where: "sering nggak cocok, entah selisih di mana" },
         { what: "Laporan cabang", where: "dikirim lewat WhatsApp, itu pun telat" },
     ],
-    punch: "Akhirnya, keputusan penting diambil pakai perasaan, bukan pakai angka.",
+    punch: "Akhirnya, ==keputusan penting diambil pakai perasaan==, bukan pakai angka.",
 };
 
 export const FLOW = {
@@ -106,9 +106,9 @@ export const CALM = {
     ],
     dashAlt: "Ringkasan harian di dashboard ExaPOS",
     reportTitle: "Laporan untung-rugi yang gampang dibaca.",
-    reportBody: "Ada gambaran **“dari setiap Rp100 penjualan”**: berapa yang balik jadi modal barang, berapa yang habis untuk biaya, dan berapa yang benar-benar jadi untung Anda.",
+    reportBody: "Ada gambaran **“dari setiap Rp100 penjualan”**: berapa yang balik jadi modal barang, berapa yang habis untuk biaya, dan berapa yang ==benar-benar jadi untung Anda.==",
     rolesTitle: "Kasir nggak bisa macam-macam.",
-    rolesBody: "Setiap transaksi tercatat atas nama kasir yang melayani. Karyawan resign? Tinggal nonaktifkan akunnya, riwayatnya tetap aman.",
+    rolesBody: "==Setiap transaksi tercatat atas nama kasir== yang melayani. Karyawan resign? Tinggal nonaktifkan akunnya, riwayatnya tetap aman.",
     per100Title: "Dari setiap Rp100 penjualan (contoh)",
     per100: { modal: 62, biaya: 23, untung: 15 },
     roles: [
@@ -143,7 +143,7 @@ export const PRICE = {
 
 export const DEMO = {
     title: "Mau lihat dulu? Cukup 20 menit.",
-    body: "Kami tunjukkan langsung, **pakai nama toko Anda di struknya.**",
+    body: "Kami tunjukkan langsung, ==pakai nama toko Anda di struknya.==",
     cta: "Jadwalkan demo",
     steps: ["Transaksi di kasir", "Struk keluar", "Stok berkurang", "Kulakan tempo ke grosir", "Muncul di laporan untung-rugi"],
 };
@@ -151,12 +151,12 @@ export const DEMO = {
 export const FAQ = {
     title: "Yang sering ditanyakan",
     items: [
-        { q: "Saya nggak ngerti akuntansi.", a: "Nggak masalah. Anda cukup jualan dan nyatat kulakan. Laporan untung-rugi dan neraca jadi sendiri, lengkap dengan penjelasan cara bacanya." },
+        { q: "Saya nggak ngerti akuntansi.", a: "Nggak masalah. Anda cukup jualan dan nyatat kulakan. ==Laporan untung-rugi dan neraca jadi sendiri==, lengkap dengan penjelasan cara bacanya." },
         { q: "Saya punya beberapa cabang.", a: "Semua cabang bisa dipantau dari satu akun pemilik, dari mana saja." },
         { q: "Bisa dipakai beberapa kasir sekaligus?", a: "Bisa. Semua kasir, admin, dan pemilik pakai data yang sama, jadi stok dan laporan selalu nyambung." },
         { q: "Harga kulakan sering naik.", a: "Tenang, harga modal dihitung ulang otomatis tiap kali kulakan. Untungnya tetap akurat." },
         { q: "Saya sering ambil barang tempo ke grosir.", a: "Bisa dicatat: DP, tanggal jatuh tempo, cicilan pelunasan, dan peringatan kalau sudah telat." },
-        { q: "Takut kasir main-main.", a: "Kasir cuma bisa jualan dan lihat transaksinya sendiri. Laporan keuangan dan harga modal cuma pemilik yang bisa lihat." },
+        { q: "Takut kasir main-main.", a: "Kasir cuma bisa jualan dan lihat transaksinya sendiri. ==Laporan keuangan dan harga modal cuma pemilik yang bisa lihat.==" },
         { q: "Harus beli mesin kasir mahal?", a: "Nggak perlu. Cukup buka lewat browser di HP, tablet, atau laptop yang sudah ada. Printer thermal 58/80 mm juga bisa dipakai." },
         { q: "Toko saya belum PKP.", a: "Gampang, tarif PPN bisa diatur, termasuk 0%." },
     ],
@@ -171,4 +171,4 @@ export const FINAL = {
     note: "Rp5 juta/tahun.",
 };
 
-export const STICKY = { title: "Rp5 jt/tahun", sub: "Kasir + pembukuan", label: "Lihat demo" };
+export const STICKY = { title: "Rp5 jt/tahun", sub: "Nggak sampai Rp14 ribu sehari", label: "Lihat demo" };

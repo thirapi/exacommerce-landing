@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FamilyFooter } from "@/components/family-footer";
 import { Col, Faq, LetterTop, Paras, Part, Sign, StickyBar, WaButton } from "@/components/letter";
+import { Marquee } from "@/components/marquee";
 import { Tracker } from "@/components/tracker";
 import { PRODUCTS, productHref, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
@@ -34,7 +35,7 @@ export default function ExaMediaPage() {
                         <Col>
                             <p className="kick">{HERO.kicker}</p>
                             <h1>{HERO.title}</h1>
-                            <p className="lead">{HERO.lead}</p>
+                            <p className="lead">{rich(HERO.lead)}</p>
                             <p>{HERO.sub}</p>
                             <WaButton message={WA.consult} cta="hero" icon>
                                 {HERO.cta}
@@ -107,7 +108,7 @@ export default function ExaMediaPage() {
                                         {pkg.amount}
                                         <small>{pkg.unit}</small>
                                     </p>
-                                    <p className="per">{pkg.per}</p>
+                                    <p className="per">{rich(pkg.per)}</p>
                                     <div className={pkg.counts.length === 3 ? "counts c3" : "counts c2"}>
                                         {pkg.counts.map((c) => (
                                             <div key={c.what}>
@@ -205,12 +206,13 @@ export default function ExaMediaPage() {
                             <p>
                                 <b>{FINAL.urgency}</b>
                             </p>
-                            <Sign team={FINAL.team} tagline={FINAL.tagline} />
+                            <Sign team={FINAL.team} />
                         </Col>
                     </Part>
                 </article>
             </main>
 
+            <Marquee text={FINAL.tagline} />
             <FamilyFooter current={product.key} />
             <StickyBar title={STICKY.title} sub={STICKY.sub} label={STICKY.label} message={WA.consult} />
         </div>

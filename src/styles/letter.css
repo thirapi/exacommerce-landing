@@ -133,15 +133,6 @@
 .lp-letter footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .lp-letter footer a { color: var(--muted); text-decoration: none; }
 .lp-letter footer a:hover, .lp-letter footer a[aria-current="page"] { color: var(--ink); }
-/* Marquee tagline di atas footer (gaya footer cocokatapiang.com): biru tua → ungu → pink */
-.lp-letter .marquee { overflow: hidden; background: linear-gradient(90deg, #1b2470, #6a2bd1 50%, #e0418f); padding-block: 20px; }
-.lp-letter .mq-track { display: flex; width: max-content; animation: lp-mq 32s linear infinite; }
-.lp-letter .marquee:hover .mq-track { animation-play-state: paused; }
-.lp-letter .mq-group, .lp-letter .mq-item { display: flex; flex-shrink: 0; align-items: center; }
-.lp-letter .mq-item > span { white-space: nowrap; padding-inline: 24px; font: 800 30px/1 var(--sans); text-transform: uppercase; letter-spacing: -0.02em; color: #fff; }
-.lp-letter .mq-item svg { width: 36px; height: 24px; flex-shrink: 0; fill: #fff; }
-@keyframes lp-mq { to { transform: translateX(-50%); } }
-.lp-letter .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Bar WhatsApp menempel di bawah (HP) */
 .lp-letter .sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
@@ -158,9 +149,6 @@
     .lp-letter article > .part:first-child { padding-top: 72px; }
     .lp-letter .cap-site { display: inline; font-weight: inherit; color: inherit; }
     .lp-letter .cap-sep { display: inline; }
-    .lp-letter .marquee { padding-block: 28px; }
-    .lp-letter .mq-item > span { font-size: 48px; padding-inline: 32px; }
-    .lp-letter .mq-item svg { width: 48px; height: 32px; }
     .lp-letter .sticky { display: none; }
     .lp-letter footer { padding-bottom: 28px; }
     .lp-letter .btn { width: auto; display: inline-flex; min-width: 340px; }
@@ -171,5 +159,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .lp-letter * { transition: none !important; }
-    .lp-letter .mq-track { animation: none; }
 }
