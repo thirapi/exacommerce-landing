@@ -9,7 +9,9 @@
     --paper: #ffffff;
     --paper2: #faf7f1;
     --line: #e7e2da;
-    --hl: #ffe58f;
+    /* Stabilo biru → ungu Exantara */
+    --hl: #b9c4ff;
+    --hl2: #d4c2ff;
     --wa: #25d366;
     --wa-hover: #2ee070;
     --wa-ink: #072611;
@@ -44,6 +46,8 @@
 .lp-letter .part + .part { border-top: 1px solid var(--line); }
 .lp-letter .part.tint { background: var(--paper2); border-top: 0; }
 .lp-letter .part.tint + .part { border-top: 0; }
+/* Bagian pertama tepat di bawah kepala surat: jarak atas lebih rapat di HP */
+.lp-letter article > .part:first-child { padding-top: 28px; }
 .lp-letter .kick { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.01em; }
 .lp-letter h1, .lp-letter h2, .lp-letter h3 { font-family: var(--serif); font-weight: 500; color: var(--ink); text-wrap: balance; letter-spacing: -0.02em; }
 .lp-letter h1 { font-size: clamp(42px, 7.4vw, 72px); line-height: 1.02; margin-top: 14px; }
@@ -51,7 +55,7 @@
 .lp-letter h3 { font-size: 26px; line-height: 1.2; margin-top: 32px; }
 .lp-letter .col > p, .lp-letter .part p { margin-top: 18px; color: var(--muted); }
 .lp-letter .lead { font-size: clamp(20px, 2.4vw, 23px); line-height: 1.55; color: var(--ink) !important; }
-.lp-letter mark { background: linear-gradient(transparent 58%, var(--hl) 58%); color: var(--ink); font-weight: 600; padding: 0 1px; }
+.lp-letter mark { background: linear-gradient(90deg, var(--hl), var(--hl2)) 0 88% / 100% 44% no-repeat; color: var(--ink); font-weight: 600; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lp-letter .step { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
 /* Tombol WhatsApp */
 .lp-letter .btn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-top: 28px; padding: 0 22px; border-radius: 12px; background: var(--wa); color: var(--wa-ink); font: 700 17px/1.2 var(--sans); text-decoration: none; text-align: center; transition: background-color .15s ease, transform .15s ease; }
@@ -71,6 +75,9 @@
 .lp-letter .wide { max-width: 1120px; margin: 36px auto 0; padding-left: var(--gl); padding-right: var(--gr); }
 .lp-letter .wide img { border-radius: 14px; width: 100%; }
 .lp-letter figcaption, .lp-letter .cap { margin-top: 10px; font-size: 14px; color: var(--faint); text-align: center; }
+/* Keterangan "domain, teks": di HP jadi dua baris tanpa koma */
+.lp-letter .cap-site { display: block; color: var(--muted); font-weight: 600; }
+.lp-letter .cap-sep { display: none; }
 /* Bukti: daftar klien */
 .lp-letter .clients { margin-top: 24px; border-top: 2px solid var(--ink); }
 .lp-letter .clients li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
@@ -126,6 +133,15 @@
 .lp-letter footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .lp-letter footer a { color: var(--muted); text-decoration: none; }
 .lp-letter footer a:hover, .lp-letter footer a[aria-current="page"] { color: var(--ink); }
+/* Marquee tagline di atas footer (gaya footer cocokatapiang.com): biru tua → ungu → pink */
+.lp-letter .marquee { overflow: hidden; background: linear-gradient(90deg, #1b2470, #6a2bd1 50%, #e0418f); padding-block: 20px; }
+.lp-letter .mq-track { display: flex; width: max-content; animation: lp-mq 32s linear infinite; }
+.lp-letter .marquee:hover .mq-track { animation-play-state: paused; }
+.lp-letter .mq-group, .lp-letter .mq-item { display: flex; flex-shrink: 0; align-items: center; }
+.lp-letter .mq-item > span { white-space: nowrap; padding-inline: 24px; font: 800 30px/1 var(--sans); text-transform: uppercase; letter-spacing: -0.02em; color: #fff; }
+.lp-letter .mq-item svg { width: 36px; height: 24px; flex-shrink: 0; fill: #fff; }
+@keyframes lp-mq { to { transform: translateX(-50%); } }
+.lp-letter .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Bar WhatsApp menempel di bawah (HP) */
 .lp-letter .sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
@@ -139,6 +155,12 @@
 @media (min-width: 720px) {
     .lp-letter { font-size: 19px; }
     .lp-letter .part { padding-block: 88px; }
+    .lp-letter article > .part:first-child { padding-top: 72px; }
+    .lp-letter .cap-site { display: inline; font-weight: inherit; color: inherit; }
+    .lp-letter .cap-sep { display: inline; }
+    .lp-letter .marquee { padding-block: 28px; }
+    .lp-letter .mq-item > span { font-size: 48px; padding-inline: 32px; }
+    .lp-letter .mq-item svg { width: 48px; height: 32px; }
     .lp-letter .sticky { display: none; }
     .lp-letter footer { padding-bottom: 28px; }
     .lp-letter .btn { width: auto; display: inline-flex; min-width: 340px; }
@@ -149,4 +171,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .lp-letter * { transition: none !important; }
+    .lp-letter .mq-track { animation: none; }
 }

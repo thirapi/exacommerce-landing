@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 /**
  * Format ringan untuk copy di _content.ts, supaya tim bisa mengubah teks tanpa menyentuh JSX:
  *   **tebal**   → <b>
- *   ==stabilo== → <mark>  (pakai satu kali per halaman)
+ *   ==stabilo== → <mark>  (kalimat penting; pakai secukupnya)
  *   _miring_    → <i>
  */
 export function rich(text: string): ReactNode {

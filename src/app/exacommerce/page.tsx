@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FamilyFooter } from "@/components/family-footer";
-import { Col, Faq, LetterTop, Paras, Part, Sign, StickyBar, WaButton } from "@/components/letter";
+import { Caption, Col, Faq, LetterTop, Marquee, Paras, Part, Sign, StickyBar, WaButton } from "@/components/letter";
 import { Tracker } from "@/components/tracker";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
@@ -43,7 +43,7 @@ export default function ExaCommercePage() {
                         <Col>
                             <p className="kick">{HERO.kicker}</p>
                             <h1>{HERO.title}</h1>
-                            <p className="lead">{HERO.lead}</p>
+                            <p className="lead">{rich(HERO.lead)}</p>
                             <p>{HERO.sub}</p>
                             <WaButton message={WA.hero} cta="hero" icon>
                                 {HERO.cta}
@@ -52,7 +52,7 @@ export default function ExaCommercePage() {
                         </Col>
                         <figure className="wide">
                             <Image src={heroImg} alt={HERO.imgAlt} priority sizes="(min-width: 1120px) 1080px, 100vw" />
-                            <figcaption>{HERO.imgCaption}</figcaption>
+                            <Caption {...HERO.imgCaption} />
                         </figure>
                     </Part>
 
@@ -75,12 +75,12 @@ export default function ExaCommercePage() {
                         <Col>
                             <p className="step">{TRUSTED.step}</p>
                             <h2>{TRUSTED.title}</h2>
-                            <p>{TRUSTED.body}</p>
+                            <p>{rich(TRUSTED.body)}</p>
                             <h3>{TRUSTED.proofTitle}</h3>
                         </Col>
                         <figure className="wide">
                             <Image src={jmImg} alt={TRUSTED.imgAlt} sizes="(min-width: 1120px) 1080px, 100vw" />
-                            <figcaption>{TRUSTED.imgCaption}</figcaption>
+                            <Caption {...TRUSTED.imgCaption} />
                         </figure>
                         <Col>
                             <ul className="clients">
@@ -131,7 +131,7 @@ export default function ExaCommercePage() {
                             <h2>{PRICE.title}</h2>
                             <div className="price">
                                 <p className="amt">{PRICE.amount}</p>
-                                <p className="per">{PRICE.per}</p>
+                                <p className="per">{rich(PRICE.per)}</p>
                                 <p>{rich(PRICE.argument)}</p>
                                 <div className="row">
                                     <span>{PRICE.renewalLabel}</span>
@@ -180,13 +180,14 @@ export default function ExaCommercePage() {
                                 {FINAL.cta}
                             </WaButton>
                             <p className="btn-note">WhatsApp {formatWhatsapp()}</p>
-                            <Sign team={FINAL.team} tagline={FINAL.tagline} />
+                            <Sign team={FINAL.team} />
                         </Col>
                     </Part>
                 </article>
             </main>
 
-            <FamilyFooter current={product.key} />
+            <Marquee text={FINAL.tagline} />
+            <FamilyFooter current={product.key} links={false} />
             <StickyBar title={STICKY.title} sub={STICKY.sub} label={STICKY.label} message={WA.hero} />
         </div>
     );

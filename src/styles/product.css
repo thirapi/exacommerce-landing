@@ -69,7 +69,7 @@
 .lp-product .links a { text-decoration: none; }
 .lp-product .links a:hover { color: var(--ink); }
 /* Hero */
-.lp-product .hero { padding-block: 48px 64px; overflow: hidden; }
+.lp-product .hero { padding-block: 28px 64px; overflow: hidden; }
 .lp-product .hero-grid { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: center; }
 .lp-product .hero-grid > * { min-width: 0; }
 .lp-product .shots { position: relative; padding-bottom: 28px; }
