@@ -152,14 +152,9 @@
 .lp-product .faq summary::after { content: "+"; position: absolute; right: 4px; top: 13px; font-size: 26px; font-weight: 400; color: var(--a); }
 .lp-product .faq details[open] summary::after { content: "–"; }
 .lp-product .faq details p { padding-bottom: 20px; color: var(--muted); max-width: 62ch; }
-/* Penutup + footer */
+/* Penutup. Halaman diberi ruang bawah seukuran sticky bar (HP) supaya marquee tidak tertutup. */
+.lp-product { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
 .lp-product .tagline { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line-d); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-.lp-product footer { border-top: 1px solid var(--line); padding-block: 28px calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--muted); }
-.lp-product footer .in { width: 100%; max-width: 1260px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-.lp-product footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.lp-product footer a { text-decoration: none; }
-.lp-product footer a:hover, .lp-product footer a[aria-current="page"] { color: var(--ink); }
-.lp-product footer b { color: var(--ink); }
 .lp-product .sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
     padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
@@ -177,8 +172,7 @@
     .lp-product section { padding-block: 112px; }
     .lp-product .price { grid-template-columns: 1.3fr 1fr; }
     .lp-product .sticky { display: none; }
-    .lp-product footer { padding-bottom: 28px; }
-}
+    }
 @media (min-width: 960px) {
     .lp-product .links { display: flex; }
     .lp-product .nav .wrap { height: 72px; }

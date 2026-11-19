@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { FamilyFooter } from "@/components/family-footer";
 import { Marquee } from "@/components/marquee";
 import { Tracker } from "@/components/tracker";
 import { WaLink } from "@/components/wa-link";
@@ -336,7 +335,6 @@ export default function ExaPosPage() {
             </main>
 
             <Marquee text={FINAL.tagline} />
-            <FamilyFooter current={product.key} />
 
             <div className="sticky">
                 <span>

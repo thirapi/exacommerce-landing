@@ -21,7 +21,7 @@ export const WA = {
 };
 
 export const HERO = {
-    kicker: "Untuk pabrik, toko, jasa, kuliner, distributor, sampai UMKM",
+    kicker: "Untuk semua sektor",
     title: "Dicari. Dipercaya. Dihubungi.",
     lead: "Website resmi yang membuat bisnis Anda ditemukan di Google, terlihat meyakinkan, dan ==dihubungi pelanggan, bahkan saat Anda sedang tidur.==",
     sub: "Kami yang membangun semuanya. Anda tinggal membalas pesan yang masuk.",
@@ -109,7 +109,7 @@ export const PROCESS = {
 export const FAQ: { title: string; items: Qa[] } = {
     title: "Masih ragu?",
     items: [
-        { q: "Bisnis saya masih kecil.", a: "Justru itu. Website membuat bisnis yang sedang tumbuh terlihat setara dengan yang sudah besar, mulai Rp250 ribu sebulan." },
+        { q: "Bisnis saya masih kecil.", a: "Justru itu. Website membuat bisnis yang sedang tumbuh terlihat setara dengan yang sudah besar, kurang dari 9k/hari." },
         { q: "Saya sudah punya Instagram atau marketplace.", a: "Di sana Anda menumpang, dan bersebelahan dengan kompetitor. Website adalah rumah Anda sendiri, yang muncul saat orang mencari nama Anda." },
         { q: "Rp3 juta itu mahal.", a: "Rp250 ribu sebulan, ==kurang dari Rp9 ribu per hari==, semua sudah termasuk. Satu pelanggan baru sudah menutupnya." },
         { q: "Saya tidak sempat.", a: "Anda tidak perlu sempat. ==Kami yang mengerjakan.== Waktu Anda cukup untuk mengirim materi dan 2 jam pelatihan." },
@@ -126,4 +126,4 @@ export const FINAL = {
     tagline: "Dicari. Dipercaya. Dihubungi.",
 };
 
-export const STICKY = { title: "Rp3 jt tahun pertama", sub: "Kurang dari Rp9 ribu per hari", label: "Konsultasi gratis" };
+export const STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };

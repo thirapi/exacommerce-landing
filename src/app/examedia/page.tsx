@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { FamilyFooter } from "@/components/family-footer";
 import { Col, Faq, LetterTop, Paras, Part, Sign, StickyBar, WaButton } from "@/components/letter";
 import { Marquee } from "@/components/marquee";
 import { Tracker } from "@/components/tracker";
@@ -213,7 +212,6 @@ export default function ExaMediaPage() {
             </main>
 
             <Marquee text={FINAL.tagline} />
-            <FamilyFooter current={product.key} />
             <StickyBar title={STICKY.title} sub={STICKY.sub} label={STICKY.label} message={WA.consult} />
         </div>
     );

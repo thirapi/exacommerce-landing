@@ -58,7 +58,7 @@
 .lp-letter mark { background: linear-gradient(90deg, var(--hl), var(--hl2)) 0 88% / 100% 44% no-repeat; color: var(--ink); font-weight: 600; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lp-letter .step { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
 /* Tombol WhatsApp */
-.lp-letter .btn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-top: 28px; padding: 0 22px; border-radius: 12px; background: var(--wa); color: var(--wa-ink); font: 700 17px/1.2 var(--sans); text-decoration: none; text-align: center; transition: background-color .15s ease, transform .15s ease; }
+.lp-letter .btn { display: flex; width: 100%; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-top: 28px; padding: 0 22px; border-radius: 12px; background: var(--wa); color: var(--wa-ink); font: 700 17px/1.2 var(--sans); white-space: nowrap; text-decoration: none; text-align: center; transition: background-color .15s ease, transform .15s ease; }
 .lp-letter .btn:hover { background: var(--wa-hover); }
 .lp-letter .btn:active { transform: scale(0.99); }
 .lp-letter .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
@@ -83,6 +83,7 @@
 .lp-letter .clients li { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
 .lp-letter .clients q { font-family: var(--serif); font-size: 22px; color: var(--ink); line-height: 1.3; }
 .lp-letter .clients span { font-size: 15px; color: var(--muted); }
+.lp-letter .clients span a { display: block; width: fit-content; }
 /* Tabel dulu vs sekarang */
 .lp-letter .vs { margin-top: 24px; border-top: 2px solid var(--ink); }
 .lp-letter .vs li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -128,12 +129,8 @@
 .lp-letter .sign { margin-top: 36px; color: var(--muted); }
 .lp-letter .sign b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 500; margin-top: 4px; }
 .lp-letter .tagline { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 22px; color: var(--ink); }
-.lp-letter footer { border-top: 1px solid var(--line); background: var(--paper2); padding-block: 28px calc(96px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--muted); }
-.lp-letter footer .in { max-width: 1120px; margin: 0 auto; padding-left: var(--gl); padding-right: var(--gr); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-.lp-letter footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.lp-letter footer a { color: var(--muted); text-decoration: none; }
-.lp-letter footer a:hover, .lp-letter footer a[aria-current="page"] { color: var(--ink); }
-/* Bar WhatsApp menempel di bawah (HP) */
+/* Bar WhatsApp menempel di bawah (HP). Halaman diberi ruang bawah seukuran bar supaya marquee tidak tertutup. */
+.lp-letter { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
 .lp-letter .sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
     border-top: 1px solid var(--line);
@@ -149,13 +146,15 @@
     .lp-letter article > .part:first-child { padding-top: 72px; }
     .lp-letter .cap-site { display: inline; font-weight: inherit; color: inherit; }
     .lp-letter .cap-sep { display: inline; }
+    .lp-letter .clients span a { display: inline; }
     .lp-letter .sticky { display: none; }
-    .lp-letter footer { padding-bottom: 28px; }
-    .lp-letter .btn { width: auto; display: inline-flex; min-width: 340px; }
+        .lp-letter .btn { width: auto; display: inline-flex; min-width: 340px; }
     .lp-letter .btn-note { text-align: left; }
 }
 @media (max-width: 420px) {
     .lp-letter .top .wa-txt { display: none; }
+    /* Tombol tetap satu baris di HP sempit */
+    .lp-letter .btn { padding: 0 14px; gap: 8px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .lp-letter * { transition: none !important; }

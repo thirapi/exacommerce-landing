@@ -93,7 +93,7 @@ export function Caption({ site, text }: { site: string; text: string }) {
 
 
 /** Bar WhatsApp yang menempel di bawah layar HP (disembunyikan di ≥720px lewat CSS). */
-export function StickyBar({ title, sub, label, message }: { title: string; sub: string; label: string; message: string }) {
+export function StickyBar({ title, sub, label, message }: { title: string; sub?: string; label: string; message: string }) {
     return (
         <div className="sticky">
             <span>
