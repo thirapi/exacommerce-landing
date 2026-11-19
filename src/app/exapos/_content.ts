@@ -171,4 +171,5 @@ export const FINAL = {
     note: "Rp5 juta/tahun.",
 };
 
-export const STICKY = { title: "Rp5 jt/tahun", sub: "Nggak sampai Rp14 ribu sehari", label: "Lihat demo" };
+// Rp5 jt/tahun ÷ 365 hari ≈ Rp13.700.
+export const STICKY = { title: "Kurang dari Rp14rb\u2011an/hari", label: "Lihat demo" };

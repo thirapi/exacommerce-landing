@@ -339,7 +339,6 @@ export default function ExaPosPage() {
             <div className="sticky">
                 <span>
                     <b>{STICKY.title}</b>
-                    {STICKY.sub}
                 </span>
                 <WaLink className="btn btn-p" message={WA.demo} cta="sticky">
                     {STICKY.label}

@@ -191,4 +191,5 @@ export const FINAL = {
     tagline: "Dilihat. Diingat. Dipilih.",
 };
 
-export const STICKY = { title: "Konsultasi gratis", sub: "Mulai Rp2 jt/bulan", label: "Chat WhatsApp" };
+// Rp2 jt/bulan ÷ 30 hari ≈ Rp66.700.
+export const STICKY = { title: "Kurang dari Rp67rb\u2011an/hari", label: "Konsultasi gratis" };

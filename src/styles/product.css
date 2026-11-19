@@ -172,7 +172,8 @@
     .lp-product section { padding-block: 112px; }
     .lp-product .price { grid-template-columns: 1.3fr 1fr; }
     .lp-product .sticky { display: none; }
-    }
+    .lp-product { padding-bottom: 0; }
+}
 @media (min-width: 960px) {
     .lp-product .links { display: flex; }
     .lp-product .nav .wrap { height: 72px; }

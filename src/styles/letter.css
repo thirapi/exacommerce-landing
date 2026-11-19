@@ -148,7 +148,8 @@
     .lp-letter .cap-sep { display: inline; }
     .lp-letter .clients span a { display: inline; }
     .lp-letter .sticky { display: none; }
-        .lp-letter .btn { width: auto; display: inline-flex; min-width: 340px; }
+    .lp-letter { padding-bottom: 0; }
+    .lp-letter .btn { width: auto; display: inline-flex; min-width: 340px; }
     .lp-letter .btn-note { text-align: left; }
 }
 @media (max-width: 420px) {

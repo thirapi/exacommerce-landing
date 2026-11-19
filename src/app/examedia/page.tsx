@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: META.description,
     alternates: { canonical: "/" },
     robots: { index: true, follow: true },
-    icons: { icon: "/assets/exantara-mark.svg" },
+    icons: { icon: "/assets/examedia-mark.svg" },
     // Gambar share dibuat oleh opengraph-image.tsx di folder ini.
     openGraph: { type: "website", locale: "id_ID", title: META.title, description: META.description, url: "/" },
     twitter: { card: "summary_large_image", title: META.title, description: META.description },
@@ -26,7 +26,7 @@ export default function ExaMediaPage() {
     return (
         <div className="lp-letter" data-product={product.key}>
             <Tracker event={product.event} />
-            <LetterTop name={product.name} />
+            <LetterTop name={product.name} logo="/assets/examedia-mark.svg" />
 
             <main id="top">
                 <article>
@@ -212,7 +212,7 @@ export default function ExaMediaPage() {
             </main>
 
             <Marquee text={FINAL.tagline} />
-            <StickyBar title={STICKY.title} sub={STICKY.sub} label={STICKY.label} message={WA.consult} />
+            <StickyBar title={STICKY.title} label={STICKY.label} message={WA.consult} />
         </div>
     );
 }

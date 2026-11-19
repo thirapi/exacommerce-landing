@@ -8,12 +8,13 @@ import { WaLink } from "./wa-link";
 
 export type Qa = { q: string; a: string };
 
-export function LetterTop({ name }: { name: string }) {
+/** Kepala surat. `logo` = ikon produk di /public (default: tanda Exantara). */
+export function LetterTop({ name, logo = "/assets/exantara-mark.svg" }: { name: string; logo?: string }) {
     return (
         <header className="top">
             <div className="in">
                 <a className="brand" href="#top">
-                    <Image src="/assets/exantara-mark.svg" alt="" width={28} height={28} priority />
+                    <Image src={logo} alt="" width={28} height={28} priority />
                     <b>{name}</b>
                 </a>
                 <span className="wa-txt">
