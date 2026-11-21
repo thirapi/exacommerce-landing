@@ -5,6 +5,7 @@
 // profile Rp5 jt/video (1 utama + 3 pendek). Label "Paling dipilih" hanya bila memang
 // paket terlaris (SHOW_POPULAR_LABEL). Tidak menjanjikan angka followers/penjualan.
 
+import type { Shape } from "@/components/count-shapes";
 import type { Qa } from "@/components/letter";
 
 /** Tampilkan label "Paling dipilih" di paket sosmed. Matikan bila belum ada datanya. */
@@ -45,6 +46,75 @@ export const STORY = {
     question: "Saat seseorang mencari kue ulang tahun untuk anaknya, toko mana yang dia hubungi?",
 };
 
+/**
+ * Foto ilustrasi untuk feed "toko kedua" (hero & cerita) dan contoh hasil video di paket.
+ * Sementara pakai foto stok Unsplash (lihat public/assets/examedia/CREDITS.md).
+ * Ganti file di public/assets/examedia/ dengan konten klien asli begitu ada izinnya.
+ */
+export type FeedPhoto = { src: string; alt: string; reel?: boolean };
+
+const photo = (n: number, alt: string, reel?: boolean): FeedPhoto => ({ src: `/assets/examedia/feed-${String(n).padStart(2, "0")}.webp`, alt, reel });
+
+export const FEED = {
+    /** Sembilan postingan terakhir toko yang rutin posting. `reel` = tampil dengan tanda Reels. */
+    busy: [
+        photo(1, "Kue ulang tahun dan cupcake warna pastel"),
+        photo(2, "Kue cokelat berlapis krim", true),
+        photo(3, "Cupcake krim merah muda dengan ceri"),
+        photo(4, "Penjual menata roti di etalase toko"),
+        photo(5, "Cupcake dengan lilin kembang api", true),
+        photo(6, "Croissant dan stroberi di piring"),
+        photo(7, "Potongan kue cokelat"),
+        photo(8, "Kotak berisi cupcake warna-warni"),
+        photo(9, "Roti dan croissant baru matang"),
+    ],
+    /** Lima postingan toko yang posting "kalau sempat" (Instagram menyusunnya rapat dari kiri atas). */
+    quiet: [
+        photo(16, "Muffin cokelat di meja"),
+        photo(10, "Croissant dan selai madu"),
+        photo(17, "Cupcake krim biru"),
+        photo(15, "Potongan kue cokelat dengan ceri"),
+        photo(18, "Kue di rak saji"),
+    ],
+    /** Foto untuk gambaran isi paket: 16 feed, 4 Reels, 12 Story (diambil bergiliran dari foto feed). */
+    pool: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18].map((n) => photo(n, "")),
+    /** Contoh hasil satu kali syuting: satu video utama dan tiga video pendek. */
+    video: {
+        main: { src: "/assets/examedia/video-wide.webp", alt: "Cuplikan video utama: suasana toko roti" },
+        shorts: [photo(12, "Video pendek: croissant di tangan"), photo(13, "Video pendek: cupcake berlilin"), photo(14, "Video pendek: cupcake taburan warna")],
+    },
+};
+
+/**
+ * Isi tiruan layar profil Instagram dua toko fiktif dari cerita. Hanya ilustrasi UI, bukan data klien.
+ * Jumlah pengikut sengaja dibuat mirip: bedanya ada di keaktifan posting, bukan janji angka followers.
+ */
+export const PROFILES = {
+    quiet: {
+        handle: "tokopertama",
+        name: "Toko Pertama",
+        category: "Toko kue",
+        bio: ["Kue ulang tahun"],
+        stats: { posts: "5", followers: "1.204", following: "96" },
+        highlights: [] as { label: string; src: string }[],
+    },
+    busy: {
+        handle: "tokokedua",
+        name: "Toko Kedua",
+        category: "Toko kue",
+        bio: ["Kue ulang tahun & hampers", "Pesan H-2 lewat WhatsApp"],
+        stats: { posts: "186", followers: "1.312", following: "88" },
+        highlights: [
+            { label: "Menu", src: FEED.busy[0].src },
+            { label: "Testimoni", src: FEED.busy[3].src },
+            { label: "Promo", src: FEED.busy[7].src },
+            { label: "Lokasi", src: FEED.busy[8].src },
+        ],
+    },
+    /** Pencarian Instagram calon pembeli (bagian "pelanggan yang batal membeli"). */
+    search: "kue ulang tahun",
+};
+
 export const PROBLEM = {
     title: "Pelanggan yang batal membeli tidak pernah bilang alasannya.",
     body: "Mereka tidak menelepon untuk bilang _“Saya nggak jadi beli karena Instagram Anda sepi.”_ Mereka cukup menutup aplikasi, lalu ==membuka akun kompetitor Anda.==",
@@ -74,7 +144,8 @@ export type Package = {
     amount: string;
     unit: string;
     per: string;
-    counts: { n: string; what: string }[];
+    /** `shape` = bentuk konten yang digambar di samping angka (lihat components/count-shapes.tsx). */
+    counts: { n: string; what: string; shape: Shape }[];
     includes: string[];
     quote?: string;
     excludes: string;
@@ -92,9 +163,9 @@ export const PACKAGES: Package[] = [
         unit: "/bulan",
         per: "==Kurang dari Rp67 ribu per hari==, sekitar Rp62 ribu per konten. Dikerjakan satu tim: strategist, desainer, copywriter, video editor.",
         counts: [
-            { n: "16", what: "desain feed & carousel" },
-            { n: "4", what: "video Reels" },
-            { n: "12", what: "Instagram Story" },
+            { n: "16", what: "desain feed & carousel", shape: "feed" },
+            { n: "4", what: "video Reels", shape: "reel" },
+            { n: "12", what: "Instagram Story", shape: "story" },
         ],
         includes: [
             "Strategi & kalender konten bulanan",
@@ -115,8 +186,8 @@ export const PACKAGES: Package[] = [
         unit: "/video",
         per: "Satu syuting, empat video. Sekitar Rp1,25 juta per video.",
         counts: [
-            { n: "1", what: "video utama 2–3 menit" },
-            { n: "3", what: "video pendek untuk Reels & TikTok (bonus)" },
+            { n: "1", what: "video utama 2–3 menit", shape: "wide" },
+            { n: "3", what: "video pendek untuk Reels & TikTok (bonus)", shape: "short" },
         ],
         includes: [
             "Konsep & naskah, dibuat bersama Anda",
