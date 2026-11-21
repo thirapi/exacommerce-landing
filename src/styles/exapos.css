@@ -1,0 +1,148 @@
+/* Tambahan khusus ExaPOS, dimuat setelah product.css. Arah: "struk" — benda yang setiap hari dipegang pemilik toko.
+   Struk dipakai di dua tempat: alur "sekali catat" dan harga. Catatan yang tercecer digambar sebagai kertas sungguhan. */
+.lp-product {
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --hand: var(--font-hand), "Segoe Print", cursive;
+    --paper: #fbfaf6;
+    --app-bg: #f4f5fa;
+}
+
+/* ---------- Hero: screenshot asli lebih besar, keluar ke tepi kanan layar ---------- */
+@media (min-width: 960px) {
+    .lp-product .hero-grid { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 56px; }
+    .lp-product .hero .shots { margin-right: calc(-1 * max(var(--gr), (100vw - 1260px) / 2 + var(--gr))); padding-bottom: 36px; }
+    .lp-product .hero .browser { border-radius: 14px 0 0 14px; border-right: 0; }
+    .lp-product .hero .phone { right: auto; left: -36px; bottom: 0; width: 24%; max-width: 190px; }
+    .lp-product .hero .shot-cap { padding-left: calc(24% - 36px + 16px); }
+}
+
+/* ---------- Struk thermal ---------- */
+.lp-product .rc { margin: 0; width: 100%; max-width: 340px; filter: drop-shadow(0 18px 22px rgba(17, 20, 24, 0.16)); }
+.lp-product .rc-paper {
+    padding: 22px 20px 34px; background: var(--paper); color: #23262d; font: 13.5px/1.55 var(--mono);
+    /* Tepi bawah bergerigi seperti struk yang disobek */
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+}
+.lp-product .rc-head { text-align: center; font-weight: 700; letter-spacing: 0.08em; }
+.lp-product .rc-sub { margin-top: 2px; text-align: center; white-space: pre-line; font-size: 12.5px; color: #6b6f78; }
+.lp-product .rc hr { margin: 10px 0; border: 0; border-top: 1.5px dashed #b9bcc4; }
+.lp-product .rc-row { display: flex; justify-content: space-between; gap: 12px; }
+.lp-product .rc-row > span:last-child:not(:first-child) { text-align: right; white-space: nowrap; }
+.lp-product .rc-row-sub { color: #6b6f78; }
+.lp-product .rc-total { margin: 4px 0 2px; font-size: 16px; font-weight: 700; }
+.lp-product .rc-center { text-align: center; color: #6b6f78; }
+
+/* ---------- Catatan yang tercecer ---------- */
+.lp-product .scraps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+.lp-product .scrap.n5 { grid-column: 1 / -1; }
+.lp-product .scrap.n5 > div { min-height: 0; }
+.lp-product .scrap > div { display: flex; align-items: flex-start; min-height: 112px; }
+.lp-product .scrap p { margin-top: 12px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.lp-product .scrap p b { display: block; color: var(--ink); }
+.lp-product .paper { display: flex; flex-direction: column; max-width: 100%; box-shadow: 0 8px 16px -8px rgba(17, 20, 24, 0.3); }
+.lp-product .paper span, .lp-product .paper small, .lp-product .paper b { display: block; }
+/* Buku tulis bergaris, tulisan pulpen */
+.lp-product .paper.book { padding: 8px 14px 10px 26px; background: #fff linear-gradient(90deg, transparent 17px, #f2a7a7 17px 18px, transparent 18px); font: 500 21px/28px var(--hand); color: #283593; transform: rotate(-2deg); }
+.lp-product .paper.book span { border-bottom: 1px solid #cfd8ea; }
+/* Nota grosir (kertas karbon) */
+.lp-product .paper.nota { padding: 10px 14px 12px; background: #fdeef1; font: 500 20px/1.2 var(--hand); color: #2c2f7a; transform: rotate(1.6deg); }
+.lp-product .paper.nota b { font: 800 12px/1 var(--sans); letter-spacing: 0.14em; color: #8a2b45; }
+.lp-product .paper.nota small { margin: 2px 0 6px; font: 600 11px/1.3 var(--sans); color: #8a2b45; }
+.lp-product .paper.nota .sum { margin-top: 6px; padding-top: 4px; border-top: 1px dashed #d79aab; font-weight: 700; }
+/* Kertas tempel */
+.lp-product .paper.sticky-note { padding: 14px 16px; background: #ffe98a; font: 700 22px/1.15 var(--hand); color: #3b3418; transform: rotate(-1.4deg); }
+/* Hitungan uang laci */
+.lp-product .paper.drawer { gap: 2px; padding: 12px 14px; background: #fff; border: 1px solid var(--line); font-size: 13px; color: var(--muted); transform: rotate(1deg); }
+.lp-product .paper.drawer b { display: inline; margin-left: 6px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lp-product .paper.drawer .diff, .lp-product .paper.drawer .diff b { color: #b91c1c; }
+/* Chat WhatsApp dari cabang */
+.lp-product .paper.chat { padding: 8px 12px; background: #e3fcd6; border-radius: 12px 12px 12px 3px; font-size: 15px; line-height: 1.35; color: #111b21; box-shadow: 0 1px 1px rgba(17, 20, 24, 0.12); }
+.lp-product .paper.chat small { font-size: 12px; font-weight: 700; color: #1f8f5f; }
+.lp-product .paper.chat i { margin-left: 10px; font-size: 11px; font-style: normal; color: #667781; }
+.lp-product .paper.chat span { display: block; }
+
+/* ---------- Alur: satu struk, lima hasil ---------- */
+.lp-product .fmap { margin-top: 36px; display: grid; }
+.lp-product .fx { position: relative; display: grid; gap: 12px; margin: 28px 0 0 24px; padding-left: 28px; }
+.lp-product .fx::before { content: ""; position: absolute; left: 0; top: -28px; height: 28px; border-left: 2px solid var(--a); }
+.lp-product .fx li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 6px 16px; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+/* Angka selalu di posisi yang sama: di bawah (layar sempit) atau rata kanan (layar lebar), tidak ikut panjang teks */
+@media (min-width: 600px) {
+    .lp-product .fx li { grid-template-columns: minmax(0, 1fr) auto; }
+    .lp-product .fx strong { text-align: right; }
+}
+.lp-product .fx li::before { content: ""; position: absolute; left: -29px; top: 50%; width: 28px; border-top: 2px solid var(--a); }
+.lp-product .fx li::after { content: ""; position: absolute; left: -29px; top: -7px; bottom: -7px; border-left: 2px solid var(--a); }
+.lp-product .fx li:last-child::after { bottom: 50%; }
+.lp-product .fx li > span { min-width: 0; }
+.lp-product .fx b { display: block; font-size: 17px; letter-spacing: -0.01em; }
+.lp-product .fx small { display: block; font-size: 14px; color: var(--muted); }
+.lp-product .fx strong { font-size: 17px; font-weight: 800; color: var(--a); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lp-product .fmap + .note { margin-top: 18px; }
+@media (min-width: 960px) {
+    .lp-product .fmap { grid-template-columns: 340px minmax(0, 1fr); align-items: center; }
+    .lp-product .fx { margin: 0; padding-left: 64px; }
+    .lp-product .fx::before { top: 50%; left: 0; width: 36px; height: 0; border-left: 0; border-top: 2px solid var(--a); }
+    .lp-product .fx li:first-child::after { top: 50%; }
+    .lp-product .fx li { padding: 14px 20px; }
+}
+/* Gerak mengikuti scroll: struk "tercetak", lalu hasil menyala satu per satu (Chrome/Edge; browser lain tampil diam) */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .lp-product .rc-print .rc-paper { animation: rc-print linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+        /* Hanya isi kartu yang bergerak; kartu & garis penghubung (::before/::after) tetap diam supaya garisnya selalu lurus. */
+        .lp-product .fx li > * { animation: fx-on linear both; animation-timeline: view(); animation-range: entry 40% cover 40%; }
+    }
+}
+@keyframes rc-print {
+    from { clip-path: inset(0 0 72% 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+@keyframes fx-on {
+    from { opacity: 0.2; transform: translateX(-10px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- Harga: struk di latar gelap ---------- */
+.lp-product .price .box { margin-top: 22px; }
+.lp-product .rc-price { justify-self: start; }
+@media (min-width: 720px) {
+    .lp-product .price { align-items: center; }
+    .lp-product .rc-price { justify-self: end; }
+}
+
+@media (max-width: 480px) {
+    .lp-product .paper.book { padding-left: 22px; font-size: 17px; line-height: 24px; background-position: -3px 0; }
+    .lp-product .paper.book span { white-space: nowrap; }
+    .lp-product .paper:is(.nota, .sticky-note) { font-size: 18px; }
+}
+
+/* ---------- Screenshot asli (scripts/exapos-shots) ---------- */
+/* Hero: HP kasir di depan dashboard */
+.lp-product .hero .phone { border-width: 6px; border-radius: 28px; }
+.lp-product .hero .phone img { aspect-ratio: 412 / 780; object-fit: cover; object-position: top; }
+/* Bingkai perangkat: tablet & HP, bezel gelap tipis */
+.lp-product .device { margin: 0 auto; overflow: hidden; background: var(--ink); border: 8px solid var(--ink); box-shadow: 0 30px 50px -30px rgba(17, 20, 24, 0.45); }
+.lp-product .device img { width: 100%; height: auto; }
+.lp-product .device.tablet { max-width: 640px; border-width: 10px; border-radius: 26px; }
+.lp-product .device.tablet img { border-radius: 14px; }
+.lp-product .device.phone-lg { max-width: 300px; border-radius: 36px; }
+.lp-product .device.phone-lg img { border-radius: 28px; aspect-ratio: 412 / 760; object-fit: cover; object-position: top; }
+/* Potongan layar desktop: kartu putih, sudut membulat, tanpa bingkai browser palsu */
+.lp-product .shot { overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--app-bg); box-shadow: 0 24px 44px -32px rgba(17, 20, 24, 0.35); }
+.lp-product .shot img { width: 100%; height: auto; }
+.lp-product .shot.wide { margin-top: 40px; }
+.lp-product .shot.card { width: 100%; max-width: 368px; justify-self: center; border: 0; background: #fff; }
+/* Tabel hak akses panjang: tampilkan baris-baris atas, sisanya memudar */
+.lp-product .shot.fade { max-height: 520px; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+/* Pembukuan: judul & poin di atas, layar utang selebar wadah di bawah */
+.lp-product .lead-row { max-width: 1040px; }
+@media (min-width: 960px) {
+    .lp-product .lead-row .ck { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+}
+/* HP: tabel utang tetap terbaca — gambar selebar aslinya, digeser ke samping di dalam kotaknya */
+@media (max-width: 719px) {
+    .lp-product .shot.wide { overflow-x: auto; overscroll-behavior-x: contain; }
+    .lp-product .shot.wide img { width: 760px; max-width: none; }
+}

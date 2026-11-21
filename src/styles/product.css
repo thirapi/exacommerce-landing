@@ -1,6 +1,6 @@
 /* Arah A · Produk di depan — dipakai ExaPOS.
    Hero dua kolom (janji kiri, layar aplikasi kanan), fitur zig-zag teks + potongan layar.
-   Warna mengikuti aplikasi ExaPOS (indigo). Tampilan terang saja (sengaja).
+   Warna mengikuti aplikasi ExaPOS (teal, sama dengan --brand di exapos-app). Tampilan terang saja (sengaja).
    Semua selektor di bawah .lp-product. Sumber desain: design/product.css (mockup). */
 .lp-product {
     --ink: #111418;
@@ -11,10 +11,10 @@
     --soft: #f5f6fa;
     --line: #e4e7ee;
     --line-d: #2c313b;
-    --a: #4f46e5;
-    --a-hover: #4338ca;
-    --a-soft: #eef0ff;
-    --a-light: #a5b4fc;
+    --a: #0b7a84;
+    --a-hover: #08646c;
+    --a-soft: #e8f6f7;
+    --a-light: #10c5d0;
     --good: #15803d;
     --warn: #b45309;
     --sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -85,13 +85,7 @@
 /* Masalah */
 .lp-product .split { display: grid; grid-template-columns: 1fr; gap: 32px; }
 .lp-product .split > * { min-width: 0; }
-.lp-product .scatter { border-top: 2px solid var(--ink); }
-.lp-product .scatter li { display: grid; grid-template-columns: 140px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
-.lp-product .scatter b { color: var(--ink); }
 .lp-product .punch { margin-top: 22px; font-weight: 700; font-size: 19px; line-height: 1.45; color: var(--ink); max-width: 40ch; }
-/* Alur */
-.lp-product .flow { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: clamp(19px, 2.4vw, 24px); font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
-.lp-product .flow li + li::before { content: "→"; color: var(--a); margin: 0 12px; }
 /* Baris zig-zag */
 .lp-product .row { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
 .lp-product .row > * { min-width: 0; }
@@ -99,30 +93,6 @@
 .lp-product .ck { margin-top: 20px; }
 .lp-product .ck li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .lp-product .ck b { color: var(--ink); }
-.lp-product .frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); box-shadow: 0 20px 40px -28px rgba(17, 20, 24, 0.3); }
-.lp-product .frame.crop { aspect-ratio: 4 / 3; max-width: 100%; }
-.lp-product .frame.crop img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.lp-product .frame.tall { max-width: 300px; margin: 0 auto; border: 6px solid var(--ink); border-radius: 26px; }
-/* Potongan UI buatan (bila tak ada screenshot) */
-.lp-product .ui { padding: 18px; display: grid; gap: 10px; }
-.lp-product .ui .t { font-size: 13px; font-weight: 700; color: var(--muted); }
-.lp-product .ui .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
-.lp-product .ui .item small { display: block; font-size: 12px; color: var(--faint); }
-.lp-product .ui .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.lp-product .pill.late { background: #fee2e2; color: #b91c1c; }
-.lp-product .pill.soon { background: #fef3c7; color: var(--warn); }
-.lp-product .pill.ok { background: #dcfce7; color: var(--good); }
-.lp-product .ui .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
-.lp-product .per100 { display: flex; height: 48px; border-radius: 12px; overflow: hidden; font-size: 13px; font-weight: 700; }
-.lp-product .per100 span { display: grid; place-items: center; min-width: 0; }
-.lp-product .per100 .m { flex: 0 0 62%; background: #e0e3ec; }
-.lp-product .per100 .b { flex: 0 0 23%; background: #c7cbd8; }
-.lp-product .per100 .u { flex: 0 0 15%; background: var(--a); color: #fff; }
-.lp-product .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
-.lp-product .roles { display: grid; gap: 8px; }
-.lp-product .roles li { display: grid; grid-template-columns: 76px 1fr; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
-.lp-product .roles b { color: var(--ink); }
-.lp-product .roles .own { border-color: var(--a); background: var(--a-soft); }
 /* Tabel dulu vs sekarang */
 .lp-product .vs { margin-top: 32px; width: 100%; border-collapse: collapse; }
 .lp-product .vs thead { display: none; }
@@ -136,7 +106,6 @@
 .lp-product .price > * { min-width: 0; }
 .lp-product .mega { font-size: clamp(64px, 13vw, 112px); line-height: 0.95; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap; }
 .lp-product .mega small { font-size: 0.26em; font-weight: 700; letter-spacing: -0.01em; color: #9aa1ad; margin-left: 6px; }
-.lp-product .incl { margin-top: 16px; color: #b9bec8; max-width: 52ch; }
 .lp-product .box { color: #b9bec8; font-size: 18px; max-width: 40ch; }
 .lp-product .box b { color: #fff; }
 /* Demo */
@@ -165,7 +134,6 @@
 .lp-product .sticky .btn { min-height: 44px; font-size: 15px; padding: 0 16px; }
 @media (max-width: 480px) {
     .lp-product .hero .btn { width: 100%; }
-    .lp-product .scatter li { grid-template-columns: 1fr; gap: 0; }
 }
 @media (min-width: 720px) {
     .lp-product { font-size: 18px; }

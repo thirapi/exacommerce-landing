@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Caveat } from "next/font/google";
 import { Marquee } from "@/components/marquee";
+import { Receipt } from "@/components/receipt";
 import { Tracker } from "@/components/tracker";
 import { WaLink } from "@/components/wa-link";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { kern, rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
-import dashImg from "../../../public/assets/dashboard-wide.jpg";
-import kasirImg from "../../../public/assets/kasir-mobile.jpg";
-import { BOOKS, CALM, CASHIER, DEMO, FAQ, FINAL, FLOW, HERO, META, NAV, PRICE, PROBLEM, STICKY, VERSUS, WA } from "./_content";
+// Screenshot asli dari toko contoh (scripts/exapos-shots), resolusi 2-3x.
+import dashImg from "../../../public/assets/exapos/dashboard.webp";
+import dashHpImg from "../../../public/assets/exapos/dashboard-hp.webp";
+import rolesImg from "../../../public/assets/exapos/hak-akses.webp";
+import kasirHpImg from "../../../public/assets/exapos/kasir-hp.webp";
+import kasirImg from "../../../public/assets/exapos/kasir-tablet.webp";
+import rp100Img from "../../../public/assets/exapos/laba-rugi-rp100.webp";
+import debtsImg from "../../../public/assets/exapos/pembelian-utang.webp";
+import { BOOKS, CALM, CASHIER, DEMO, FAQ, FINAL, FLOW, HERO, META, NAV, PRICE, PROBLEM, RECEIPT, SCRAPS, STICKY, VERSUS, WA } from "./_content";
 import "@/styles/product.css";
+import "@/styles/exapos.css";
+
+// Tulisan tangan untuk tiruan catatan yang tercecer (buku, nota, kertas tempel).
+const hand = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand", display: "swap" });
 
 const product = PRODUCTS.exapos;
 
@@ -26,10 +38,64 @@ export const metadata: Metadata = {
         title: META.title,
         description: META.description,
         url: "/",
-        images: [{ url: "/assets/dashboard-wide.jpg", width: 1440, height: 900 }],
+        images: [{ url: "/assets/exapos/og.jpg", width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", title: META.title, description: META.description },
 };
+
+/** Catatan toko yang tercecer: buku, nota, kertas tempel, hitungan laci, chat cabang. Urutan = PROBLEM.scattered. */
+function Scraps() {
+    const visuals = [
+        <div className="paper book" key="book">
+            {SCRAPS.book.map((l) => (
+                <span key={l}>{l}</span>
+            ))}
+        </div>,
+        <div className="paper nota" key="nota">
+            <b>NOTA</b>
+            <small>{SCRAPS.nota.from}</small>
+            {SCRAPS.nota.lines.map((l) => (
+                <span key={l}>{l}</span>
+            ))}
+            <span className="sum">{SCRAPS.nota.total}</span>
+        </div>,
+        <div className="paper sticky-note" key="sticky">
+            {SCRAPS.sticky.map((l) => (
+                <span key={l}>{l}</span>
+            ))}
+        </div>,
+        <div className="paper drawer" key="drawer">
+            <span>
+                Hitung laci <b>{SCRAPS.drawer.counted}</b>
+            </span>
+            <span>
+                Seharusnya <b>{SCRAPS.drawer.expected}</b>
+            </span>
+            <span className="diff">
+                Selisih <b>{SCRAPS.drawer.diff}</b>
+            </span>
+        </div>,
+        <div className="paper chat" key="chat">
+            <small>{SCRAPS.chat.from}</small>
+            <span>
+                {SCRAPS.chat.text}
+                <i>{SCRAPS.chat.time}</i>
+            </span>
+        </div>,
+    ];
+    return (
+        <ul className="scraps">
+            {PROBLEM.scattered.map((s, i) => (
+                <li key={s.what} className={`scrap n${i + 1}`}>
+                    <div aria-hidden="true">{visuals[i]}</div>
+                    <p>
+                        <b>{s.what}</b> {s.where}
+                    </p>
+                </li>
+            ))}
+        </ul>
+    );
+}
 
 function Points({ items }: { items: string[] }) {
     return (
@@ -42,10 +108,8 @@ function Points({ items }: { items: string[] }) {
 }
 
 export default function ExaPosPage() {
-    const { modal, biaya, untung } = CALM.per100;
-
     return (
-        <div className="lp-product">
+        <div className={`lp-product ${hand.variable}`}>
             <Tracker event={product.event} />
 
             <header className="nav">
@@ -88,10 +152,10 @@ export default function ExaPosPage() {
                         <div>
                             <div className="shots">
                                 <div className="browser">
-                                    <Image src={dashImg} alt={HERO.dashAlt} priority sizes="(min-width: 960px) 680px, 100vw" />
+                                    <Image src={dashImg} alt={HERO.dashAlt} priority placeholder="blur" sizes="(min-width: 960px) 820px, 100vw" />
                                 </div>
                                 <div className="phone">
-                                    <Image src={kasirImg} alt={HERO.kasirAlt} priority sizes="170px" />
+                                    <Image src={kasirHpImg} alt={HERO.kasirAlt} priority sizes="(min-width: 960px) 190px, 30vw" />
                                 </div>
                             </div>
                             <p className="shot-cap">{HERO.caption}</p>
@@ -110,14 +174,7 @@ export default function ExaPosPage() {
                             ))}
                         </div>
                         <div>
-                            <ul className="scatter">
-                                {PROBLEM.scattered.map((s) => (
-                                    <li key={s.what}>
-                                        <b>{s.what}</b>
-                                        {s.where}
-                                    </li>
-                                ))}
-                            </ul>
+                            <Scraps />
                             <p className="punch">{rich(PROBLEM.punch)}</p>
                         </div>
                     </div>
@@ -127,11 +184,37 @@ export default function ExaPosPage() {
                     <div className="wrap">
                         <h2>{kern(FLOW.title)}</h2>
                         <p className="body">{FLOW.intro}</p>
-                        <ol className="flow">
-                            {FLOW.steps.map((s) => (
-                                <li key={s}>{s}</li>
-                            ))}
-                        </ol>
+                        <div className="fmap">
+                            <Receipt
+                                className="rc-print"
+                                head={RECEIPT.shop}
+                                sub={`${RECEIPT.no}\n${RECEIPT.time}\nKasir: ${RECEIPT.cashier}`}
+                                label={`Contoh struk ${RECEIPT.no}: ${RECEIPT.items[0].name}, total Rp${RECEIPT.total}, dibayar ${RECEIPT.pay.label}`}
+                                rows={[
+                                    { kind: "rule" },
+                                    ...RECEIPT.items.map((it) => ({ kind: "line" as const, left: it.name, sub: <><span>{it.qty}</span><span>{it.total}</span></> })),
+                                    { kind: "rule" },
+                                    { kind: "line", left: "Subtotal", right: RECEIPT.subtotal },
+                                    { kind: "line", left: RECEIPT.tax.label, right: RECEIPT.tax.value },
+                                    { kind: "total", left: "TOTAL", right: RECEIPT.total },
+                                    { kind: "line", left: RECEIPT.pay.label, right: RECEIPT.pay.value },
+                                    { kind: "rule" },
+                                    { kind: "center", text: RECEIPT.thanks },
+                                ]}
+                            />
+                            <ol className="fx">
+                                {FLOW.steps.map((step, i) => (
+                                    <li key={step}>
+                                        <span>
+                                            <b>{step}</b>
+                                            <small>{RECEIPT.effects[i].detail}</small>
+                                        </span>
+                                        <strong>{RECEIPT.effects[i].value}</strong>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                        <p className="note">{RECEIPT.note}</p>
                     </div>
                 </section>
 
@@ -144,8 +227,8 @@ export default function ExaPosPage() {
                                 <Points items={CASHIER.points} />
                                 <p className="body">{rich(CASHIER.note)}</p>
                             </div>
-                            <div className="frame tall">
-                                <Image src={kasirImg} alt={CASHIER.imgAlt} sizes="300px" />
+                            <div className="device tablet">
+                                <Image src={kasirImg} alt={CASHIER.imgAlt} placeholder="blur" sizes="(min-width: 960px) 600px, 100vw" />
                             </div>
                         </div>
                     </div>
@@ -153,32 +236,13 @@ export default function ExaPosPage() {
 
                 <section id="pembukuan">
                     <div className="wrap">
-                        <div className="row flip">
-                            <div>
-                                <p className="ey">{BOOKS.eyebrow}</p>
-                                <h2 style={{ marginTop: 10 }}>{kern(BOOKS.title)}</h2>
-                                <Points items={BOOKS.points} />
-                            </div>
-                            <div className="frame">
-                                <div className="ui" aria-label={BOOKS.debts.title}>
-                                    <p className="t">{BOOKS.debts.title}</p>
-                                    {BOOKS.debts.rows.map((r) => (
-                                        <div className="item" key={r.name}>
-                                            <span>
-                                                {r.name}
-                                                <small>{r.detail}</small>
-                                            </span>
-                                            <span className={`pill ${r.tone}`}>{r.status}</span>
-                                        </div>
-                                    ))}
-                                    <div className="item">
-                                        <span>
-                                            <b>{BOOKS.debts.totalLabel}</b>
-                                        </span>
-                                        <span className="amt">{BOOKS.debts.total}</span>
-                                    </div>
-                                </div>
-                            </div>
+                        <div className="lead-row">
+                            <p className="ey">{BOOKS.eyebrow}</p>
+                            <h2 style={{ marginTop: 10 }}>{kern(BOOKS.title)}</h2>
+                            <Points items={BOOKS.points} />
+                        </div>
+                        <div className="shot wide">
+                            <Image src={debtsImg} alt={BOOKS.imgAlt} placeholder="blur" sizes="(min-width: 1260px) 1220px, 100vw" />
                         </div>
                     </div>
                 </section>
@@ -192,48 +256,26 @@ export default function ExaPosPage() {
                                 <p className="body">{rich(CALM.intro)}</p>
                                 <Points items={CALM.points} />
                             </div>
-                            <div className="frame crop">
-                                <Image src={dashImg} alt={CALM.dashAlt} sizes="(min-width: 960px) 560px, 100vw" />
+                            <div className="device phone-lg">
+                                <Image src={dashHpImg} alt={CALM.dashAlt} placeholder="blur" sizes="300px" />
                             </div>
                         </div>
                         <div className="row flip">
                             <div>
                                 <h3>{kern(CALM.reportTitle)}</h3>
                                 <p className="body">{rich(CALM.reportBody)}</p>
-                                <h3 style={{ marginTop: 32 }}>{kern(CALM.rolesTitle)}</h3>
+                            </div>
+                            <div className="shot card">
+                                <Image src={rp100Img} alt={CALM.reportAlt} sizes="368px" />
+                            </div>
+                        </div>
+                        <div className="row">
+                            <div>
+                                <h3>{kern(CALM.rolesTitle)}</h3>
                                 <p className="body">{rich(CALM.rolesBody)}</p>
                             </div>
-                            <div className="frame" style={{ background: "#fff" }}>
-                                <div className="ui">
-                                    <p className="t">{CALM.per100Title}</p>
-                                    <div className="per100" aria-label={`Modal barang Rp${modal}, biaya Rp${biaya}, untung Rp${untung}`}>
-                                        <span className="m" style={{ flexBasis: `${modal}%` }}>
-                                            Rp{modal}
-                                        </span>
-                                        <span className="b" style={{ flexBasis: `${biaya}%` }}>
-                                            Rp{biaya}
-                                        </span>
-                                        <span className="u" style={{ flexBasis: `${untung}%` }}>
-                                            Rp{untung}
-                                        </span>
-                                    </div>
-                                    <p className="legend">
-                                        <span>Modal barang</span>
-                                        <span>Biaya</span>
-                                        <span style={{ color: "var(--a)", fontWeight: 700 }}>Untung Anda</span>
-                                    </p>
-                                    <p className="t" style={{ marginTop: 10 }}>
-                                        Hak akses
-                                    </p>
-                                    <ul className="roles">
-                                        {CALM.roles.map((r) => (
-                                            <li key={r.role} className={r.own ? "own" : undefined}>
-                                                <b>{r.role}</b>
-                                                {r.can}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
+                            <div className="shot card fade">
+                                <Image src={rolesImg} alt={CALM.rolesAlt} sizes="368px" />
                             </div>
                         </div>
                     </div>
@@ -271,14 +313,26 @@ export default function ExaPosPage() {
                             <p className="lead" style={{ color: "#fff" }}>
                                 {PRICE.per}
                             </p>
-                            <p className="incl">{PRICE.includes}</p>
+                            <p className="box">{rich(PRICE.argument)}</p>
                             <div className="cta">
                                 <WaLink className="btn btn-p" message={WA.use} cta="price">
                                     {PRICE.cta}
                                 </WaLink>
                             </div>
                         </div>
-                        <p className="box">{rich(PRICE.argument)}</p>
+                        <Receipt
+                            className="rc-price"
+                            head={PRICE.receipt.head}
+                            sub={PRICE.receipt.sub}
+                            label={`${PRICE.amount}${PRICE.unit}. ${PRICE.includes}`}
+                            rows={[
+                                { kind: "rule" },
+                                ...PRICE.receipt.lines.map((l) => ({ kind: "line" as const, left: l, right: PRICE.receipt.lineValue })),
+                                { kind: "rule" },
+                                { kind: "total", left: "TOTAL", right: PRICE.receipt.total },
+                                { kind: "line", left: PRICE.receipt.perDay.label, right: PRICE.receipt.perDay.value },
+                            ]}
+                        />
                     </div>
                 </section>
 

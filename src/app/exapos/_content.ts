@@ -31,8 +31,8 @@ export const HERO = {
     cta: "Pakai ExaPOS sekarang",
     ctaDemo: "Lihat demo dulu",
     note: "Rp5 juta setahun, ==nggak sampai Rp14 ribu sehari.== Cukup buka di HP, tablet, atau laptop.",
-    dashAlt: "Dashboard ExaPOS: penjualan hari ini, jumlah transaksi, laba kotor, saldo kas, grafik penjualan, dan metode pembayaran",
-    kasirAlt: "Layar kasir ExaPOS di HP",
+    dashAlt: "Dashboard ExaPOS di laptop: penjualan hari ini, jumlah transaksi, laba kotor, saldo kas, grafik penjualan 7 hari, metode pembayaran, produk terlaris, stok menipis, dan transaksi terakhir",
+    kasirAlt: "Layar kasir ExaPOS di HP: keranjang berisi topi dan tote bag, total dengan PPN 11%, dan tombol bayar",
     caption: "Tampilan asli ExaPOS. Dashboard di laptop, kasir di HP.",
 };
 
@@ -58,6 +58,41 @@ export const FLOW = {
     steps: ["Kurangi stok", "Tambah kas", "Catat pajak", "Hitung modal & untung", "Update laporan keuangan"],
 };
 
+/**
+ * Contoh satu transaksi untuk diagram "sekali catat". Sama dengan transaksi di toko contoh yang tampil di screenshot
+ * (scripts/exapos-shots/seed.mjs): Transaksi Terakhir INV-261122-0462, Andi Pratama, QRIS, Rp98.790;
+ * Kaos Polos Premium Hitam ukuran L, stok 117 → 116, harga modal Rp55.000. `effects` berurutan sama dengan FLOW.steps.
+ */
+export const RECEIPT = {
+    shop: "NAMA TOKO ANDA",
+    no: "INV-261122-0462",
+    time: "22/11/2026 13.11",
+    cashier: "Andi Pratama",
+    items: [{ name: "Kaos Polos Premium Hitam / L", qty: "1 x 89.000", total: "89.000" }],
+    subtotal: "89.000",
+    tax: { label: "PPN 11%", value: "9.790" },
+    total: "98.790",
+    pay: { label: "QRIS", value: "98.790" },
+    thanks: "Terima kasih",
+    effects: [
+        { detail: "Kaos Polos Premium Hitam, ukuran L", value: "117 → 116 pcs" },
+        { detail: "Saldo kas, masuk lewat QRIS", value: "+Rp98.790" },
+        { detail: "PPN keluaran tercatat", value: "Rp9.790" },
+        { detail: "Modal Rp55.000 (harga modal terakhir)", value: "Untung Rp34.000" },
+        { detail: "Laba rugi & neraca hari ini", value: "Sudah ikut" },
+    ],
+    note: "Contoh transaksi dari toko contoh di ExaPOS.",
+};
+
+/** Isi tiruan catatan yang tercecer (bagian "Omzet ramai"). Urutan sama dengan PROBLEM.scattered. Hanya ilustrasi. */
+export const SCRAPS = {
+    book: ["Kaos htm 2 — 178rb", "Kemeja 1 — 149rb", "Jaket ?? — 2__rb"],
+    nota: { from: "UD Maju Jaya", lines: ["Kaos polos 2 lusin", "Jaket denim 6 pcs"], total: "Rp3.250.000" },
+    sticky: ["Utang CV Sinar", "2,4 jt?? jatuh", "tempo kapan ya"],
+    drawer: { counted: "1.215.000", expected: "1.250.000", diff: "−35.000" },
+    chat: { from: "Admin Cabang 2", text: "Bu, rekap cabang 2 nyusul besok ya", time: "22.47" },
+};
+
 export const CASHIER = {
     eyebrow: "Kasir beres",
     title: "Kasir tinggal klik. Hitung-hitungan biar sistem yang urus.",
@@ -69,7 +104,7 @@ export const CASHIER = {
         "**Barang yang stoknya habis nggak bisa dijual.** Nggak ada lagi cerita “sudah dibayar, ternyata barangnya nggak ada”.",
     ],
     note: "_Kasir baru? Hari pertama sudah bisa langsung jaga kasir._",
-    imgAlt: "Layar kasir ExaPOS: cari produk, filter kategori, kartu produk dengan harga dan stok",
+    imgAlt: "Layar kasir ExaPOS di tablet: keranjang berisi kaos, jeans, dan topi dengan PPN 11%, total, dan tombol bayar; di sebelahnya kartu produk berfoto dengan harga dan stok",
 };
 
 export const BOOKS = {
@@ -81,17 +116,7 @@ export const BOOKS = {
         "**Harga modal selalu pas.** Dihitung ulang otomatis tiap kali Anda kulakan, jadi untung yang tampil adalah untung beneran.",
         "**Pengeluaran rutin tercatat rapi.** Gaji, sewa, listrik, internet, iklan, sampai ongkir, tinggal pilih kategorinya.",
     ],
-    // Contoh tampilan (bukan data asli). Ganti dengan screenshot halaman Pembelian bila sudah ada.
-    debts: {
-        title: "Utang ke grosir (contoh)",
-        rows: [
-            { name: "CV Sinar Tekstil", detail: "Jatuh tempo 12 Nov, sisa Rp2.400.000", status: "Telat 6 hari", tone: "late" },
-            { name: "UD Maju Jaya", detail: "Jatuh tempo 21 Nov, DP Rp500.000", status: "3 hari lagi", tone: "soon" },
-            { name: "Toko Grosir Abadi", detail: "Cicilan 2 dari 3", status: "Lancar", tone: "ok" },
-        ],
-        totalLabel: "Total utang",
-        total: "Rp6.150.000",
-    },
+    imgAlt: "Halaman Pembelian ExaPOS, tab Utang Supplier: tiga pembelian tempo urut jatuh tempo, satu ditandai lewat jatuh tempo, lengkap dengan total, yang sudah dibayar, dan sisa utang",
 };
 
 export const CALM = {
@@ -104,18 +129,13 @@ export const CALM = {
         "**Neraca setiap hari,** siap ditunjukkan ke bank kalau mau ajukan pinjaman usaha.",
         "**Unduh PDF atau Excel** sekali klik, lengkap dengan nama toko Anda. Tinggal kirim ke akuntan.",
     ],
-    dashAlt: "Ringkasan harian di dashboard ExaPOS",
+    dashAlt: "Dashboard ExaPOS di HP: penjualan hari ini dibandingkan kemarin di jam yang sama, jumlah transaksi, laba kotor, dan saldo kas",
     reportTitle: "Laporan untung-rugi yang gampang dibaca.",
     reportBody: "Ada gambaran **“dari setiap Rp100 penjualan”**: berapa yang balik jadi modal barang, berapa yang habis untuk biaya, dan berapa yang ==benar-benar jadi untung Anda.==",
     rolesTitle: "Kasir nggak bisa macam-macam.",
     rolesBody: "==Setiap transaksi tercatat atas nama kasir== yang melayani. Karyawan resign? Tinggal nonaktifkan akunnya, riwayatnya tetap aman.",
-    per100Title: "Dari setiap Rp100 penjualan (contoh)",
-    per100: { modal: 62, biaya: 23, untung: 15 },
-    roles: [
-        { role: "Kasir", can: "Cuma jualan dan lihat transaksinya sendiri." },
-        { role: "Admin", can: "Ngurus stok, kulakan, dan pengeluaran." },
-        { role: "Pemilik", can: "Satu-satunya yang bisa lihat untung-rugi.", own: true },
-    ],
+    reportAlt: "Kartu Ke Mana Uang Penjualan di laporan Laba Rugi ExaPOS: dari setiap Rp100 penjualan bersih, Rp53 modal barang, Rp13 biaya operasional, Rp34 laba bersih",
+    rolesAlt: "Tabel hak akses per peran di ExaPOS: kasir hanya bisa membuka Kasir dan Riwayat Transaksi; Laba Rugi dan Neraca hanya untuk pemilik",
 };
 
 export const VERSUS = {
@@ -139,6 +159,15 @@ export const PRICE = {
     includes: "Sudah termasuk kasir, stok, kulakan & utang ke grosir, catatan kas, laporan untung-rugi, neraca, dan pantau semua cabang.",
     cta: "Pakai ExaPOS sekarang",
     argument: "**Coba hitung.** Berapa ruginya kalau **sekali saja** uang laci selisih, stok hilang tanpa ketahuan, atau utang ke grosir telat bayar? Biasanya lebih mahal dari itu.",
+    /** Struk harga: isi `includes` dipecah per baris. */
+    receipt: {
+        head: "EXAPOS",
+        sub: "Langganan 1 tahun",
+        lines: ["Kasir", "Stok", "Kulakan & utang ke grosir", "Catatan kas", "Laporan untung-rugi", "Neraca", "Pantau semua cabang"],
+        lineValue: "termasuk",
+        total: "Rp5.000.000",
+        perDay: { label: "Per hari", value: "± Rp13.700" },
+    },
 };
 
 export const DEMO = {
