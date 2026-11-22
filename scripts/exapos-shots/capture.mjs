@@ -60,7 +60,10 @@ async function settle(page) {
     await page.waitForTimeout(500);
 }
 /** Simpan sebagai WebP. `clip` dalam piksel CSS (opsional). */
+// ONLY=nama1,nama2 → hanya simpan gambar itu (yang lain tetap dibuka tapi tidak ditimpa).
+const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
 async function shot(page, name, clip) {
+    if (ONLY && !ONLY.has(name)) return;
     const png = path.join(TMP, `${name}.png`);
     await page.screenshot({ path: png, clip, animations: 'disabled', caret: 'hide' });
     const out = path.join(OUT, `${name}.webp`);
@@ -148,6 +151,32 @@ async function addToCart(page, name, size) {
     // Bar atas aplikasi meluber di lebar HP (masalah di exapos-app); mulai potret di bawahnya.
     const top = await p.evaluate(() => Math.ceil(document.querySelector('header')?.getBoundingClientRect().bottom ?? 0));
     await shot(p, 'kasir-hp', { x: 0, y: top, width: 412, height: 892 - top });
+    await p.context().close();
+}
+
+// 2b. Utang Supplier versi ringkas untuk landing di HP: lebar 940px adalah lebar tersempit di mana semua kolom
+//     tabel muat tanpa digeser (di bawahnya tabel aplikasi perlu digeser; di atas 1000px sidebar muncul).
+{
+    const p = await open('owner', { width: 940, height: 900 }, 2);
+    await p.goto(`${BASE}/pembelian`);
+    await settle(p);
+    await p.getByRole('button', { name: /Utang Supplier/ }).or(p.getByRole('tab', { name: /Utang Supplier/ })).first().click();
+    await settle(p);
+    await shot(p, 'pembelian-utang-sempit', await cardBox(p, 'Utang ke Supplier'));
+    await p.context().close();
+}
+
+// 6b. Kasir di HP: dialog pilih varian (warna & ukuran) — dipakai bagian "Kasir beres" di layar HP
+{
+    const p = await open('andi', { width: 412, height: 892 }, 3);
+    await settle(p);
+    await p.getByText('Kaos Polos Premium Hitam', { exact: true }).first().click();
+    const dialog = p.locator('dialog[open]');
+    await dialog.getByRole('button', { name: /^L\b/ }).first().click();
+    await p.waitForTimeout(400);
+    const box = await dialog.boundingBox();
+    // Pas di tepi dialog (tanpa latar redup & label produk di belakangnya); sudut dibulatkan lewat CSS landing
+    await shot(p, 'kasir-varian-hp', { x: box.x, y: box.y, width: box.width, height: box.height });
     await p.context().close();
 }
 

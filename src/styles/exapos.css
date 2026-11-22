@@ -141,8 +141,22 @@
 @media (min-width: 960px) {
     .lp-product .lead-row .ck { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
 }
-/* HP: tabel utang tetap terbaca — gambar selebar aslinya, digeser ke samping di dalam kotaknya */
+
+/* ---------- HP: screenshot tampil utuh (diperkecil, tidak dipotong) ---------- */
+/* Gambar khusus layar lebar / layar sempit (gambar tersembunyi yang lazy tidak diunduh). */
+.lp-product .on-narrow { display: none; }
 @media (max-width: 719px) {
-    .lp-product .shot.wide { overflow-x: auto; overscroll-behavior-x: contain; }
-    .lp-product .shot.wide img { width: 760px; max-width: none; }
+    .lp-product .on-wide { display: none; }
+    .lp-product .on-narrow { display: block; }
+    .lp-product .shot.card.on-narrow { max-width: 412px; border-radius: 20px; }
+    .lp-product .shot.wide.on-narrow { margin-top: 32px; }
+}
+
+/* Hero di HP: dua layar HP berdampingan — dashboard pemilik (kiri) & kasir (kanan, lebih rendah, sedikit menumpuk) */
+@media (max-width: 719px) {
+    .lp-product .hero .duo { display: flex; align-items: flex-start; justify-content: center; padding: 4px 0 8px; }
+    .lp-product .hero .duo .device { flex: 0 0 auto; width: 52%; max-width: 230px; margin: 0; border-width: 6px; border-radius: 30px; }
+    .lp-product .hero .duo .device img { border-radius: 24px; aspect-ratio: 412 / 800; object-fit: cover; object-position: top; }
+    .lp-product .hero .duo .device + .device { margin: 44px 0 0 -8%; position: relative; z-index: 1; }
+    .lp-product .hero .shot-cap.on-narrow { text-align: center; }
 }

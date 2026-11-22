@@ -36,7 +36,11 @@ capture berdekatan (sebelum pukul 10.00 skrip menyesuaikan jam penjualan kemarin
 
 ```bash
 EXAPOS_URL=http://localhost:4502 node scripts/exapos-shots/capture.mjs
+# hanya sebagian: ONLY=kasir-varian-hp,pembelian-utang-sempit EXAPOS_URL=... node scripts/exapos-shots/capture.mjs
 ```
+
+Foto produk disimpan di memori backend uji: setiap backend dinyalakan ulang, jalankan seed lagi (atau unggah ulang
+fotonya) sebelum memotret, kalau tidak produk tampil sebagai inisial.
 
 | File | Isi | Resolusi |
 |---|---|---|
@@ -45,6 +49,8 @@ EXAPOS_URL=http://localhost:4502 node scripts/exapos-shots/capture.mjs
 | `kasir-tablet.webp` | Kasir tablet, keranjang terisi | 1180×820 @2x |
 | `kasir-hp.webp` | Kasir di HP (tanpa bar atas, lihat catatan) | 412 lebar @3x |
 | `pembelian-utang.webp` | Pembelian → Utang Supplier | kartu @2x |
+| `pembelian-utang-sempit.webp` | Utang Supplier di lebar 940px (semua kolom muat) — dipakai landing di HP | kartu @2x |
+| `kasir-varian-hp.webp` | Dialog pilih ukuran di Kasir HP — dipakai landing di HP | dialog @3x |
 | `laba-rugi-rp100.webp` | "Ke mana uang penjualan" (dari setiap Rp100) | kartu @2x |
 | `laba-rugi.webp` | Laporan Laba Rugi (cadangan) | @2x |
 | `hak-akses.webp` | Hak akses per peran | kartu @2x |

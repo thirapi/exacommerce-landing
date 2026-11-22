@@ -34,6 +34,8 @@ export const HERO = {
     dashAlt: "Dashboard ExaPOS di laptop: penjualan hari ini, jumlah transaksi, laba kotor, saldo kas, grafik penjualan 7 hari, metode pembayaran, produk terlaris, stok menipis, dan transaksi terakhir",
     kasirAlt: "Layar kasir ExaPOS di HP: keranjang berisi topi dan tote bag, total dengan PPN 11%, dan tombol bayar",
     caption: "Tampilan asli ExaPOS. Dashboard di laptop, kasir di HP.",
+    /** Keterangan di layar HP, di mana gambar hero berupa dua layar HP (dashboard pemilik & kasir). */
+    captionMobile: "Tampilan asli ExaPOS. Dashboard pemilik dan kasir, langsung di HP.",
 };
 
 export const PROBLEM = {
@@ -105,6 +107,7 @@ export const CASHIER = {
     ],
     note: "_Kasir baru? Hari pertama sudah bisa langsung jaga kasir._",
     imgAlt: "Layar kasir ExaPOS di tablet: keranjang berisi kaos, jeans, dan topi dengan PPN 11%, total, dan tombol bayar; di sebelahnya kartu produk berfoto dengan harga dan stok",
+    imgAltMobile: "Kasir ExaPOS di HP: memilih ukuran Kaos Polos Premium Hitam, stok tiap ukuran terlihat, harga Rp89.000, tombol Tambah ke Pesanan",
 };
 
 export const BOOKS = {

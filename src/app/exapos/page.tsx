@@ -14,8 +14,10 @@ import dashHpImg from "../../../public/assets/exapos/dashboard-hp.webp";
 import rolesImg from "../../../public/assets/exapos/hak-akses.webp";
 import kasirHpImg from "../../../public/assets/exapos/kasir-hp.webp";
 import kasirImg from "../../../public/assets/exapos/kasir-tablet.webp";
+import kasirVarianImg from "../../../public/assets/exapos/kasir-varian-hp.webp";
 import rp100Img from "../../../public/assets/exapos/laba-rugi-rp100.webp";
 import debtsImg from "../../../public/assets/exapos/pembelian-utang.webp";
+import debtsNarrowImg from "../../../public/assets/exapos/pembelian-utang-sempit.webp";
 import { BOOKS, CALM, CASHIER, DEMO, FAQ, FINAL, FLOW, HERO, META, NAV, PRICE, PROBLEM, RECEIPT, SCRAPS, STICKY, VERSUS, WA } from "./_content";
 import "@/styles/product.css";
 import "@/styles/exapos.css";
@@ -150,15 +152,26 @@ export default function ExaPosPage() {
                             <p className="note">{rich(HERO.note)}</p>
                         </div>
                         <div>
-                            <div className="shots">
+                            {/* Layar lebar: laptop + HP. Di HP: dua layar HP berdampingan (laptop terlalu kecil untuk layar sempit).
+                                `sizes` kecil untuk versi yang tersembunyi supaya HP tidak mengunduh gambar laptop besar, dan sebaliknya. */}
+                            <div className="shots on-wide">
                                 <div className="browser">
-                                    <Image src={dashImg} alt={HERO.dashAlt} priority placeholder="blur" sizes="(min-width: 960px) 820px, 100vw" />
+                                    <Image src={dashImg} alt={HERO.dashAlt} priority placeholder="blur" sizes="(min-width: 960px) 820px, (min-width: 720px) 100vw, 16px" />
                                 </div>
                                 <div className="phone">
-                                    <Image src={kasirHpImg} alt={HERO.kasirAlt} priority sizes="(min-width: 960px) 190px, 30vw" />
+                                    <Image src={kasirHpImg} alt={HERO.kasirAlt} priority sizes="(min-width: 960px) 190px, (min-width: 720px) 30vw, 16px" />
                                 </div>
                             </div>
-                            <p className="shot-cap">{HERO.caption}</p>
+                            <div className="duo on-narrow">
+                                <div className="device">
+                                    <Image src={dashHpImg} alt={CALM.dashAlt} priority sizes="(min-width: 720px) 16px, 56vw" />
+                                </div>
+                                <div className="device">
+                                    <Image src={kasirHpImg} alt={HERO.kasirAlt} priority sizes="(min-width: 720px) 16px, 56vw" />
+                                </div>
+                            </div>
+                            <p className="shot-cap on-wide">{HERO.caption}</p>
+                            <p className="shot-cap on-narrow">{HERO.captionMobile}</p>
                         </div>
                     </div>
                 </section>
@@ -227,8 +240,12 @@ export default function ExaPosPage() {
                                 <Points items={CASHIER.points} />
                                 <p className="body">{rich(CASHIER.note)}</p>
                             </div>
-                            <div className="device tablet">
+                            {/* Layar lebar: kasir di tablet. HP: dialog pilih varian versi HP, supaya tetap terbaca. */}
+                            <div className="device tablet on-wide">
                                 <Image src={kasirImg} alt={CASHIER.imgAlt} placeholder="blur" sizes="(min-width: 960px) 600px, 100vw" />
+                            </div>
+                            <div className="shot card on-narrow">
+                                <Image src={kasirVarianImg} alt={CASHIER.imgAltMobile} placeholder="blur" sizes="412px" />
                             </div>
                         </div>
                     </div>
@@ -241,8 +258,12 @@ export default function ExaPosPage() {
                             <h2 style={{ marginTop: 10 }}>{kern(BOOKS.title)}</h2>
                             <Points items={BOOKS.points} />
                         </div>
-                        <div className="shot wide">
+                        {/* HP: tabel versi ringkas (semua kolom muat), tampil utuh tanpa digeser */}
+                        <div className="shot wide on-wide">
                             <Image src={debtsImg} alt={BOOKS.imgAlt} placeholder="blur" sizes="(min-width: 1260px) 1220px, 100vw" />
+                        </div>
+                        <div className="shot wide on-narrow">
+                            <Image src={debtsNarrowImg} alt={BOOKS.imgAlt} placeholder="blur" sizes="100vw" />
                         </div>
                     </div>
                 </section>
