@@ -30,7 +30,7 @@ biaya bulanan. Transaksi contoh di diagram struk landing (`RECEIPT` di `src/app/
 paling akhir hari ini pukul 13.11; skrip mencetak nomor invoice-nya — samakan bila berubah.
 
 Dashboard membandingkan "hari ini" dengan "kemarin sampai jam yang sama" memakai jam server. Jalankan seed &
-capture berdekatan (sebelum pukul 10.00 skrip menyesuaikan jam penjualan kemarin agar pembandingnya terisi).
+capture berdekatan (sebelum pukul 13.00 skrip menyesuaikan jam penjualan kemarin agar pembandingnya terisi).
 
 ## 3. Potret
 
@@ -44,7 +44,8 @@ fotonya) sebelum memotret, kalau tidak produk tampil sebagai inisial.
 
 | File | Isi | Resolusi |
 |---|---|---|
-| `dashboard.webp` | Dashboard pemilik (laptop) | 1440×1180 @2x |
+| `dashboard.webp` | Dashboard pemilik (layar penuh) — sumber `og.jpg` | 1440×1180 @2x |
+| `dashboard-laptop.webp` | Dashboard di layar laptop 16:10 — isi bingkai laptop di hero | 1280×800 @2x |
 | `dashboard-hp.webp` | Dashboard pemilik di HP | 412×892 @3x |
 | `kasir-tablet.webp` | Kasir tablet, keranjang terisi | 1180×820 @2x |
 | `kasir-hp.webp` | Kasir di HP (tanpa bar atas, lihat catatan) | 412 lebar @3x |

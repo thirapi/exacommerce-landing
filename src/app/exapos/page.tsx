@@ -9,7 +9,7 @@ import { PRODUCTS, productOrigin } from "@/lib/products";
 import { kern, rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
 // Screenshot asli dari toko contoh (scripts/exapos-shots), resolusi 2-3x.
-import dashImg from "../../../public/assets/exapos/dashboard.webp";
+import dashLaptopImg from "../../../public/assets/exapos/dashboard-laptop.webp";
 import dashHpImg from "../../../public/assets/exapos/dashboard-hp.webp";
 import rolesImg from "../../../public/assets/exapos/hak-akses.webp";
 import kasirHpImg from "../../../public/assets/exapos/kasir-hp.webp";
@@ -135,10 +135,13 @@ export default function ExaPosPage() {
 
             <main id="top">
                 <section className="hero">
-                    <div className="wrap hero-grid">
+                    {/* Judul kiri, penjelasan & tombol kanan; tampilan aplikasi besar di bawahnya, selebar halaman. */}
+                    <div className="wrap hero-top">
                         <div>
                             <p className="ey">{HERO.eyebrow}</p>
                             <h1 style={{ marginTop: 12 }}>{kern(HERO.title)}</h1>
+                        </div>
+                        <div>
                             <p className="lead">{rich(HERO.lead)}</p>
                             <p className="body">{rich(HERO.audience)}</p>
                             <div className="cta">
@@ -151,28 +154,21 @@ export default function ExaPosPage() {
                             </div>
                             <p className="note">{rich(HERO.note)}</p>
                         </div>
-                        <div>
-                            {/* Layar lebar: laptop + HP. Di HP: dua layar HP berdampingan (laptop terlalu kecil untuk layar sempit).
-                                `sizes` kecil untuk versi yang tersembunyi supaya HP tidak mengunduh gambar laptop besar, dan sebaliknya. */}
-                            <div className="shots on-wide">
-                                <div className="browser">
-                                    <Image src={dashImg} alt={HERO.dashAlt} priority placeholder="blur" sizes="(min-width: 960px) 820px, (min-width: 720px) 100vw, 16px" />
+                    </div>
+                    <div className="wrap hero-visual">
+                        {/* Semua ukuran layar: dashboard utuh di bingkai laptop + kasir di HP. */}
+                        <figure className="stage">
+                            <div className="laptop">
+                                <div className="laptop-screen">
+                                    <Image src={dashLaptopImg} alt={HERO.dashAlt} priority quality={90} placeholder="blur" sizes="(min-width: 1260px) 1000px, 90vw" />
                                 </div>
-                                <div className="phone">
-                                    <Image src={kasirHpImg} alt={HERO.kasirAlt} priority sizes="(min-width: 960px) 190px, (min-width: 720px) 30vw, 16px" />
-                                </div>
+                                <div className="laptop-base" aria-hidden="true" />
                             </div>
-                            <div className="duo on-narrow">
-                                <div className="device">
-                                    <Image src={dashHpImg} alt={CALM.dashAlt} priority sizes="(min-width: 720px) 16px, 56vw" />
-                                </div>
-                                <div className="device">
-                                    <Image src={kasirHpImg} alt={HERO.kasirAlt} priority sizes="(min-width: 720px) 16px, 56vw" />
-                                </div>
+                            <div className="phone">
+                                <Image src={kasirHpImg} alt={HERO.kasirAlt} priority quality={90} sizes="(min-width: 1260px) 210px, 30vw" />
                             </div>
-                            <p className="shot-cap on-wide">{HERO.caption}</p>
-                            <p className="shot-cap on-narrow">{HERO.captionMobile}</p>
-                        </div>
+                            <figcaption className="shot-cap">{HERO.caption}</figcaption>
+                        </figure>
                     </div>
                 </section>
 
@@ -242,10 +238,10 @@ export default function ExaPosPage() {
                             </div>
                             {/* Layar lebar: kasir di tablet. HP: dialog pilih varian versi HP, supaya tetap terbaca. */}
                             <div className="device tablet on-wide">
-                                <Image src={kasirImg} alt={CASHIER.imgAlt} placeholder="blur" sizes="(min-width: 960px) 600px, 100vw" />
+                                <Image src={kasirImg} quality={90} alt={CASHIER.imgAlt} placeholder="blur" sizes="(min-width: 960px) 600px, 100vw" />
                             </div>
                             <div className="shot card on-narrow">
-                                <Image src={kasirVarianImg} alt={CASHIER.imgAltMobile} placeholder="blur" sizes="412px" />
+                                <Image src={kasirVarianImg} quality={90} alt={CASHIER.imgAltMobile} placeholder="blur" sizes="412px" />
                             </div>
                         </div>
                     </div>
@@ -260,10 +256,10 @@ export default function ExaPosPage() {
                         </div>
                         {/* HP: tabel versi ringkas (semua kolom muat), tampil utuh tanpa digeser */}
                         <div className="shot wide on-wide">
-                            <Image src={debtsImg} alt={BOOKS.imgAlt} placeholder="blur" sizes="(min-width: 1260px) 1220px, 100vw" />
+                            <Image src={debtsImg} quality={90} alt={BOOKS.imgAlt} placeholder="blur" sizes="(min-width: 1260px) 1220px, 100vw" />
                         </div>
                         <div className="shot wide on-narrow">
-                            <Image src={debtsNarrowImg} alt={BOOKS.imgAlt} placeholder="blur" sizes="100vw" />
+                            <Image src={debtsNarrowImg} quality={90} alt={BOOKS.imgAlt} placeholder="blur" sizes="100vw" />
                         </div>
                     </div>
                 </section>
@@ -278,7 +274,7 @@ export default function ExaPosPage() {
                                 <Points items={CALM.points} />
                             </div>
                             <div className="device phone-lg">
-                                <Image src={dashHpImg} alt={CALM.dashAlt} placeholder="blur" sizes="300px" />
+                                <Image src={dashHpImg} quality={90} alt={CALM.dashAlt} placeholder="blur" sizes="300px" />
                             </div>
                         </div>
                         <div className="row flip">
@@ -287,7 +283,7 @@ export default function ExaPosPage() {
                                 <p className="body">{rich(CALM.reportBody)}</p>
                             </div>
                             <div className="shot card">
-                                <Image src={rp100Img} alt={CALM.reportAlt} sizes="368px" />
+                                <Image src={rp100Img} quality={90} alt={CALM.reportAlt} sizes="368px" />
                             </div>
                         </div>
                         <div className="row">
@@ -296,7 +292,7 @@ export default function ExaPosPage() {
                                 <p className="body">{rich(CALM.rolesBody)}</p>
                             </div>
                             <div className="shot card fade">
-                                <Image src={rolesImg} alt={CALM.rolesAlt} sizes="368px" />
+                                <Image src={rolesImg} quality={90} alt={CALM.rolesAlt} sizes="368px" />
                             </div>
                         </div>
                     </div>

@@ -97,6 +97,20 @@ async function cardBox(page, text, { pad = 0, until } = {}) {
     await p.goto(`${BASE}/`);
     await settle(p);
     await shot(p, 'dashboard');
+    await p.context().close();
+}
+
+// 1b. Dashboard di layar laptop (1280×800, 16:10) — isi bingkai laptop di hero landing. Viewport lebih kecil dari
+//     1440 supaya tulisan tampil lebih besar saat gambar diperkecil ke lebar halaman.
+{
+    const p = await open('owner', { width: 1280, height: 800 }, 2);
+    await p.goto(`${BASE}/`);
+    await settle(p);
+    await shot(p, 'dashboard-laptop');
+    await p.context().close();
+}
+{
+    const p = await open('owner', { width: 1440, height: 1180 }, 2);
     // 2. Pembelian → utang ke supplier (grosir)
     await p.goto(`${BASE}/pembelian`);
     await settle(p);

@@ -7,14 +7,28 @@
     --app-bg: #f4f5fa;
 }
 
-/* ---------- Hero: screenshot asli lebih besar, keluar ke tepi kanan layar ---------- */
+/* ---------- Hero: judul + penjelasan di atas, dashboard utuh di bingkai laptop + kasir di HP di bawahnya ---------- */
+.lp-product .hero-top { display: grid; gap: 20px; }
+.lp-product .hero-top > * { min-width: 0; }
+.lp-product .hero-top .lead { margin-top: 0; }
+.lp-product .hero-visual { margin-top: 44px; }
+.lp-product .hero-visual figure { margin: 0; }
 @media (min-width: 960px) {
-    .lp-product .hero-grid { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 56px; }
-    .lp-product .hero .shots { margin-right: calc(-1 * max(var(--gr), (100vw - 1260px) / 2 + var(--gr))); padding-bottom: 36px; }
-    .lp-product .hero .browser { border-radius: 14px 0 0 14px; border-right: 0; }
-    .lp-product .hero .phone { right: auto; left: -36px; bottom: 0; width: 24%; max-width: 190px; }
-    .lp-product .hero .shot-cap { padding-left: calc(24% - 36px + 16px); }
+    .lp-product .hero-top { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 72px; align-items: end; }
+    .lp-product .hero-top h1 { font-size: clamp(52px, 5.4vw, 72px); }
+    .lp-product .hero-visual { margin-top: 64px; }
 }
+/* Panggung: laptop di tengah, HP kasir menumpuk di sudut kanan bawah laptop */
+.lp-product .stage { position: relative; max-width: 1160px; margin: 0 auto; padding-right: 13%; }
+.lp-product .laptop { position: relative; }
+.lp-product .laptop-screen { overflow: hidden; border: clamp(8px, 1.2vw, 14px) solid #16181d; border-bottom-width: clamp(14px, 2vw, 24px); border-radius: clamp(12px, 1.6vw, 20px) clamp(12px, 1.6vw, 20px) 0 0; background: #16181d; box-shadow: 0 40px 70px -40px rgba(17, 20, 24, 0.55); }
+.lp-product .laptop-screen img { width: 100%; height: auto; border-radius: 4px; }
+/* Alas laptop: lebih lebar dari layar, dengan lekukan tempat jari membuka */
+.lp-product .laptop-base { position: relative; height: clamp(12px, 1.5vw, 20px); margin: 0 -6%; border-radius: 0 0 18px 18px; background: linear-gradient(#e7e9ee, #b9bec8); box-shadow: 0 18px 30px -16px rgba(17, 20, 24, 0.45); }
+.lp-product .laptop-base::after { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 40%; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: #c9cdd5; }
+.lp-product .stage .phone { position: absolute; right: 0; bottom: -8px; width: 19%; max-width: 220px; overflow: hidden; background: #16181d; border: 7px solid #16181d; border-radius: 30px; box-shadow: 0 30px 50px -24px rgba(17, 20, 24, 0.6); }
+.lp-product .stage .phone img { width: 100%; height: auto; border-radius: 23px; aspect-ratio: 412 / 830; object-fit: cover; object-position: top; }
+.lp-product .stage .shot-cap { margin-top: 28px; text-align: center; padding-right: 0; }
 
 /* ---------- Struk thermal ---------- */
 .lp-product .rc { margin: 0; width: 100%; max-width: 340px; filter: drop-shadow(0 18px 22px rgba(17, 20, 24, 0.16)); }
@@ -120,8 +134,6 @@
 
 /* ---------- Screenshot asli (scripts/exapos-shots) ---------- */
 /* Hero: HP kasir di depan dashboard */
-.lp-product .hero .phone { border-width: 6px; border-radius: 28px; }
-.lp-product .hero .phone img { aspect-ratio: 412 / 780; object-fit: cover; object-position: top; }
 /* Bingkai perangkat: tablet & HP, bezel gelap tipis */
 .lp-product .device { margin: 0 auto; overflow: hidden; background: var(--ink); border: 8px solid var(--ink); box-shadow: 0 30px 50px -30px rgba(17, 20, 24, 0.45); }
 .lp-product .device img { width: 100%; height: auto; }
@@ -152,11 +164,13 @@
     .lp-product .shot.wide.on-narrow { margin-top: 32px; }
 }
 
-/* Hero di HP: dua layar HP berdampingan — dashboard pemilik (kiri) & kasir (kanan, lebih rendah, sedikit menumpuk) */
+
+/* Hero di HP: laptop selebar kolom (sedikit menyisakan ruang kanan), HP kasir lebih besar menumpuk di kanan bawah */
 @media (max-width: 719px) {
-    .lp-product .hero .duo { display: flex; align-items: flex-start; justify-content: center; padding: 4px 0 8px; }
-    .lp-product .hero .duo .device { flex: 0 0 auto; width: 52%; max-width: 230px; margin: 0; border-width: 6px; border-radius: 30px; }
-    .lp-product .hero .duo .device img { border-radius: 24px; aspect-ratio: 412 / 800; object-fit: cover; object-position: top; }
-    .lp-product .hero .duo .device + .device { margin: 44px 0 0 -8%; position: relative; z-index: 1; }
-    .lp-product .hero .shot-cap.on-narrow { text-align: center; }
+    .lp-product .hero-visual { margin-top: 36px; }
+    .lp-product .stage { padding-right: 16%; padding-bottom: 6px; }
+    .lp-product .laptop-base { margin: 0 -4%; }
+    .lp-product .stage .phone { width: 31%; bottom: -14px; border-width: 4px; border-radius: 18px; }
+    .lp-product .stage .phone img { border-radius: 14px; }
+    .lp-product .stage .shot-cap { margin-top: 30px; padding-right: 30%; text-align: left; }
 }

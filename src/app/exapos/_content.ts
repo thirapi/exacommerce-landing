@@ -34,8 +34,6 @@ export const HERO = {
     dashAlt: "Dashboard ExaPOS di laptop: penjualan hari ini, jumlah transaksi, laba kotor, saldo kas, grafik penjualan 7 hari, metode pembayaran, produk terlaris, stok menipis, dan transaksi terakhir",
     kasirAlt: "Layar kasir ExaPOS di HP: keranjang berisi topi dan tote bag, total dengan PPN 11%, dan tombol bayar",
     caption: "Tampilan asli ExaPOS. Dashboard di laptop, kasir di HP.",
-    /** Keterangan di layar HP, di mana gambar hero berupa dua layar HP (dashboard pemilik & kasir). */
-    captionMobile: "Tampilan asli ExaPOS. Dashboard pemilik dan kasir, langsung di HP.",
 };
 
 export const PROBLEM = {
@@ -62,13 +60,13 @@ export const FLOW = {
 
 /**
  * Contoh satu transaksi untuk diagram "sekali catat". Sama dengan transaksi di toko contoh yang tampil di screenshot
- * (scripts/exapos-shots/seed.mjs): Transaksi Terakhir INV-261122-0462, Andi Pratama, QRIS, Rp98.790;
- * Kaos Polos Premium Hitam ukuran L, stok 117 → 116, harga modal Rp55.000. `effects` berurutan sama dengan FLOW.steps.
+ * (scripts/exapos-shots/seed.mjs): Transaksi Terakhir INV-261123-0476, Andi Pratama, QRIS, Rp98.790;
+ * Kaos Polos Premium Hitam ukuran L, stok 113 → 112, harga modal Rp55.000. `effects` berurutan sama dengan FLOW.steps.
  */
 export const RECEIPT = {
     shop: "NAMA TOKO ANDA",
-    no: "INV-261122-0462",
-    time: "22/11/2026 13.11",
+    no: "INV-261123-0476",
+    time: "23/11/2026 13.11",
     cashier: "Andi Pratama",
     items: [{ name: "Kaos Polos Premium Hitam / L", qty: "1 x 89.000", total: "89.000" }],
     subtotal: "89.000",
@@ -77,7 +75,7 @@ export const RECEIPT = {
     pay: { label: "QRIS", value: "98.790" },
     thanks: "Terima kasih",
     effects: [
-        { detail: "Kaos Polos Premium Hitam, ukuran L", value: "117 → 116 pcs" },
+        { detail: "Kaos Polos Premium Hitam, ukuran L", value: "113 → 112 pcs" },
         { detail: "Saldo kas, masuk lewat QRIS", value: "+Rp98.790" },
         { detail: "PPN keluaran tercatat", value: "Rp9.790" },
         { detail: "Modal Rp55.000 (harga modal terakhir)", value: "Untung Rp34.000" },
@@ -137,7 +135,7 @@ export const CALM = {
     reportBody: "Ada gambaran **“dari setiap Rp100 penjualan”**: berapa yang balik jadi modal barang, berapa yang habis untuk biaya, dan berapa yang ==benar-benar jadi untung Anda.==",
     rolesTitle: "Kasir nggak bisa macam-macam.",
     rolesBody: "==Setiap transaksi tercatat atas nama kasir== yang melayani. Karyawan resign? Tinggal nonaktifkan akunnya, riwayatnya tetap aman.",
-    reportAlt: "Kartu Ke Mana Uang Penjualan di laporan Laba Rugi ExaPOS: dari setiap Rp100 penjualan bersih, Rp53 modal barang, Rp13 biaya operasional, Rp34 laba bersih",
+    reportAlt: "Kartu Ke Mana Uang Penjualan di laporan Laba Rugi ExaPOS: dari setiap Rp100 penjualan bersih, Rp53 modal barang, Rp12 biaya operasional, Rp35 laba bersih",
     rolesAlt: "Tabel hak akses per peran di ExaPOS: kasir hanya bisa membuka Kasir dan Riwayat Transaksi; Laba Rugi dan Neraca hanya untuk pemilik",
 };
 

@@ -228,13 +228,13 @@ for (const s of plan) {
 }
 
 // Dashboard membandingkan "hari ini" dengan "kemarin sampai jam yang sama" memakai jam server sungguhan.
-// Bila skrip dijalankan dini hari, jendela kemarin itu kosong ("vs kemarin: —"). Pindahkan sebagian
+// Bila skrip dijalankan pagi (sebelum 13.00), jendela kemarin itu hampir kosong ("vs kemarin: —"). Pindahkan sebagian
 // penjualan kemarin ke jendela itu supaya pembandingnya terisi (hanya mengubah jam, bukan hari).
 {
     const nowMin = (() => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':'); return Number(h) * 60 + Number(m); })();
     const yesterday = done.filter((x) => x.date === day(-1)).sort((a, b) => a.minute - b.minute);
     const take = Math.min(yesterday.length, 9);
-    if (nowMin > 20 && nowMin < 600) yesterday.slice(0, take).forEach((x, i) => { x.minute = 3 + Math.floor(((nowMin - 8) * i) / take); });
+    if (nowMin > 20 && nowMin < 780) yesterday.slice(0, take).forEach((x, i) => { x.minute = 3 + Math.floor(((nowMin - 8) * i) / take); });
 }
 // Uang tunai dikembalikan wajar (kembalian dihitung server dari "paid"); geser tanggal penjualan ke rencana.
 console.log('[seed] menggeser tanggal penjualan');
