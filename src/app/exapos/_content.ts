@@ -171,6 +171,25 @@ export const PRICE = {
     },
 };
 
+/**
+ * Angka sorotan di samping potongan layar (dibuat sebagai teks HTML supaya tajam di HP).
+ * Semua angka sama dengan data toko contoh di screenshot (scripts/exapos-shots/seed.mjs).
+ */
+export const SPOT = {
+    hero: { label: "Penjualan hari ini", value: "Rp2.813.850", note: "Naik 36,1% dari kemarin di jam yang sama" },
+    kasir: { label: "Stok Kaos Polos Premium Hitam, ukuran L", value: "112 pcs", note: "Ukuran yang stoknya habis tidak bisa dijual" },
+    utang: { label: "Sisa utang ke CV Sinar Tekstil", value: "Rp3.515.000", note: "Lewat jatuh tempo, langsung ditandai" },
+    kasirAlt: "Panel pesanan di kasir ExaPOS: Kaos Polos Premium Hitam ukuran L, Jeans Slim Fit Biru ukuran 31, dan Topi Baseball Abu, dengan PPN 11% dan total Rp469.530",
+    utangAlt: "Daftar utang ke supplier di ExaPOS, urut jatuh tempo: CV Sinar Tekstil ditandai lewat jatuh tempo, lalu UD Maju Jaya dan Toko Grosir Abadi",
+};
+
+/** Kepala tiket antrean demo (bagian "Mau lihat dulu?"). Isi langkahnya tetap dari DEMO.steps. */
+export const TICKET = {
+    head: "ANTREAN DEMO",
+    sub: "20 menit\nPakai nama toko Anda",
+    foot: "Gratis",
+};
+
 export const DEMO = {
     title: "Mau lihat dulu? Cukup 20 menit.",
     body: "Kami tunjukkan langsung, ==pakai nama toko Anda di struknya.==",

@@ -91,6 +91,65 @@ async function cardBox(page, text, { pad = 0, until } = {}) {
     );
 }
 
+/** Kotak (CSS px) leluhur terdekat dari teks `text` yang tingginya ≥ minH (untuk panel tanpa kelas card/panel). */
+async function panelBox(page, text, minH) {
+    return page.evaluate(
+        ({ text, minH }) => {
+            // Cari node teks persis (judul bisa bersebelahan dengan elemen lain, mis. "Pesanan" + "3 item").
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node = null;
+            while (walker.nextNode()) if (walker.currentNode.nodeValue.trim() === text) { node = walker.currentNode; break; }
+            if (!node) throw new Error(`teks tidak ditemukan: ${text}`);
+            let p = node.parentElement;
+            while (p.parentElement && p.getBoundingClientRect().height < minH) p = p.parentElement;
+            const r = p.getBoundingClientRect();
+            return { x: r.left, y: r.top + scrollY, width: r.width, height: r.height };
+        },
+        { text, minH },
+    );
+}
+
+// ---- Crop "satu pekerjaan" untuk bab-bab landing (tajam & terbaca juga di HP) ----
+{
+    // Kasir: panel keranjang berisi 3 barang (tablet)
+    const p = await open('andi', { width: 1180, height: 820 }, 3);
+    await settle(p);
+    for (const [name, size] of [['Kaos Polos Premium Hitam', 'L'], ['Jeans Slim Fit Biru', '31'], ['Topi Baseball Abu']]) {
+        await p.getByText(name, { exact: true }).first().click();
+        const dialog = p.locator('dialog[open]');
+        if (await dialog.count()) {
+            if (size) await dialog.getByRole('button', { name: new RegExp(`^${size}\\b`) }).first().click();
+            await dialog.getByRole('button', { name: /Tambah ke Pesanan/ }).click();
+            await dialog.waitFor({ state: 'detached' }).catch(() => p.waitForTimeout(300));
+        }
+        await p.waitForTimeout(250);
+    }
+    await settle(p);
+    await shot(p, 'kasir-keranjang', await panelBox(p, 'Pesanan', 600));
+    await p.context().close();
+}
+{
+    // Pembukuan: tiga baris utang, kolom No pembelian s.d. Jatuh tempo (sisa utang ditulis sebagai sorotan HTML di landing)
+    const p = await open('owner', { width: 1440, height: 900 }, 3);
+    await p.goto(`${BASE}/pembelian`);
+    await settle(p);
+    await p.getByRole('button', { name: /Utang Supplier/ }).or(p.getByRole('tab', { name: /Utang Supplier/ })).first().click();
+    await settle(p);
+    const box = await p.evaluate(() => {
+        const t = [...document.querySelectorAll('table')].find((x) => x.offsetParent);
+        const r = t.getBoundingClientRect();
+        const th = [...t.querySelectorAll('th')];
+        const total = th.find((h) => /total/i.test(h.textContent));
+        return { x: r.left, y: r.top + scrollY, width: total.getBoundingClientRect().left - r.left - 8, height: r.height };
+    });
+    await shot(p, 'utang-baris', box);
+    // Hati tenang: enam baris pertama tabel hak akses
+    await p.goto(`${BASE}/pengguna`);
+    await settle(p);
+    await shot(p, 'hak-akses-atas', await cardBox(p, 'Hak Akses per Peran', { until: 'Mutasi Stok' }));
+    await p.context().close();
+}
+
 // 1. Dashboard pemilik — hero & "Hati tenang"
 {
     const p = await open('owner', { width: 1440, height: 1180 }, 2);

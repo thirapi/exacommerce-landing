@@ -133,37 +133,91 @@
 }
 
 /* ---------- Screenshot asli (scripts/exapos-shots) ---------- */
-/* Hero: HP kasir di depan dashboard */
-/* Bingkai perangkat: tablet & HP, bezel gelap tipis */
+/* Bingkai HP: bezel gelap tipis */
 .lp-product .device { margin: 0 auto; overflow: hidden; background: var(--ink); border: 8px solid var(--ink); box-shadow: 0 30px 50px -30px rgba(17, 20, 24, 0.45); }
 .lp-product .device img { width: 100%; height: auto; }
-.lp-product .device.tablet { max-width: 640px; border-width: 10px; border-radius: 26px; }
-.lp-product .device.tablet img { border-radius: 14px; }
 .lp-product .device.phone-lg { max-width: 300px; border-radius: 36px; }
 .lp-product .device.phone-lg img { border-radius: 28px; aspect-ratio: 412 / 760; object-fit: cover; object-position: top; }
-/* Potongan layar desktop: kartu putih, sudut membulat, tanpa bingkai browser palsu */
-.lp-product .shot { overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--app-bg); box-shadow: 0 24px 44px -32px rgba(17, 20, 24, 0.35); }
+/* Kartu layar (Rp100, hak akses): sudah berupa kartu di aplikasi, jadi tanpa bingkai tambahan */
+.lp-product .shot { overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 24px 44px -32px rgba(17, 20, 24, 0.35); }
 .lp-product .shot img { width: 100%; height: auto; }
-.lp-product .shot.wide { margin-top: 40px; }
-.lp-product .shot.card { width: 100%; max-width: 368px; justify-self: center; border: 0; background: #fff; }
-/* Tabel hak akses panjang: tampilkan baris-baris atas, sisanya memudar */
-.lp-product .shot.fade { max-height: 520px; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
-/* Pembukuan: judul & poin di atas, layar utang selebar wadah di bawah */
-.lp-product .lead-row { max-width: 1040px; }
+.lp-product .shot.card { width: 100%; max-width: 368px; }
+.lp-product .shot.fade { -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+
+/* ---------- Angka sorotan: satu angka dari layar di sebelahnya, sebagai teks ---------- */
+.lp-product .spot { display: grid; gap: 2px; width: max-content; max-width: 290px; margin: 0; padding: 14px 18px 15px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 22px 40px -26px rgba(17, 20, 24, 0.45); }
+.lp-product .spot span { font-size: 13px; line-height: 1.35; color: var(--muted); }
+.lp-product .spot b { font-size: clamp(24px, 7vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--a); font-variant-numeric: tabular-nums; }
+.lp-product .spot small { font-size: 13px; line-height: 1.35; color: var(--muted); }
+.lp-product .spot.late b { color: #b91c1c; }
+
+/* ---------- Tiga bab "beres" (sesuai tagline) ---------- */
+.lp-product .chapter { position: relative; background: var(--bg); }
+.lp-product .chapter.soft-bg { background: var(--soft); }
+/* Tepi atas bab = sobekan struk (gigi menghadap ke atas, warna latar bab) */
+.lp-product .chapter::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 10px; background: inherit; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+.lp-product .chapter-name { margin-bottom: 18px; font-size: clamp(40px, 6.4vw, 80px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--a); }
+.lp-product .ch-grid { display: grid; gap: 36px; }
+.lp-product .ch-grid > * { min-width: 0; }
+.lp-product .ch-grid h2 { max-width: 20ch; }
+/* Jendela layar: potongan layar asli satu pekerjaan + angka sorotan yang menempel di tepinya */
+.lp-product .win { position: relative; width: 100%; max-width: 520px; margin: 0 auto; }
+.lp-product .win.tall { max-width: 340px; }
+.lp-product .win img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); background: #fff; box-shadow: 0 34px 60px -40px rgba(17, 20, 24, 0.5); }
+/* Sorotan di bawah layar (tidak menutupi isi layar seperti tombol Bayar atau baris tabel) */
+.lp-product .win .spot { margin: 16px 0 0; }
 @media (min-width: 960px) {
-    .lp-product .lead-row .ck { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+    .lp-product .ch-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 88px; align-items: start; }
+    .lp-product .ch-grid.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .lp-product .win { width: 520px; margin: 8px 0 0; }
+    .lp-product .win.tall { width: 340px; }
+}
+/* Panel pemilik: HP dashboard, kartu Rp100, hak akses — ukuran mengikuti isi, bukan kartu seragam */
+.lp-product .owner { display: grid; gap: 48px; margin-top: 56px; }
+.lp-product .owner figure { margin: 0; min-width: 0; }
+.lp-product .owner .device.phone-lg { margin: 0 auto; }
+.lp-product .owner-item .shot.card { margin: 0 auto; }
+.lp-product .owner-item figcaption { max-width: 368px; margin: 22px auto 0; }
+.lp-product .owner-item h3 { font-size: 21px; }
+@media (min-width: 960px) {
+    .lp-product .owner { grid-template-columns: 300px minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 72px; }
+    .lp-product .owner .device.phone-lg, .lp-product .owner-item .shot.card, .lp-product .owner-item figcaption { margin-left: 0; }
 }
 
-/* ---------- HP: screenshot tampil utuh (diperkecil, tidak dipotong) ---------- */
-/* Gambar khusus layar lebar / layar sempit (gambar tersembunyi yang lazy tidak diunduh). */
-.lp-product .on-narrow { display: none; }
+/* ---------- Dulu vs sekarang: catatan tangan dicoret vs baris struk cetak ---------- */
+.lp-product .vs2 { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+/* Bukan flex: flex membuang spasi di antara teks tebal dan teks biasa */
+.lp-product .vs2-col p { margin: 0; padding: 14px 0 12px; }
+.lp-product .vs2-col.old { padding: 10px 20px 14px 50px; background: #fff linear-gradient(90deg, transparent 34px, #f2a7a7 34px 35px, transparent 35px); box-shadow: 0 14px 30px -22px rgba(17, 20, 24, 0.35); }
+.lp-product .vs2-col.old p { font: 500 22px/1.2 var(--hand); color: #283593; border-bottom: 1px solid #cfd8ea; }
+.lp-product .vs2-col.old s { text-decoration-color: #c62828; text-decoration-thickness: 2px; }
+.lp-product .vs2-col.old .vs2-head { font-weight: 700; color: var(--ink); }
+.lp-product .vs2-col.new { padding: 10px 22px 34px; background: var(--paper); font: 14px/1.4 var(--mono); color: #23262d; filter: drop-shadow(0 14px 22px rgba(17, 20, 24, 0.14)); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+.lp-product .vs2-col.new p { border-bottom: 1.5px dashed #c9ccd3; }
+.lp-product .vs2-col.new p:last-child { border-bottom: 0; }
+.lp-product .vs2-col.new b { font-weight: 700; }
+.lp-product .vs2-col.new .vs2-head { font-weight: 700; letter-spacing: 0.06em; }
+@media (min-width: 720px) {
+    /* Baris kiri & kanan sejajar lewat subgrid */
+    .lp-product .vs2 { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(9, auto); gap: 0 28px; }
+    .lp-product .vs2-col { display: grid; grid-row: 1 / span 9; grid-template-rows: subgrid; }
+}
+
+/* ---------- Demo sebagai tiket antrean ---------- */
+.lp-product .rc-ticket { max-width: 360px; }
+@media (min-width: 960px) {
+    .lp-product .rc-ticket { justify-self: end; }
+}
+
+/* ---------- Hero: angka sorotan dari dashboard ---------- */
+@media (min-width: 720px) {
+    .lp-product .stage .spot { position: absolute; left: -3%; top: 20%; z-index: 2; }
+}
 @media (max-width: 719px) {
-    .lp-product .on-wide { display: none; }
-    .lp-product .on-narrow { display: block; }
-    .lp-product .shot.card.on-narrow { max-width: 412px; border-radius: 20px; }
-    .lp-product .shot.wide.on-narrow { margin-top: 32px; }
+    /* HP kasir menempati ±31% kanan: sorotan cukup di sisi kiri supaya tidak tertabrak */
+    .lp-product .stage .spot { margin-top: 38px; max-width: 62%; }
+    .lp-product .stage .spot b { font-size: clamp(20px, 6.2vw, 28px); }
 }
-
 
 /* Hero di HP: laptop selebar kolom (sedikit menyisakan ruang kanan), HP kasir lebih besar menumpuk di kanan bawah */
 @media (max-width: 719px) {

@@ -85,14 +85,6 @@
 .lp-product .ck { margin-top: 20px; }
 .lp-product .ck li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .lp-product .ck b { color: var(--ink); }
-/* Tabel dulu vs sekarang */
-.lp-product .vs { margin-top: 32px; width: 100%; border-collapse: collapse; }
-.lp-product .vs thead { display: none; }
-.lp-product .vs tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.lp-product .vs tbody tr:first-child { border-top: 2px solid var(--ink); }
-.lp-product .vs td { display: block; }
-.lp-product .vs .old { color: var(--faint); text-decoration: line-through; text-decoration-color: rgba(138, 144, 154, 0.6); font-size: 15px; }
-.lp-product .vs .new b { color: var(--ink); }
 /* Harga */
 .lp-product .price { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: end; }
 .lp-product .price > * { min-width: 0; }
@@ -100,10 +92,6 @@
 .lp-product .mega small { font-size: 0.26em; font-weight: 700; letter-spacing: -0.01em; color: #9aa1ad; margin-left: 6px; }
 .lp-product .box { color: #b9bec8; font-size: 18px; max-width: 40ch; }
 .lp-product .box b { color: #fff; }
-/* Demo */
-.lp-product .steps { border-top: 2px solid var(--ink); counter-reset: s; }
-.lp-product .steps li { counter-increment: s; display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
-.lp-product .steps li::before { content: counter(s) "."; color: var(--faint); font-weight: 600; min-width: 1.2em; }
 /* FAQ */
 .lp-product .faq-wrap { display: grid; grid-template-columns: 1fr; gap: 24px; }
 .lp-product .faq { border-top: 2px solid var(--ink); }
@@ -140,14 +128,7 @@
     .lp-product .hero { padding-block: 72px 88px; }
     .lp-product .split { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
     .lp-product .row { grid-template-columns: 1fr 1fr; gap: 88px; }
-    .lp-product .row.flip > :first-child { order: 2; }
     .lp-product .faq-wrap { grid-template-columns: 1fr 1.6fr; gap: 64px; }
-    .lp-product .vs thead { display: table-header-group; }
-    .lp-product .vs tr { display: table-row; padding: 0; }
-    .lp-product .vs th, .lp-product .vs td { display: table-cell; padding: 16px 24px 16px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-    .lp-product .vs th { font-size: 14px; color: var(--muted); border-bottom: 2px solid var(--ink); }
-    .lp-product .vs tbody tr:first-child { border-top: 0; }
-    .lp-product .vs td { width: 50%; }
 }
 @media (prefers-reduced-motion: reduce) {
     .lp-product * { transition: none !important; }

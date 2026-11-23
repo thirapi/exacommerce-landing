@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { Caveat } from "next/font/google";
 import { Marquee } from "@/components/marquee";
 import { Receipt } from "@/components/receipt";
@@ -11,14 +12,12 @@ import { formatWhatsapp } from "@/lib/whatsapp";
 // Screenshot asli dari toko contoh (scripts/exapos-shots), resolusi 2-3x.
 import dashLaptopImg from "../../../public/assets/exapos/dashboard-laptop.webp";
 import dashHpImg from "../../../public/assets/exapos/dashboard-hp.webp";
-import rolesImg from "../../../public/assets/exapos/hak-akses.webp";
+import rolesImg from "../../../public/assets/exapos/hak-akses-atas.webp";
 import kasirHpImg from "../../../public/assets/exapos/kasir-hp.webp";
-import kasirImg from "../../../public/assets/exapos/kasir-tablet.webp";
-import kasirVarianImg from "../../../public/assets/exapos/kasir-varian-hp.webp";
+import kasirCartImg from "../../../public/assets/exapos/kasir-keranjang.webp";
 import rp100Img from "../../../public/assets/exapos/laba-rugi-rp100.webp";
-import debtsImg from "../../../public/assets/exapos/pembelian-utang.webp";
-import debtsNarrowImg from "../../../public/assets/exapos/pembelian-utang-sempit.webp";
-import { BOOKS, CALM, CASHIER, DEMO, FAQ, FINAL, FLOW, HERO, META, NAV, PRICE, PROBLEM, RECEIPT, SCRAPS, STICKY, VERSUS, WA } from "./_content";
+import debtsImg from "../../../public/assets/exapos/utang-baris.webp";
+import { BOOKS, CALM, CASHIER, DEMO, FAQ, FINAL, FLOW, HERO, META, NAV, PRICE, PROBLEM, RECEIPT, SCRAPS, SPOT, STICKY, TICKET, VERSUS, WA } from "./_content";
 import "@/styles/product.css";
 import "@/styles/exapos.css";
 
@@ -99,6 +98,29 @@ function Scraps() {
     );
 }
 
+/** Angka sorotan: satu angka dari layar di sebelahnya, ditulis ulang sebagai teks supaya tajam di semua layar. */
+function Spot({ label, value, note, tone }: { label: string; value: string; note: string; tone?: "late" }) {
+    return (
+        <p className={tone ? `spot ${tone}` : "spot"}>
+            <span>{label}</span>
+            <b>{value}</b>
+            <small>{note}</small>
+        </p>
+    );
+}
+
+/** Pembuka bab ("Kasir beres." dst., sama dengan tagline): tepi atas bab berupa sobekan struk. */
+function Chapter({ id, tint, name, children }: { id: string; tint?: boolean; name: string; children: ReactNode }) {
+    return (
+        <section id={id} className={tint ? "chapter soft-bg" : "chapter"}>
+            <div className="wrap">
+                <p className="chapter-name">{name}.</p>
+                {children}
+            </div>
+        </section>
+    );
+}
+
 function Points({ items }: { items: string[] }) {
     return (
         <ul className="ck">
@@ -167,6 +189,7 @@ export default function ExaPosPage() {
                             <div className="phone">
                                 <Image src={kasirHpImg} alt={HERO.kasirAlt} priority quality={90} sizes="(min-width: 1260px) 210px, 30vw" />
                             </div>
+                            <Spot {...SPOT.hero} />
                             <figcaption className="shot-cap">{HERO.caption}</figcaption>
                         </figure>
                     </div>
@@ -227,96 +250,91 @@ export default function ExaPosPage() {
                     </div>
                 </section>
 
-                <section className="soft-bg" id="kasir">
-                    <div className="wrap">
-                        <div className="row">
-                            <div>
-                                <p className="ey">{CASHIER.eyebrow}</p>
-                                <h2 style={{ marginTop: 10 }}>{kern(CASHIER.title)}</h2>
-                                <Points items={CASHIER.points} />
-                                <p className="body">{rich(CASHIER.note)}</p>
-                            </div>
-                            {/* Layar lebar: kasir di tablet. HP: dialog pilih varian versi HP, supaya tetap terbaca. */}
-                            <div className="device tablet on-wide">
-                                <Image src={kasirImg} quality={90} alt={CASHIER.imgAlt} placeholder="blur" sizes="(min-width: 960px) 600px, 100vw" />
-                            </div>
-                            <div className="shot card on-narrow">
-                                <Image src={kasirVarianImg} quality={90} alt={CASHIER.imgAltMobile} placeholder="blur" sizes="412px" />
-                            </div>
+                <Chapter id="kasir" tint name={CASHIER.eyebrow}>
+                    <div className="ch-grid">
+                        <div>
+                            <h2>{kern(CASHIER.title)}</h2>
+                            <Points items={CASHIER.points} />
+                            <p className="body">{rich(CASHIER.note)}</p>
                         </div>
+                        <figure className="win tall">
+                            <Image src={kasirCartImg} quality={90} alt={SPOT.kasirAlt} placeholder="blur" sizes="340px" />
+                            <Spot {...SPOT.kasir} />
+                        </figure>
                     </div>
-                </section>
+                </Chapter>
 
-                <section id="pembukuan">
-                    <div className="wrap">
-                        <div className="lead-row">
-                            <p className="ey">{BOOKS.eyebrow}</p>
-                            <h2 style={{ marginTop: 10 }}>{kern(BOOKS.title)}</h2>
+                <Chapter id="pembukuan" name={BOOKS.eyebrow}>
+                    <div className="ch-grid">
+                        <div>
+                            <h2>{kern(BOOKS.title)}</h2>
                             <Points items={BOOKS.points} />
                         </div>
-                        {/* HP: tabel versi ringkas (semua kolom muat), tampil utuh tanpa digeser */}
-                        <div className="shot wide on-wide">
-                            <Image src={debtsImg} quality={90} alt={BOOKS.imgAlt} placeholder="blur" sizes="(min-width: 1260px) 1220px, 100vw" />
-                        </div>
-                        <div className="shot wide on-narrow">
-                            <Image src={debtsNarrowImg} quality={90} alt={BOOKS.imgAlt} placeholder="blur" sizes="100vw" />
-                        </div>
+                        <figure className="win">
+                            <Image src={debtsImg} quality={90} alt={SPOT.utangAlt} placeholder="blur" sizes="(min-width: 960px) 520px, 92vw" />
+                            <Spot {...SPOT.utang} tone="late" />
+                        </figure>
                     </div>
-                </section>
+                </Chapter>
 
-                <section className="soft-bg" id="pantau">
-                    <div className="wrap">
-                        <div className="row">
-                            <div>
-                                <p className="ey">{CALM.eyebrow}</p>
-                                <h2 style={{ marginTop: 10 }}>{kern(CALM.title)}</h2>
-                                <p className="body">{rich(CALM.intro)}</p>
-                                <Points items={CALM.points} />
-                            </div>
+                <Chapter id="pantau" tint name={CALM.eyebrow}>
+                    <div className="ch-grid even">
+                        <div>
+                            <h2>{kern(CALM.title)}</h2>
+                            <p className="body">{rich(CALM.intro)}</p>
+                        </div>
+                        <Points items={CALM.points} />
+                    </div>
+                    {/* Panel pemilik: tiga layar asli dengan ukuran berbeda sesuai isinya */}
+                    <div className="owner">
+                        <figure className="owner-phone">
                             <div className="device phone-lg">
                                 <Image src={dashHpImg} quality={90} alt={CALM.dashAlt} placeholder="blur" sizes="300px" />
                             </div>
-                        </div>
-                        <div className="row flip">
-                            <div>
-                                <h3>{kern(CALM.reportTitle)}</h3>
-                                <p className="body">{rich(CALM.reportBody)}</p>
-                            </div>
+                        </figure>
+                        <figure className="owner-item">
                             <div className="shot card">
                                 <Image src={rp100Img} quality={90} alt={CALM.reportAlt} sizes="368px" />
                             </div>
-                        </div>
-                        <div className="row">
-                            <div>
-                                <h3>{kern(CALM.rolesTitle)}</h3>
-                                <p className="body">{rich(CALM.rolesBody)}</p>
-                            </div>
+                            <figcaption>
+                                <h3>{kern(CALM.reportTitle)}</h3>
+                                <p className="body">{rich(CALM.reportBody)}</p>
+                            </figcaption>
+                        </figure>
+                        <figure className="owner-item">
                             <div className="shot card fade">
                                 <Image src={rolesImg} quality={90} alt={CALM.rolesAlt} sizes="368px" />
                             </div>
-                        </div>
+                            <figcaption>
+                                <h3>{kern(CALM.rolesTitle)}</h3>
+                                <p className="body">{rich(CALM.rolesBody)}</p>
+                            </figcaption>
+                        </figure>
                     </div>
-                </section>
+                </Chapter>
 
                 <section>
                     <div className="wrap">
                         <h2>{VERSUS.title}</h2>
-                        <table className="vs">
-                            <thead>
-                                <tr>
-                                    <th>Dulu</th>
-                                    <th>Pakai ExaPOS</th>
-                                </tr>
-                            </thead>
-                            <tbody>
+                        {/* Dulu = catatan tangan yang dicoret; sekarang = baris struk cetak. Baris kiri & kanan sejajar. */}
+                        <div className="vs2" role="table" aria-label={VERSUS.title}>
+                            <div className="vs2-col old" role="rowgroup">
+                                <p className="vs2-head" role="columnheader">Dulu</p>
                                 {VERSUS.rows.map((r) => (
-                                    <tr key={r.old}>
-                                        <td className="old">{r.old}</td>
-                                        <td className="new">{rich(r.now)}</td>
-                                    </tr>
+                                    <p key={r.old} role="cell">
+                                        <s>{r.old}</s>
+                                    </p>
                                 ))}
-                            </tbody>
-                        </table>
+                            </div>
+                            <div className="vs2-col new" role="rowgroup">
+                                <p className="vs2-head" role="columnheader">Pakai ExaPOS</p>
+                                {VERSUS.rows.map((r) => (
+                                    <p key={r.old} role="cell">
+                                        {rich(r.now)}
+                                    </p>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -364,11 +382,18 @@ export default function ExaPosPage() {
                                 </WaLink>
                             </div>
                         </div>
-                        <ol className="steps">
-                            {DEMO.steps.map((s) => (
-                                <li key={s}>{s}</li>
-                            ))}
-                        </ol>
+                        <Receipt
+                            className="rc-ticket"
+                            head={TICKET.head}
+                            sub={TICKET.sub}
+                            label={`${DEMO.title} ${DEMO.steps.join(", ")}`}
+                            rows={[
+                                { kind: "rule" },
+                                ...DEMO.steps.map((st, i) => ({ kind: "line" as const, left: `${i + 1}. ${st}` })),
+                                { kind: "rule" },
+                                { kind: "center", text: TICKET.foot },
+                            ]}
+                        />
                     </div>
                 </section>
 
