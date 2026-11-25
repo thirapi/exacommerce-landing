@@ -10,16 +10,19 @@ export function WaLink({
     cta,
     className,
     icon = false,
+    number,
     children,
 }: {
     message: string;
+    /** Nomor tujuan (62…). Default: WhatsApp kantor. Dipakai proposal untuk nomor sales. */
+    number?: string;
     cta: string;
     className?: string;
     icon?: boolean;
     children: ReactNode;
 }) {
     return (
-        <a className={className} href={waHref(message)} target="_blank" rel="noopener" data-cta={cta}>
+        <a className={className} href={waHref(message, number)} target="_blank" rel="noopener" data-cta={cta}>
             {icon && <WaIcon />}
             {children}
         </a>

@@ -1,17 +1,37 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Caption, Col, Faq, LetterTop, Paras, Part, Sign, StickyBar, WaButton } from "@/components/letter";
-import { Marquee } from "@/components/marquee";
 import { Tracker } from "@/components/tracker";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
-import heroImg from "../../../public/assets/commerce-coco.webp";
-import jmImg from "../../../public/assets/commerce-jm.webp";
-import { CLIENTS, CONTACTED, FAQ, FINAL, FOUND, HERO, INCLUDED, META, PRICE, PROBLEM, PROCESS, STICKY, TRUSTED, WA } from "./_content";
-import "@/styles/letter.css";
+import {
+    CASE,
+    CLIENTS,
+    DASHBOARD,
+    EDITOR,
+    FAQ,
+    FAQ_HEAD,
+    FINAL,
+    HERO,
+    INCLUDED,
+    INCLUDED_SHORT,
+    META,
+    MOBILE,
+    NEEDS,
+    PORTFOLIO,
+    PRICING,
+    SALES,
+    STEPS,
+    STICKY,
+    TEMPLATE_NOTE,
+    TEMPLATES,
+    TPL,
+    WA,
+} from "./_content";
+import { Checks, ClientList, Contact, FaqGrid, Feats, Footer, Head, Needs, Sec, Shot, Steps, Sticky, Templates, TopBar, WaBtn } from "./_ui";
+import "@/styles/commerce.css";
 
 const product = PRODUCTS.exacommerce;
+const wa = SALES.whatsapp;
 
 export const metadata: Metadata = {
     metadataBase: new URL(productOrigin(product.key)),
@@ -26,168 +46,110 @@ export const metadata: Metadata = {
         title: META.title,
         description: META.description,
         url: "/",
-        images: [{ url: "/assets/commerce-coco.webp", width: 1600, height: 1000 }],
+        images: [{ url: "/assets/exacommerce/hero.webp", width: 2000, height: 1458 }],
     },
     twitter: { card: "summary_large_image", title: META.title, description: META.description },
 };
 
 export default function ExaCommercePage() {
     return (
-        <div className="lp-letter" data-product={product.key}>
+        <div className="cx" id="top">
             <Tracker event={product.event} />
-            <LetterTop name={product.name} />
+            <TopBar
+                right={
+                    <WaBtn message={WA.hero} cta="top" number={wa} ghost>
+                        Chat WhatsApp
+                    </WaBtn>
+                }
+            />
 
-            <main id="top">
-                <article>
-                    <Part>
-                        <Col>
-                            <p className="kick">{HERO.kicker}</p>
-                            <h1>{HERO.title}</h1>
-                            <p className="lead">{rich(HERO.lead)}</p>
-                            <p>{HERO.sub}</p>
-                            <WaButton message={WA.hero} cta="hero" icon>
-                                {HERO.cta}
-                            </WaButton>
-                            <p className="btn-note">{HERO.note}</p>
-                        </Col>
-                        <figure className="wide">
-                            <Image src={heroImg} alt={HERO.imgAlt} priority sizes="(min-width: 1120px) 1080px, 100vw" />
-                            <Caption {...HERO.imgCaption} />
-                        </figure>
-                    </Part>
+            <main>
+                <Sec tone="navy" className="cx-hero">
+                    <Head as="h1" title={HERO.title} lead={HERO.lead} />
+                    <div className="cx-actions">
+                        <WaBtn message={WA.hero} cta="hero" number={wa}>
+                            {HERO.cta}
+                        </WaBtn>
+                        <p>{rich(HERO.price)}</p>
+                    </div>
+                    <Shot src={HERO.img} alt={HERO.imgAlt} priority className="bleed-m" />
+                </Sec>
 
-                    <Part>
-                        <Col>
-                            <h2>{PROBLEM.title}</h2>
-                            <Paras items={PROBLEM.paras} />
-                        </Col>
-                    </Part>
+                <Sec id="studi-kasus" tone="brown">
+                    <Shot src={CASE.img} alt={CASE.imgAlt} className="framed" />
+                    <Head title={CASE.title} lead={CASE.body} />
+                    <ul className="cx-tags">
+                        {CASE.tags.map((t) => (
+                            <li key={t}>{t}</li>
+                        ))}
+                    </ul>
+                    <a className="cx-link" href={`https://${CASE.link}`} target="_blank" rel="noopener">
+                        Buka {CASE.link}
+                    </a>
+                </Sec>
 
-                    <Part id="dicari">
-                        <Col>
-                            <p className="step">{FOUND.step}</p>
-                            <h2>{FOUND.title}</h2>
-                            <p>{rich(FOUND.body)}</p>
-                        </Col>
-                    </Part>
+                <Sec id="editor" tone="mist">
+                    <Head title={EDITOR.title} lead={EDITOR.lead} />
+                    <Shot src={EDITOR.img} alt={EDITOR.imgAlt} className="bleed" />
+                    <Feats items={EDITOR.items} />
+                </Sec>
 
-                    <Part id="dipercaya">
-                        <Col>
-                            <p className="step">{TRUSTED.step}</p>
-                            <h2>{TRUSTED.title}</h2>
-                            <p>{rich(TRUSTED.body)}</p>
-                            <h3>{TRUSTED.proofTitle}</h3>
-                        </Col>
-                        <figure className="wide">
-                            <Image src={jmImg} alt={TRUSTED.imgAlt} sizes="(min-width: 1120px) 1080px, 100vw" />
-                            <Caption {...TRUSTED.imgCaption} />
-                        </figure>
-                        <Col>
-                            <ul className="clients">
-                                {CLIENTS.map((c) => (
-                                    <li key={c.domain}>
-                                        <q>{c.quote}</q>
-                                        <span>
-                                            <b>{c.name}</b>, {c.kind}.{" "}
-                                            <a href={`https://${c.domain}`} target="_blank" rel="noopener">
-                                                {c.domain}
-                                            </a>
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                            <p>{rich(TRUSTED.closer)}</p>
-                            <p className="fine">{TRUSTED.quoteNote}</p>
-                        </Col>
-                    </Part>
+                <Sec id="ponsel" tone="blue">
+                    <Head title={MOBILE.title} lead={MOBILE.lead} />
+                    <Shot src={MOBILE.img} alt={MOBILE.imgAlt} className="bleed" />
+                    <Feats items={MOBILE.items} />
+                </Sec>
 
-                    <Part id="dihubungi">
-                        <Col>
-                            <p className="step">{CONTACTED.step}</p>
-                            <h2>{CONTACTED.title}</h2>
-                            <p>{rich(CONTACTED.body)}</p>
-                            <WaButton message={WA.contact} cta="contact">
-                                {CONTACTED.cta}
-                            </WaButton>
-                        </Col>
-                    </Part>
+                <Sec id="dasbor" tone="white">
+                    <Head title={DASHBOARD.title} lead={DASHBOARD.lead} />
+                    <Shot src={DASHBOARD.img} alt={DASHBOARD.imgAlt} className="bleed" />
+                    <Feats items={DASHBOARD.items} />
+                    <p className="cx-fine">{DASHBOARD.note}</p>
+                </Sec>
 
-                    <Part>
-                        <Col>
-                            <h2>{INCLUDED.title}</h2>
-                            <ul className="vs">
-                                {INCLUDED.rows.map((r) => (
-                                    <li key={r.pain}>
-                                        <s>{r.pain}</s>
-                                        <span>{rich(r.ours)}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </Col>
-                    </Part>
+                <Sec id="paket" tone="navy">
+                    <Head title={INCLUDED.title} lead={INCLUDED.lead} />
+                    <Shot src={INCLUDED.img} alt={INCLUDED.imgAlt} className="bleed-m" />
+                    <Checks items={INCLUDED_SHORT} />
+                </Sec>
 
-                    <Part id="harga" tint>
-                        <Col>
-                            <h2>{PRICE.title}</h2>
-                            <div className="price">
-                                <p className="amt">{PRICE.amount}</p>
-                                <p className="per">{rich(PRICE.per)}</p>
-                                <p>{rich(PRICE.argument)}</p>
-                                <div className="row">
-                                    <span>{PRICE.renewalLabel}</span>
-                                    <b>{PRICE.renewal}</b>
-                                </div>
-                            </div>
-                            <p className="fine">{PRICE.optional}</p>
-                            <WaButton message={WA.price} cta="price">
-                                {PRICE.cta}
-                            </WaButton>
-                        </Col>
-                    </Part>
+                <Sec id="templat" tone="mist">
+                    <Head title={TPL.title} lead={TPL.lead} />
+                    <Templates items={TEMPLATES} note={TEMPLATE_NOTE} />
+                </Sec>
 
-                    <Part>
-                        <Col>
-                            <h2>{PROCESS.title}</h2>
-                            <ol className="need">
-                                {PROCESS.needs.map((n) => (
-                                    <li key={n}>{n}</li>
-                                ))}
-                            </ol>
-                            <ol className="tl">
-                                {PROCESS.weeks.map((w) => (
-                                    <li key={w.when}>
-                                        <b>{w.when}</b>
-                                        <span>{rich(w.what)}</span>
-                                    </li>
-                                ))}
-                            </ol>
-                        </Col>
-                    </Part>
+                <Sec id="portofolio" tone="white">
+                    <Head title={PORTFOLIO.title} lead={PORTFOLIO.lead} />
+                    <ClientList items={CLIENTS} />
+                </Sec>
 
-                    <Part id="faq">
-                        <Col>
-                            <h2>{FAQ.title}</h2>
-                            <Faq items={FAQ.items} />
-                        </Col>
-                    </Part>
+                <Sec id="harga" tone="mist">
+                    <Head title={PRICING.title} lead={PRICING.lead} />
+                    <WaBtn message={WA.price} cta="price" number={wa}>
+                        {PRICING.cta}
+                    </WaBtn>
+                    <h3>{PRICING.processTitle}</h3>
+                    <Steps steps={STEPS} />
+                    <Needs title={PRICING.needsTitle} items={NEEDS} />
+                </Sec>
 
-                    <Part tint>
-                        <Col>
-                            <h2>{FINAL.title}</h2>
-                            <p className="lead">{FINAL.lead}</p>
-                            <p>{rich(FINAL.body)}</p>
-                            <WaButton message={WA.final} cta="final">
-                                {FINAL.cta}
-                            </WaButton>
-                            <p className="btn-note">WhatsApp {formatWhatsapp()}</p>
-                            <Sign team={FINAL.team} />
-                        </Col>
-                    </Part>
-                </article>
+                <Sec id="faq" tone="white">
+                    <Head title={FAQ_HEAD.title} />
+                    <FaqGrid items={FAQ} />
+                </Sec>
+
+                <Sec tone="navy" className="cx-final">
+                    <Head title={FINAL.title} lead={FINAL.lead} />
+                    <Contact label={FINAL.contactLabel} name={SALES.name} phone={formatWhatsapp(wa)}>
+                        <WaBtn message={WA.final} cta="final" number={wa}>
+                            {FINAL.cta}
+                        </WaBtn>
+                    </Contact>
+                </Sec>
             </main>
 
-            <Marquee text={FINAL.tagline} />
-            <StickyBar title={STICKY.title} label={STICKY.label} message={WA.hero} />
+            <Footer right={<span>exacommerce.exantara.com</span>} />
+            <Sticky title={STICKY.title} sub={STICKY.sub} label={STICKY.label} message={WA.hero} number={wa} />
         </div>
     );
 }

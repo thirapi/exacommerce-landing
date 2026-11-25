@@ -12,10 +12,12 @@ export type Product = {
     path: `/${ProductKey}`;
     /** Prefix event PostHog. exa_commerce sama dengan landing lama di exantara-saas. */
     event: string;
+    /** Subhalaman yang juga dilayani di subdomain, mis. "/penawaran" → /exacommerce/penawaran. */
+    subpages?: string[];
 };
 
 export const PRODUCTS: Record<ProductKey, Product> = {
-    exacommerce: { key: "exacommerce", name: "Exa Commerce", path: "/exacommerce", event: "exa_commerce" },
+    exacommerce: { key: "exacommerce", name: "Exa Commerce", path: "/exacommerce", event: "exa_commerce", subpages: ["/penawaran"] },
     exapos: { key: "exapos", name: "ExaPOS", path: "/exapos", event: "exapos" },
     examedia: { key: "examedia", name: "Exa Media", path: "/examedia", event: "exa_media" },
 };

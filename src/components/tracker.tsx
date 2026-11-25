@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * Properti sama dengan landing exa-commerce lama di exantara-saas supaya dashboard tetap nyambung.
  * Tanpa NEXT_PUBLIC_POSTHOG_KEY komponen ini tidak melakukan apa-apa.
  */
-export function Tracker({ event }: { event: string }) {
+export function Tracker({ event, variant = "public", salesCode = null }: { event: string; variant?: string; salesCode?: string | null }) {
     useEffect(() => {
         const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
         if (!key) return;
@@ -23,7 +23,7 @@ export function Tracker({ event }: { event: string }) {
                 api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
                 capture_pageview: false,
             });
-            const base = { sales_code: null, variant: "public", lang: "id" };
+            const base = { sales_code: salesCode, variant, lang: "id" };
             posthog.capture(`${event}_view`, base);
 
             onClick = (e) => {
@@ -37,7 +37,7 @@ export function Tracker({ event }: { event: string }) {
             cancelled = true;
             if (onClick) document.removeEventListener("click", onClick);
         };
-    }, [event]);
+    }, [event, variant, salesCode]);
 
     return null;
 }

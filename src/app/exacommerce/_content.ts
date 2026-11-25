@@ -1,129 +1,199 @@
-// Copy landing Exa Commerce (Bahasa Indonesia).
-// Format: **tebal**, ==stabilo== (kalimat penting, warna biru-ungu Exantara), _miring_.
+// Copy Exa Commerce (Bahasa Indonesia), mengikuti Katalog & Proposal Penawaran 2026.
+// Format paragraf: **tebal**, ==stabilo==, _miring_. Judul ditulis polos, kecuali judul sampul:
+// di sana _miring_ jadi aksen serif (satu-satunya, mengikuti PDF).
 //
-// Fakta paket: Rp3 jt tahun pertama, Rp2 jt tahun kedua, termasuk domain .com,
-// hosting, maintenance, keamanan; online ±3 minggu. Jangan menambah testimoni,
-// angka, atau kelangkaan yang tidak ada datanya.
+// Fakta paket: Rp2.999.999 tahun pertama (website + toko online), perpanjangan Rp2.000.000/tahun,
+// termasuk domain .com, hosting, pemeliharaan, keamanan; tayang ±3 minggu.
+// Jangan menambah testimoni, angka, atau kelangkaan yang tidak ada datanya.
 
-import type { Qa } from "@/components/letter";
+import type { StaticImageData } from "next/image";
+import cocoImg from "../../../public/assets/exacommerce/coco.webp";
+import dashboardImg from "../../../public/assets/exacommerce/dashboard.webp";
+import editorImg from "../../../public/assets/exacommerce/editor.webp";
+import heroImg from "../../../public/assets/exacommerce/hero.webp";
+import includedImg from "../../../public/assets/exacommerce/included.webp";
+import mobileImg from "../../../public/assets/exacommerce/mobile.webp";
+import havenImg from "../../../public/assets/exacommerce/tpl-haven.webp";
+import kopiteraImg from "../../../public/assets/exacommerce/tpl-kopitera.webp";
+import nexusImg from "../../../public/assets/exacommerce/tpl-nexus.webp";
+import silkImg from "../../../public/assets/exacommerce/tpl-silkstone.webp";
+
+export type Item = { t: string; d: string };
+export type Qa = { q: string; a: string };
+
+/* ───────── Fakta bersama (katalog & proposal) ───────── */
+
+export const PRICE = {
+    amount: "Rp2.999.999",
+    first: "Tahun pertama",
+    perMonth: "Sekitar Rp250 ribu per bulan. Kurang dari Rp9 ribu per hari.",
+    renewal: "Rp2.000.000",
+    renewalLabel: "Perpanjangan tahun berikutnya",
+    renewalNote: "Per tahun, sekitar Rp167 ribu per bulan. Domain, hosting, pemeliharaan, dan keamanan tetap aktif.",
+};
+
+/** Daftar "sudah termasuk" versi ringkas (centang). */
+export const INCLUDED_SHORT = [
+    "Desain sesuai merek",
+    "Domain .com",
+    "Hosting & keamanan",
+    "Pemeliharaan",
+    "Katalog produk",
+    "Toko online & keranjang",
+    "Transfer bank & QRIS",
+    "Ongkir otomatis",
+    "Permintaan harga",
+    "Tombol WhatsApp",
+    "Indonesia & Inggris",
+    "SEO & Search Console",
+    "Editor tanpa koding",
+    "Dasbor pengunjung",
+    "Input konten & pelatihan",
+];
+
+export const STEPS = [
+    { when: "Minggu 1", t: "Rapat awal", d: "Kami pelajari bisnis, produk, dan pembeli Anda." },
+    { when: "Minggu 1", t: "Materi", d: "Anda kirim logo, foto, dan daftar produk." },
+    { when: "Minggu 2", t: "Pembangunan", d: "Website dan toko dibangun; Anda meninjau." },
+    { when: "Minggu 3", t: "Peluncuran", d: "Uji, pelatihan tim, lalu tayang." },
+];
+
+export const NEEDS = ["Logo & materi merek", "Daftar produk, harga & foto", "Satu penanggung jawab", "2 jam pelatihan"];
+
+export type Template = { name: string; kind: string; domain: string; img: StaticImageData };
+export const TEMPLATES: Template[] = [
+    { name: "Kopitera", kind: "Komoditas & kopi", domain: "kopitera.exantara.com", img: kopiteraImg },
+    { name: "Nexus", kind: "Distribusi & grosir", domain: "nexus.exantara.com", img: nexusImg },
+    { name: "Silk & Stone", kind: "Tekstil & fesyen", domain: "silkandstone.exantara.com", img: silkImg },
+    { name: "Haven", kind: "Ritel & furnitur", domain: "haven.exantara.com", img: havenImg },
+];
+export const TEMPLATE_NOTE = "Templat memakai merek contoh, bukan klien.";
+
+/** Kontak sales di katalog & PDF. Proposal memakai sales dari ref (lihat penawaran/_data.ts). */
+export const SALES = { name: "Syahrul Hanafi", whatsapp: "6285156497078" };
+
+export type Client = { name: string; kind: string; domain: string };
+export const CLIENTS: Client[] = [
+    { name: "Coco Katapiang", kind: "Arang & briket kelapa", domain: "cocokatapiang.com" },
+    { name: "Hancoco", kind: "Kopra, arang & minyak kelapa", domain: "hancoco.exantara.com" },
+    { name: "SPJ Teak Furniture", kind: "Furnitur jati, Kediri", domain: "spjteakfurniture.com" },
+    { name: "Kokitopia", kind: "Budidaya ikan koki", domain: "kokitopia.com" },
+    { name: "Java Management", kind: "Penyelenggara acara & produksi", domain: "javamanagement.id" },
+];
+
+export const FAQ: Qa[] = [
+    { q: "Berapa lama sampai tayang?", a: "Sekitar tiga minggu sejak rapat awal, tergantung kelengkapan materi dan jumlah produk." },
+    { q: "Bisa kami ubah sendiri nanti?", a: "Bisa. Teks, foto, dan produk diubah lewat editor seret-dan-lepas, tanpa koding. Tim Anda kami latih." },
+    { q: "Kami belum punya domain.", a: "Tidak masalah. Domain .com sudah termasuk paket. Kami bantu memilih nama dan mengaktifkannya." },
+    { q: "Sebagian pembeli kami dari luar negeri.", a: "Website tampil dalam dua bahasa, Indonesia dan Inggris, sehingga pembeli lokal maupun asing sama-sama nyaman." },
+    { q: "Apakah toko online sudah termasuk?", a: "Sudah. Keranjang belanja, pembayaran transfer bank & QRIS, dan ongkir otomatis termasuk dalam paket, tanpa biaya pengembangan tambahan." },
+    { q: "Ada biaya tersembunyi?", a: "Tidak ada. Rp2.999.999 di tahun pertama sudah termasuk toko online, domain .com, hosting, pemeliharaan, dan keamanan. Tahun kedua Rp2.000.000." },
+    { q: "Produk kami sangat banyak. Bisa?", a: "Bisa. Produk awal kami masukkan sesuai daftar yang disepakati, lalu tim Anda dapat menambah produk berikutnya sendiri lewat editor." },
+    { q: "Harga produk boleh tidak ditampilkan?", a: "Boleh. Anda dapat menampilkan harga, atau cukup memakai tombol minta harga agar pembeli menghubungi tim Anda." },
+];
+
+/* ───────── Katalog (landing publik) ───────── */
 
 export const META = {
-    title: "Exa Commerce · Dicari. Dipercaya. Dihubungi.",
+    title: "Exa Commerce · Toko Anda, buka 24 jam.",
     description:
-        "Website resmi yang membuat bisnis Anda ditemukan di Google, terlihat meyakinkan, dan dihubungi pelanggan. Rp3 jt tahun pertama, domain, hosting & maintenance sudah termasuk.",
+        "Website & toko online untuk bisnis Indonesia. Kami yang membangun, Anda tinggal menerima pesanan. Rp2.999.999 tahun pertama, domain, hosting & pemeliharaan sudah termasuk.",
 };
 
 export const WA = {
-    hero: "Halo Exa Commerce, saya mau konsultasi website.",
-    contact: "Halo Exa Commerce, saya mau website seperti ini.",
-    price: "Halo Exa Commerce, saya mau ambil paket website Rp3 jt.",
+    hero: "Halo Exa Commerce, saya mau konsultasi website & toko online.",
+    price: "Halo Exa Commerce, saya mau ambil paket Rp2.999.999.",
+    template: "Halo Exa Commerce, saya tertarik dengan templat website kalian.",
     final: "WEBSITE",
 };
 
 export const HERO = {
-    kicker: "Untuk semua sektor",
-    title: "Dicari. Dipercaya. Dihubungi.",
-    lead: "Website resmi yang membuat bisnis Anda ditemukan di Google, terlihat meyakinkan, dan ==dihubungi pelanggan, bahkan saat Anda sedang tidur.==",
-    sub: "Kami yang membangun semuanya. Anda tinggal membalas pesan yang masuk.",
+    title: "Toko Anda, _buka 24 jam._",
+    lead: "Website & toko online untuk bisnis Indonesia. Kami yang membangun, Anda tinggal menerima pesanan.",
+    price: "**Rp2.999.999** untuk tahun pertama. Domain, hosting, toko online, dan pemeliharaan sudah termasuk.",
     cta: "Konsultasi gratis via WhatsApp",
-    note: "Rp3 jt tahun pertama, kurang dari Rp9 ribu per hari. Sudah termasuk domain, hosting, maintenance & keamanan. Online sekitar 3 minggu.",
-    imgAlt: "Website Coco Katapiang buatan Exa Commerce, tampil di laptop dan ponsel",
-    // Di HP: domain di baris pertama, keterangan di baris kedua (tanpa koma).
-    imgCaption: { site: "cocokatapiang.com", text: "website buatan Exa Commerce, rapi di laptop dan di ponsel." },
+    img: heroImg,
+    imgAlt: "Website Coco Katapiang buatan Exa Commerce di laptop dan ponsel",
 };
 
-export const PROBLEM = {
-    title: "Orang tidak lagi bertanya. Mereka mencari.",
-    paras: [
-        "Sebelum membeli, memesan, atau datang ke tempat Anda, orang membuka Google. Mereka mengetik nama bisnis Anda dan memutuskan dalam hitungan detik: ==serius atau tidak?==",
-        "Kalau yang muncul hanya akun media sosial, katalog PDF, atau tidak ada apa-apa, mereka tidak akan mengirim pesan untuk bertanya. Mereka menutup layar dan memilih yang lain.",
-        "==Penjualan itu hilang tanpa suara.== Tidak ada komplain, tidak ada penolakan, tidak ada catatan. Hanya pelanggan yang tidak pernah datang.",
-    ],
+export const CASE = {
+    title: "Coco Katapiang menjual kelapa ke pembeli luar negeri",
+    body: "Produsen kopra, arang tempurung, dan briket kelapa dari Padang Pariaman, Sumatera Barat. Websitenya tampil dua bahasa, punya toko, permintaan penawaran, dan tombol WhatsApp di setiap halaman.",
+    tags: ["Video di beranda", "Indonesia & Inggris", "Toko & keranjang", "Formulir minta penawaran"],
+    link: "cocokatapiang.com",
+    img: cocoImg,
+    imgAlt: "Beranda website Coco Katapiang dengan video latar pantai",
 };
 
-export const FOUND = {
-    step: "1. Dicari",
-    title: "Muncul saat orang mencari Anda.",
-    body: "Website Anda kami siapkan untuk Google sejak hari pertama: SEO dasar, sitemap, dan Google Search Console. Saat orang mengetik nama bisnis atau produk Anda, yang mereka temukan adalah ==Anda, bukan kompetitor Anda.==",
+export const EDITOR = {
+    title: "Ubah isi website sendiri, tanpa koding",
+    lead: "Klik bagian mana pun di halaman, ganti teks, foto, atau video, lalu simpan. Perubahan langsung tayang.",
+    img: editorImg,
+    imgAlt: "Editor Exa Commerce: panel pengaturan di samping pratinjau halaman",
+    items: [
+        { t: "Klik, ubah, simpan", d: "Setiap bagian halaman punya panel pengaturan sendiri." },
+        { t: "Atur struktur halaman", d: "Tambah, pindahkan, atau sembunyikan bagian dan halaman." },
+        { t: "Dua bahasa, satu tombol", d: "Beralih Indonesia dan Inggris langsung dari editor." },
+    ] as Item[],
 };
 
-export const TRUSTED = {
-    step: "2. Dipercaya",
-    title: "Terlihat sebesar kualitas bisnis Anda.",
-    body: "Kesan pertama terjadi sebelum percakapan pertama. Desain yang dibuat khusus untuk brand Anda, domain .com resmi, tampilan rapi di setiap ponsel, dan dua bahasa (Indonesia & English) membuat bisnis Anda ==terlihat mapan==, siapa pun yang membuka.",
-    proofTitle: "Bukti, bukan janji.",
-    imgAlt: "Website Java Management buatan Exa Commerce",
-    imgCaption: { site: "javamanagement.id", text: "salah satu website yang kami bangun." },
-    closer: "Dari panggung event, arang kelapa, ikan koki, sampai furnitur jati. Bidangnya berbeda, hasilnya sama: tampil meyakinkan. **Bisnis Anda berikutnya.**",
-    quoteNote: "Kutipan adalah headline asli dari website masing-masing klien.",
+export const MOBILE = {
+    title: "Kelola toko dari ponsel",
+    lead: "Tambah produk, atur kategori, ubah harga dan stok, lalu pantau pengunjung, semuanya dari ponsel.",
+    img: mobileImg,
+    imgAlt: "Aplikasi pengelola toko di tiga layar ponsel: produk, kategori, dan statistik",
+    items: [
+        { t: "Kelola produk", d: "Foto, nama, kategori, dan harga." },
+        { t: "Kategori rapi", d: "Kelompokkan produk agar mudah dicari." },
+        { t: "Pantau kunjungan", d: "Tayangan dan pengunjung setiap hari." },
+    ] as Item[],
 };
 
-// quote = headline asli di website klien. Hanya klien yang boleh ditampilkan di landing.
-export const CLIENTS = [
-    { name: "Java Management", kind: "event organizer", domain: "javamanagement.id", quote: "Mewujudkan Pengalaman yang Menginspirasi." },
-    { name: "Coco Katapiang", kind: "arang kelapa", domain: "cocokatapiang.com", quote: "The Value of Coconut, Reimagined." },
-    { name: "Kokitopia", kind: "budidaya ikan koki", domain: "kokitopia.com", quote: "Premium Goldfish, Raised with Care." },
-    { name: "Hancoco", kind: "kopra, arang & minyak kelapa", domain: "hancoco.exantara.com", quote: "Every Coconut Holds Potential." },
-    { name: "SPJ Teak Furniture", kind: "furnitur jati", domain: "spjteakfurniture.com", quote: "Precision-Crafted Teak Furniture for Global Living Spaces." },
-];
-
-export const CONTACTED = {
-    step: "3. Dihubungi",
-    title: "Dari “melihat-lihat” menjadi “chat sekarang”, dalam satu ketukan.",
-    body: "Setiap halaman punya satu tujuan: membuat orang menghubungi Anda. Tombol WhatsApp langsung ke Anda, dan form permintaan harga untuk bisnis yang menjual lewat penawaran. ==Website Anda bekerja 24 jam, tanpa gaji, tanpa cuti.==",
-    cta: "Saya mau website seperti ini",
+export const DASHBOARD = {
+    title: "Lihat halaman yang dibaca pembeli",
+    lead: "Tayangan halaman, jumlah pengunjung, tren harian, dan halaman yang paling sering dibuka. Keputusan pemasaran jadi berdasarkan data.",
+    img: dashboardImg,
+    imgAlt: "Dasbor pengunjung: grafik tren kunjungan dan tabel halaman teratas",
+    items: [
+        { t: "Tayangan & pengunjung", d: "Dibandingkan otomatis dengan periode sebelumnya." },
+        { t: "Tren harian", d: "Lihat hari ketika pembeli paling aktif." },
+        { t: "Halaman teratas", d: "Ketahui produk dan cerita yang paling menarik." },
+    ] as Item[],
+    note: "Tampilan dasbor klien Coco Katapiang, 10–16 November 2026. Pengunjung dihitung dari alamat IP (perkiraan); bot dan perayap tidak dihitung.",
 };
 
 export const INCLUDED = {
-    title: "Anda tidak perlu mengurus apa pun. Serius.",
-    rows: [
-        { pain: "Sewa domain & hosting sendiri", ours: "**Sudah termasuk** domain .com, hosting & keamanan" },
-        { pain: "Mencari desainer", ours: "**Desain sesuai brand Anda**, kami yang buat" },
-        { pain: "Menulis konten & upload produk", ours: "**Kami yang mengisi**: teks, foto, produk" },
-        { pain: "Website rusak, tidak ada yang urus", ours: "**Maintenance oleh tim kami**" },
-        { pain: "Bergantung pada orang IT untuk update", ours: "**Edit sendiri tanpa koding**, Anda kami latih" },
-    ],
+    title: "Yang sudah termasuk",
+    lead: "Tanpa biaya tambahan untuk toko online, domain, hosting, atau pemeliharaan.",
+    img: includedImg,
+    imgAlt: "Editor website dan aplikasi pengelola produk di ponsel",
 };
 
-export const PRICE = {
-    title: "Berapa harganya?",
-    amount: "Rp3 jt",
-    per: "Untuk tahun pertama. Setara Rp250 ribu per bulan, ==kurang dari Rp9 ribu per hari.==",
-    argument: "Website ini hanya perlu mendatangkan ==satu pelanggan== untuk membayar dirinya sendiri. Setiap pelanggan setelahnya adalah keuntungan, setiap hari, selama setahun penuh.",
-    renewalLabel: "Tahun kedua. Domain, hosting, maintenance, dan keamanan tetap aktif.",
-    renewal: "Rp2 jt",
-    optional: "Ingin pelanggan bisa langsung membeli dan membayar di website? Toko online dengan checkout, transfer bank, QRIS, dan ongkir otomatis tersedia lewat penawaran terpisah.",
+export const TPL = {
+    title: "Mulai dari templat",
+    lead: "Kami sesuaikan dengan merek, warna, dan produk Anda. Industri belum ada? Kami rancang khusus.",
+};
+
+export const PORTFOLIO = {
+    title: "Website yang sudah kami bangun",
+    lead: "Kunjungi website mereka dan nilai sendiri hasilnya.",
+};
+
+export const PRICING = {
+    title: "Rp2.999.999 untuk tahun pertama",
+    lead: "Sekitar Rp250 ribu per bulan, untuk semua yang ada di daftar di atas. Tahun berikutnya Rp2.000.000.",
+    processTitle: "Tayang dalam sekitar tiga minggu",
+    needsTitle: "Yang kami perlukan dari Anda",
     cta: "Ambil paket ini via WhatsApp",
 };
 
-export const PROCESS = {
-    title: "Kirim 4 hal. Tiga minggu kemudian, Anda online.",
-    needs: ["Logo", "Daftar produk/layanan & foto", "Satu penanggung jawab", "2 jam untuk pelatihan"],
-    weeks: [
-        { when: "Minggu 1", what: "Konsultasi & materi" },
-        { when: "Minggu 2", what: "Desain & isi" },
-        { when: "Minggu 3", what: "Uji, pelatihan, **online**" },
-    ],
-};
-
-export const FAQ: { title: string; items: Qa[] } = {
-    title: "Masih ragu?",
-    items: [
-        { q: "Bisnis saya masih kecil.", a: "Justru itu. Website membuat bisnis yang sedang tumbuh terlihat setara dengan yang sudah besar, kurang dari 9k/hari." },
-        { q: "Saya sudah punya Instagram atau marketplace.", a: "Di sana Anda menumpang, dan bersebelahan dengan kompetitor. Website adalah rumah Anda sendiri, yang muncul saat orang mencari nama Anda." },
-        { q: "Rp3 juta itu mahal.", a: "Rp250 ribu sebulan, ==kurang dari Rp9 ribu per hari==, semua sudah termasuk. Satu pelanggan baru sudah menutupnya." },
-        { q: "Saya tidak sempat.", a: "Anda tidak perlu sempat. ==Kami yang mengerjakan.== Waktu Anda cukup untuk mengirim materi dan 2 jam pelatihan." },
-        { q: "Nanti susah update.", a: "Ganti harga atau foto semudah geser dan lepas. ==Tanpa koding.==" },
-    ],
-};
+export const FAQ_HEAD = { title: "Pertanyaan yang sering muncul" };
 
 export const FINAL = {
-    title: "Seseorang sedang mencari bisnis seperti milik Anda. Hari ini.",
-    lead: "Pastikan yang mereka temukan adalah Anda.",
-    body: "Kirim **“WEBSITE”** ke WhatsApp kami. Kami siapkan ==rekomendasi desain gratis== untuk bisnis Anda.",
-    cta: "Kirim “WEBSITE” sekarang",
-    team: "Tim Exa Commerce",
-    tagline: "Dicari. Dipercaya. Dihubungi.",
+    title: "Kirim “WEBSITE” ke WhatsApp kami",
+    lead: "Dapatkan rekomendasi desain gratis untuk bisnis Anda.",
+    contactLabel: "Hubungi langsung",
+    cta: "Chat sekarang",
 };
 
-export const STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };
+export const STICKY = { title: "Rp2.999.999", sub: "Tahun pertama, semua termasuk", label: "Chat WhatsApp" };

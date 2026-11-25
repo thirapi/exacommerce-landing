@@ -6,7 +6,7 @@ import { PRODUCT_LIST, productOrigin } from "@/lib/products";
 export const metadata: Metadata = { title: "Landing produk Exantara", robots: { index: false, follow: false } };
 
 const NOTES: Record<string, string> = {
-    exacommerce: "Surat penjualan. Website resmi untuk bisnis, Rp3 jt tahun pertama.",
+    exacommerce: "Katalog. Website + toko online Rp2.999.999 tahun pertama. Proposal sales: /exacommerce/penawaran.",
     exapos: "Produk di depan. Kasir + pembukuan, Rp5 jt/tahun.",
     examedia: "Surat penjualan. Kelola sosmed Rp2 jt/bulan, video company profile Rp5 jt.",
 };
