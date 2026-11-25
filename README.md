@@ -4,7 +4,7 @@ Landing page untuk tiga produk, terpisah dari `exantara-saas`:
 
 | Produk | Domain | Gaya | Halaman |
 |---|---|---|---|
-| Exa Commerce | exacommerce.exantara.com | Surat penjualan | `src/app/exacommerce` |
+| Exa Commerce | exacommerce.exantara.com | Etalase 24 Jam (lihat `docs/exacommerce/`) | `src/app/exacommerce` |
 | ExaPOS | exapos.exantara.com | Produk di depan | `src/app/exapos` |
 | Exa Media | examedia.exantara.com | Surat penjualan | `src/app/examedia` |
 

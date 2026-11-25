@@ -197,3 +197,143 @@ export const FINAL = {
 };
 
 export const STICKY = { title: "Rp2.999.999", sub: "Tahun pertama, semua termasuk", label: "Chat WhatsApp" };
+
+/* ───────── Landing redesain 2026: "Etalase 24 Jam" (docs/exacommerce) ─────────
+   Fakta tetap dari konstanta di atas. Jam & kota pembeli di bawah adalah ilustrasi zona waktu,
+   bukan data kunjungan; komponen menampilkan label "ilustrasi". */
+
+import homeEnImg from "../../../public/assets/exacommerce/live/coco-home-en.webp";
+import homeIdImg from "../../../public/assets/exacommerce/live/coco-home-id.webp";
+import inquiryImg from "../../../public/assets/exacommerce/live/coco-inquiry.webp";
+import productImg from "../../../public/assets/exacommerce/live/coco-product.webp";
+import storeImg from "../../../public/assets/exacommerce/live/coco-store.webp";
+import siteCocoImg from "../../../public/assets/exacommerce/live/site-coco.webp";
+import siteHancocoImg from "../../../public/assets/exacommerce/live/site-hancoco.webp";
+import siteJmImg from "../../../public/assets/exacommerce/live/site-jm.webp";
+import siteKokitopiaImg from "../../../public/assets/exacommerce/live/site-kokitopia.webp";
+import siteSpjImg from "../../../public/assets/exacommerce/live/site-spj.webp";
+
+export const NAV = [
+    { href: "#etalase", label: "Cara kerja" },
+    { href: "#klien", label: "Situs klien" },
+    { href: "#paket", label: "Isi paket" },
+    { href: "#harga", label: "Harga" },
+    { href: "#tanya", label: "Tanya jawab" },
+];
+
+/** Jam ilustrasi: Padang (WIB) dan kota pembeli (CET = WIB − 6 jam, November). */
+export const CLOCK = { home: "Padang", homeTz: "WIB", away: "Rotterdam", awayTz: "CET", note: "Ilustrasi zona waktu" };
+
+export const LP_HERO = {
+    title: "Toko Anda, buka 24 jam.",
+    lead: "Website & toko online untuk bisnis Indonesia. Kami yang membangun, Anda tinggal menerima pesanan.",
+    price: PRICE.amount,
+    priceNote: "untuk tahun pertama. Domain, hosting, toko online, dan pemeliharaan sudah termasuk.",
+    cta: "Konsultasi gratis via WhatsApp",
+    domain: "cocokatapiang.com",
+    img: homeEnImg,
+    imgAlt: "Beranda website Coco Katapiang buatan Exa Commerce",
+    time: "09.10",
+};
+
+export type ShowStep = { time: string; t: string; d: string; img: StaticImageData; alt: string; path: string; toast?: boolean };
+
+export const SHOWCASE = {
+    title: "Etalase yang bekerja seharian",
+    lead: "Ini website asli **Coco Katapiang**, produsen kopra, arang tempurung, dan briket kelapa dari Padang Pariaman. Kami yang membangun; mereka menerima pembeli dari dalam dan luar negeri.",
+    steps: [
+        {
+            time: "09.10",
+            t: "Tampil meyakinkan sejak halaman pertama",
+            d: "Video di beranda, produk yang jelas, dan tombol WhatsApp di setiap halaman.",
+            img: homeEnImg,
+            alt: "Beranda Coco Katapiang dalam bahasa Inggris",
+            path: "cocokatapiang.com",
+        },
+        {
+            time: "11.40",
+            t: "Dua bahasa, satu tombol",
+            d: "Pembeli asing membaca bahasa Inggris, pembeli lokal bahasa Indonesia. Keduanya Anda atur dari editor.",
+            img: homeIdImg,
+            alt: "Beranda Coco Katapiang dalam bahasa Indonesia",
+            path: "cocokatapiang.com",
+        },
+        {
+            time: "15.20",
+            t: "Katalog yang siap dipesan",
+            d: "Kategori, pencarian, dan keranjang. Pembayaran transfer bank & QRIS, ongkir dihitung otomatis.",
+            img: storeImg,
+            alt: "Halaman toko Coco Katapiang berisi katalog produk",
+            path: "cocokatapiang.com/store",
+        },
+        {
+            time: "19.45",
+            t: "Harga boleh tidak ditampilkan",
+            d: "Produk bisa bertanda “On request”: pembeli memasukkannya ke daftar permintaan, tim Anda yang menjawab.",
+            img: productImg,
+            alt: "Halaman produk Coconut Briquettes dengan harga on request",
+            path: "cocokatapiang.com/store/product",
+        },
+        {
+            time: "23.30",
+            t: "Permintaan penawaran masuk saat Anda tidur",
+            d: "Formulir minta penawaran terbuka 24 jam. Besok pagi Anda tinggal membalas.",
+            img: inquiryImg,
+            alt: "Formulir permintaan penawaran di website Coco Katapiang",
+            path: "cocokatapiang.com/store/contact",
+            toast: true,
+        },
+    ] as ShowStep[],
+    toast: { title: "Permintaan penawaran baru", body: "Coconut Briquettes · Rotterdam", tag: "Contoh" },
+};
+
+export const OWNER = {
+    title: "Dari sisi Anda: urus sendiri, tanpa koding",
+    items: [
+        { t: EDITOR.items[0].t, d: EDITOR.lead, img: editorImg, alt: EDITOR.imgAlt },
+        { t: "Pantau dari ponsel & dasbor", d: `${MOBILE.lead} ${DASHBOARD.lead}`, img: dashboardImg, alt: DASHBOARD.imgAlt, note: DASHBOARD.note },
+    ],
+};
+
+export type SiteCard = Client & { img: StaticImageData };
+export const SITES = {
+    title: "Situs yang sudah kami bangun",
+    lead: "Kunjungi website mereka dan nilai sendiri hasilnya.",
+    items: [
+        { ...CLIENTS[0], img: siteCocoImg },
+        { ...CLIENTS[1], img: siteHancocoImg },
+        { ...CLIENTS[2], img: siteSpjImg },
+        { ...CLIENTS[3], img: siteKokitopiaImg },
+        { ...CLIENTS[4], img: siteJmImg },
+    ] as SiteCard[],
+    note: "Tampilan beranda per November 2026.",
+};
+
+export const PACKAGE = {
+    title: "Satu paket, semua termasuk",
+    lead: "Tanpa biaya tambahan untuk toko online, domain, hosting, atau pemeliharaan.",
+    groups: [
+        { t: "Tampil", items: ["Desain sesuai merek", "Domain .com", "Hosting & keamanan", "Pemeliharaan", "Indonesia & Inggris", "SEO & Search Console"] },
+        { t: "Jualan", items: ["Katalog produk", "Toko online & keranjang", "Transfer bank & QRIS", "Ongkir otomatis", "Permintaan harga", "Tombol WhatsApp"] },
+        { t: "Urus sendiri", items: ["Editor tanpa koding", "Dasbor pengunjung", "Input konten & pelatihan"] },
+    ],
+    total: `${PRICE.amount} · tahun pertama, semua di atas`,
+};
+
+export const PRICE_SEC = {
+    title: "Harga",
+    amount: PRICE.amount,
+    first: "tahun pertama",
+    perMonth: PRICE.perMonth,
+    renewal: `Tahun berikutnya ${PRICE.renewal}/tahun: domain, hosting, pemeliharaan, dan keamanan tetap aktif.`,
+    cta: PRICING.cta,
+    processTitle: PRICING.processTitle,
+    needsTitle: PRICING.needsTitle,
+};
+
+export const CLOSE = {
+    title: "Kirim “WEBSITE” ke WhatsApp kami",
+    lead: FINAL.lead,
+    contactLabel: FINAL.contactLabel,
+    cta: FINAL.cta,
+};

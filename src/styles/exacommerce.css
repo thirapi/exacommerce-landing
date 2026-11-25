@@ -1,0 +1,309 @@
+/* Exa Commerce landing "Etalase 24 Jam" (docs/exacommerce/02-prd-design-motion.md). Semua selektor di bawah .ec.
+   Latar = langit yang bergeser dari pagi ke malam. Merah papan BUKA satu-satunya warna panas: papan, tombol, langkah aktif.
+   Satu keluarga huruf: Schibsted Grotesk. Teks berisi informasi minimal 14px. Proposal /penawaran memakai commerce.css (.cx). */
+
+.ec {
+    --sky-pagi: #e9f0f3;
+    --sky-siang: #eef1ec;
+    --sky-sore: #f5ece0;
+    --sky-senja: #f3dcc8;
+    --sky-petang: #ecccb8;
+    --sky-malam: #0f1a2b;
+    --sky: var(--sky-pagi);
+    --ink: #111a24;
+    --muted: #3f4b58;
+    --line: rgba(17, 26, 36, 0.14);
+    --paper: #f4f6f8;
+    --muted-n: #aebac6;
+    --line-n: rgba(244, 246, 248, 0.16);
+    --buka: #d7352b;
+    --buka-h: #bd2a21;
+    --buka-ink: #a8231b;
+    --gut: max(20px, env(safe-area-inset-left, 0px));
+    --sans: var(--font-schibsted), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+    background: var(--sky);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    min-height: 100vh;
+    font-feature-settings: "ss01";
+}
+.ec *, .ec *::before, .ec *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.ec img { max-width: 100%; height: auto; display: block; }
+.ec ul, .ec ol { list-style: none; }
+.ec a { color: inherit; }
+.ec :is(a, summary, button) { touch-action: manipulation; -webkit-tap-highlight-color: rgba(215, 53, 43, 0.15); }
+.ec b { font-weight: 700; }
+.ec :is(a, button, summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+.ec :is(h1, h2, h3) { text-wrap: balance; }
+.ec p { text-wrap: pretty; }
+.ec section[id] { scroll-margin-top: 76px; }
+@media (prefers-reduced-motion: no-preference) { :root:has(.ec) { scroll-behavior: smooth; } }
+
+.ec-wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--gut); }
+@media (min-width: 960px) { .ec { --gut: 40px; } }
+
+/* Langit: tanpa JS (atau reduced motion) tiap section memakai warnanya sendiri; dengan motion, root yang berubah warna. */
+.ec [data-sky] { background: var(--here); }
+.ec.sky-on [data-sky] { background: transparent; }
+
+/* ───── Tombol ───── */
+.ec-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 22px; border-radius: 10px;
+    background: var(--buka); color: #fff !important; font-weight: 700; font-size: 16px; text-decoration: none;
+    transition: background 0.2s;
+}
+.ec-btn:hover { background: var(--buka-h); }
+.ec-btn svg { width: 20px; height: 20px; flex: none; }
+.ec-btn.sm { min-height: 40px; padding: 0 14px; font-size: 15px; gap: 8px; }
+.ec-btn.sm svg { width: 17px; height: 17px; }
+
+/* ───── Bar atas ───── */
+.ec-top {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--sky) 86%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+.ec-top .ec-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.ec-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.ec-brand span { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; line-height: 1.1; }
+.ec-brand small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); letter-spacing: 0; }
+.ec-top nav { display: none; }
+.ec-top { transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.ec.is-night .ec-top { background: rgba(15, 26, 43, 0.9); color: var(--paper); border-bottom-color: var(--line-n); }
+.ec.is-night .ec-brand small { color: var(--muted-n); }
+.ec.is-night .ec-brand img { filter: invert(1); }
+@media (min-width: 960px) {
+    .ec-top nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+    .ec-top nav a { text-decoration: none; }
+    .ec-top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* ───── Hero ───── */
+.ec-hero { padding: 40px 0 56px; overflow: clip; }
+.ec-hero h1 { font-size: clamp(44px, 7.6vw, 108px); line-height: 0.94; letter-spacing: -0.04em; font-weight: 800; }
+.ec-hero .side { margin-top: 20px; display: grid; gap: 16px; justify-items: start; }
+.ec-hero .lead { font-size: 19px; color: var(--ink); max-width: 34ch; }
+.ec-hero .price { font-size: 16px; color: var(--muted); max-width: 40ch; }
+.ec-hero .price b { color: var(--ink); font-size: 20px; }
+.ec-chips { display: flex; gap: 8px; overflow-x: auto; margin: 28px calc(var(--gut) * -1) 0; padding: 2px var(--gut); scrollbar-width: none; }
+.ec-chips a:hover { border-color: var(--ink); }
+.ec-chips a { flex: none; font-size: 15px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.55); border-radius: 999px; padding: 8px 14px; }
+.ec-hero .shop { position: relative; margin-top: 76px; }
+.ec-hero .ec-sign { position: absolute; right: 7%; top: -74px; z-index: 2; }
+@media (min-width: 960px) {
+    .ec-hero { padding-top: 64px; }
+    .ec-hero .copy { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: end; }
+    .ec-hero .side { margin-top: 0; padding-bottom: 8px; }
+    .ec-chips { display: none; }
+    .ec-hero .shop { margin-top: 92px; }
+    .ec-hero .ec-sign { top: -84px; }
+}
+
+/* ───── Jendela etalase ───── */
+.ec-win { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 34px 70px -38px rgba(17, 26, 36, 0.45); }
+.ec-win .bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; background: #f6f8f9; border-bottom: 1px solid var(--line); }
+.ec-win .bar i { width: 10px; height: 10px; border-radius: 50%; background: #d4dbe1; flex: none; }
+.ec-win .url {
+    display: flex; align-items: center; gap: 6px; margin: 0 auto; min-width: 0; max-width: 440px; width: 60%;
+    background: #fff; border: 1px solid var(--line); border-radius: 7px; height: 26px; padding: 0 10px;
+    font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden;
+}
+.ec-win .url svg { width: 13px; height: 13px; flex: none; }
+.ec-win .url [data-path] { overflow: hidden; text-overflow: ellipsis; }
+.ec-win .view { position: relative; }
+
+/* ───── Papan BUKA ───── */
+.ec-sign { width: 150px; color: var(--ink); transform-origin: 50% 0; pointer-events: none; }
+.ec-sign .cord { display: block; width: 110px; height: 36px; margin: 0 auto; }
+.ec-sign .board {
+    margin-top: -2px; background: var(--buka); color: #fff; border-radius: 8px; padding: 9px 12px 10px; text-align: center;
+    box-shadow: 0 14px 24px -14px rgba(17, 26, 36, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+.ec-sign .board b { display: block; font-size: 36px; line-height: 1; letter-spacing: 0.06em; font-weight: 800; }
+.ec-sign .board span { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
+.ec-sign.small { width: 112px; }
+.ec-sign.small .cord { width: 80px; height: 26px; }
+.ec-sign.small .board b { font-size: 26px; }
+@media (max-width: 959px) { .ec-sign { width: 118px; } .ec-sign .board b { font-size: 28px; } .ec-sign .cord { width: 86px; height: 28px; } }
+
+/* ───── Jam ───── */
+.ec-clock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: 16px; font-size: 15px; color: var(--muted); }
+.ec-clock b { color: var(--ink); font-size: 17px; }
+.ec-clock small { font-size: 14px; font-style: italic; }
+
+/* ───── Section umum ───── */
+.ec-sec { padding: 72px 0; }
+.ec-head { max-width: 780px; }
+.ec-head h2, .ec-faq-wrap h2, .ec-close h2 { font-size: clamp(32px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
+.ec-head p { margin-top: 14px; font-size: 18px; color: var(--muted); max-width: 60ch; }
+.ec-fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.ec-sub { margin: 64px 0 24px; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.02em; line-height: 1.15; font-weight: 800; }
+@media (min-width: 960px) { .ec-sec { padding: 112px 0; } }
+
+/* ───── Etalase bekerja ───── */
+.ec-show { margin-top: 40px; }
+.ec-show .steps li { padding: 0 0 40px; }
+.ec-show .time { display: block; font-size: 15px; font-weight: 700; color: var(--buka-ink); }
+.ec-show h3 { margin-top: 6px; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+.ec-show .steps p { margin-top: 8px; font-size: 17px; color: var(--muted); max-width: 46ch; }
+.ec-show .m-shot { margin-top: 18px; }
+.ec-show .stage { display: none; }
+.ec-toast {
+    position: absolute; right: 18px; bottom: 18px; z-index: 2; display: grid; gap: 2px;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 12px 40px; min-width: 270px;
+    box-shadow: 0 18px 34px -16px rgba(17, 26, 36, 0.5);
+    opacity: 0; transform: translateY(14px); transition: opacity 0.35s, transform 0.35s;
+}
+.ec-toast.on { opacity: 1; transform: none; }
+.ec-toast::before { content: ""; position: absolute; left: 16px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--buka); box-shadow: 0 0 0 4px rgba(215, 53, 43, 0.18); }
+.ec-toast b { font-size: 16px; }
+.ec-toast span { font-size: 15px; color: var(--muted); }
+.ec-toast small { font-size: 14px; color: var(--buka-ink); font-weight: 700; }
+@media (min-width: 960px) {
+    .ec-show { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: 64px; margin-top: 56px; }
+    .ec-show .steps li { min-height: 46vh; padding: 6px 0 0 24px; border-left: 2px solid var(--line); transition: border-color 0.3s; }
+    .ec-show .steps li:last-child { min-height: 60vh; }
+    .ec-show .steps li .time { color: var(--muted); transition: color 0.3s; }
+    .ec-show .steps li.on { border-left-color: var(--buka); }
+    .ec-show .steps li.on .time { color: var(--buka-ink); }
+    .ec-show .m-shot { display: none; }
+    .ec-show .stage { display: block; }
+    .ec-show .pin { position: sticky; top: 104px; }
+    .ec-show .frame { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s; }
+    .ec-show .frame:first-child { position: relative; }
+    .ec-show .frame.on { opacity: 1; }
+}
+
+/* Dari sisi pemilik */
+.ec-owner { display: grid; gap: 32px; }
+.ec-owner .img { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.ec-owner figcaption { margin-top: 16px; }
+.ec-owner h3 { font-size: 21px; letter-spacing: -0.015em; font-weight: 800; line-height: 1.2; }
+.ec-owner p { margin-top: 6px; font-size: 16px; color: var(--muted); max-width: 56ch; }
+.ec-owner small { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+@media (min-width: 960px) { .ec-owner { grid-template-columns: 1.45fr 1fr; align-items: start; gap: 40px; } }
+
+/* ───── Situs klien ───── */
+.ec-sites { overflow: clip; }
+.ec-rail { margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 12px; }
+.ec-rail .track { display: flex; gap: 20px; padding-inline: max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))); width: max-content; }
+.ec-rail li { flex: none; width: min(84vw, 640px); scroll-snap-align: center; }
+.ec-rail a { display: block; text-decoration: none; }
+.ec-rail .meta { display: grid; gap: 2px; margin-top: 14px; }
+.ec-rail .meta b { font-size: 20px; letter-spacing: -0.01em; }
+.ec-rail .meta span { font-size: 15px; color: var(--muted); }
+.ec-rail .meta .go { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--buka); }
+.ec-rail a:hover .ec-win { box-shadow: 0 40px 70px -34px rgba(17, 26, 36, 0.55); }
+.ec-rail.pinned { overflow: visible; }
+
+/* ───── Isi paket ───── */
+.ec-pack { margin-top: 44px; display: grid; gap: 36px; }
+.ec-pack .group { border-top: 3px solid var(--ink); padding-top: 14px; }
+.ec-pack h3 { font-size: clamp(32px, 3.6vw, 46px); letter-spacing: -0.03em; font-weight: 800; line-height: 1; }
+.ec-pack ul { margin-top: 14px; }
+.ec-pack li { font-size: 17px; padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.ec-pack li::after { content: "termasuk"; font-size: 14px; color: var(--muted); }
+.ec-pack .total { border-top: 3px solid var(--ink); padding-top: 14px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+@media (max-width: 959px) {
+    .ec-pack { gap: 28px; }
+    .ec-pack ul { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ec-pack li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: rgba(255, 255, 255, 0.4); }
+    .ec-pack li::after { content: none; }
+    .ec-owner figure + figure .img { display: none; }
+    .ec-show .steps li:nth-child(2) .m-shot { display: none; }
+    .ec-show .steps li { padding-bottom: 32px; }
+}
+@media (min-width: 960px) { .ec-pack { grid-template-columns: repeat(3, 1fr); gap: 40px; } .ec-pack .total { grid-column: 1 / -1; } }
+
+/* ───── Templat ───── */
+.ec-tpl { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ec-tpl li.big { grid-column: 1 / -1; }
+.ec-tpl a { display: block; text-decoration: none; }
+.ec-tpl img { border-radius: 10px; border: 1px solid var(--line); }
+.ec-tpl .meta { display: grid; margin-top: 10px; }
+.ec-tpl .meta b { font-size: 17px; }
+.ec-tpl .meta span { font-size: 14px; color: var(--muted); }
+.ec-tpl + .ec-fine + .ec-btn { margin-top: 24px; }
+@media (min-width: 960px) {
+    .ec-tpl { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, auto); gap: 20px 28px; }
+    .ec-tpl li.big { grid-column: 1; grid-row: 1 / span 3; }
+    .ec-tpl li:not(.big) a { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
+    .ec-tpl li:not(.big) .meta { margin-top: 0; }
+}
+
+/* ───── Malam: harga, tanya jawab, penutup ───── */
+.ec-night { background: linear-gradient(180deg, var(--sky-petang) 0, var(--sky-malam) 260px); color: var(--paper); }
+.ec-night .ec-sec:first-child { padding-top: 200px; }
+.ec-night .ec-btn:focus-visible, .ec-night a:focus-visible { outline-color: var(--paper); }
+
+.ec-price .amount h2 { margin-top: 18px; font-size: 20px; font-weight: 700; color: var(--muted-n); letter-spacing: 0; }
+.ec-price .big { margin-top: 4px; font-size: clamp(54px, 8.4vw, 116px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; }
+.ec-price .big small { display: block; margin-top: 10px; font-size: 20px; letter-spacing: 0; font-weight: 600; color: var(--muted-n); }
+.ec-price .amount p:not(.big) { margin-top: 14px; font-size: 17px; color: var(--muted-n); max-width: 42ch; }
+.ec-price .amount .renew { font-size: 16px; }
+.ec-price .amount .ec-btn { margin-top: 26px; }
+.ec-price .ec-sign { color: var(--paper); }
+.ec-price .plan { margin-top: 56px; }
+.ec-price .plan h3 { font-size: 20px; letter-spacing: -0.01em; font-weight: 800; margin-bottom: 20px; }
+.ec-price .plan h3 + .ec-needs { margin-bottom: 0; }
+.ec-price .plan .ec-weeks + h3 { margin-top: 36px; }
+@media (min-width: 960px) { .ec-price .ec-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } .ec-price .plan { margin-top: 0; padding-top: 140px; } }
+
+.ec-weeks { position: relative; padding-left: 34px; }
+.ec-weeks .rail { position: absolute; left: 8px; top: 8px; bottom: 30px; width: 2px; background: var(--line-n); }
+.ec-weeks .fill { position: absolute; inset: 0; background: var(--buka); transform-origin: 50% 0; }
+.ec-weeks li { position: relative; padding-bottom: 24px; }
+.ec-weeks li::before { content: ""; position: absolute; left: -32px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--sky-malam); border: 2px solid var(--buka); }
+.ec-weeks small { display: block; font-size: 14px; font-weight: 700; color: var(--muted-n); }
+.ec-weeks b { display: block; font-size: 18px; margin-top: 2px; }
+.ec-weeks p { font-size: 16px; color: var(--muted-n); }
+.ec-needs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ec-needs li { font-size: 15px; border: 1px solid var(--line-n); border-radius: 999px; padding: 7px 14px; }
+
+.ec-faq-wrap { display: grid; gap: 28px; }
+@media (min-width: 960px) { .ec-faq-wrap { grid-template-columns: 1fr 1.7fr; gap: 64px; } }
+.ec-faq details { border-bottom: 1px solid var(--line-n); }
+.ec-faq details:first-child { border-top: 1px solid var(--line-n); }
+.ec-faq summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.ec-faq summary::-webkit-details-marker { display: none; }
+.ec-faq summary:hover { color: #fff; }
+.ec-faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 28px; font-weight: 400; line-height: 1; transition: transform 0.25s; color: var(--muted-n); }
+.ec-faq details[open] summary::after { transform: rotate(45deg); }
+.ec-faq p { padding: 0 44px 22px 0; font-size: 17px; color: var(--muted-n); }
+
+.ec-close .ec-sign { color: var(--paper); margin-bottom: 28px; }
+.ec-close h2 { max-width: 16ch; }
+.ec-close > .ec-wrap > p { margin-top: 14px; font-size: 19px; color: var(--muted-n); }
+.ec-close .contact { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-top: 24px; border-top: 1px solid var(--line-n); }
+.ec-close .contact span { display: grid; gap: 2px; }
+.ec-close .contact small { font-size: 14px; color: var(--muted-n); }
+.ec-close .contact b { font-size: 20px; }
+.ec-close .contact a:not(.ec-btn) { font-size: 16px; }
+
+.ec-foot { border-top: 1px solid var(--line-n); padding: 28px 0 104px; font-size: 15px; color: var(--muted-n); }
+.ec-foot .ec-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.ec-foot b { color: var(--paper); }
+@media (min-width: 960px) { .ec-foot { padding-bottom: 36px; } }
+
+/* ───── Bar bawah HP ───── */
+.ec-sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--sky-malam); color: var(--paper); border-top: 1px solid var(--line-n);
+    transition: transform 0.3s;
+}
+.ec-sticky span { flex: 1; min-width: 0; font-size: 14px; color: var(--muted-n); line-height: 1.3; }
+.ec-sticky .ec-btn { white-space: nowrap; flex: none; }
+.ec-sticky b { display: block; font-size: 17px; color: var(--paper); }
+.ec-sticky.hide { transform: translateY(110%); }
+@media (min-width: 960px) { .ec-sticky { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ec *, .ec *::before, .ec *::after { transition: none !important; }
+}
