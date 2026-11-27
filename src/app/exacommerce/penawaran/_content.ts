@@ -10,7 +10,7 @@ import type { Item } from "../_content";
 
 export const META = {
     title: "Proposal Penawaran · Exa Commerce",
-    description: "Proposal penawaran website & toko online Exa Commerce by Exantara.",
+    description: "Proposal penawaran website & toko online Exa Commerce.",
 };
 
 export const WA = {
