@@ -29,6 +29,7 @@ import {
 import { formatDate, getProposal } from "./_data";
 import { PrintButton } from "./print-button";
 import "@/styles/commerce.css";
+import "@/styles/penawaran.css";
 
 // Proposal penawaran untuk dikirim sales. Bukan halaman publik: tidak diindeks.
 // Data klien & sales nanti dari sistem referral (?ref=…), lihat _data.ts.
@@ -63,7 +64,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
             <Tracker event={product.event} variant="proposal" salesCode={p.ref} />
             <TopBar
                 right={
-                    <WaBtn message={WA.cover} cta="top" number={wa} ghost>
+                    <WaBtn message={WA.cover} cta="top" number={wa}>
                         Chat {p.sales.name}
                     </WaBtn>
                 }
@@ -71,11 +72,15 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
 
             <main>
                 {/* Sampul */}
-                <Sec tone="navy" className="cx-hero">
-                    <p className="cx-kicker">{COVER.kicker}</p>
-                    <Head as="h1" title={COVER.title} lead={COVER.lead} />
-                    <p className="cx-hero-price">{rich(COVER.price)}</p>
-                    <Shot src={COVER.img} alt={COVER.imgAlt} priority className="bleed-m" />
+                <Sec tone="white" className="cx-hero">
+                    <div className="cx-cover">
+                        <div>
+                            <p className="cx-kicker">{COVER.kicker}</p>
+                            <Head as="h1" title={COVER.title} lead={COVER.lead} />
+                            <p className="cx-hero-price">{rich(COVER.price)}</p>
+                        </div>
+                        <Shot src={COVER.img} alt={COVER.imgAlt} priority sizes="(min-width: 960px) 620px, 100vw" />
+                    </div>
                     <dl className="cx-meta">
                         <div>
                             <dt>{COVER.preparedFor}</dt>
@@ -138,31 +143,31 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                     </div>
                 </Sec>
 
-                <Sec tone="navy" id="tantangan">
+                <Sec tone="white" id="tantangan">
                     <Head no="01" title={CHALLENGE.title} lead={CHALLENGE.lead} />
                     <Defs items={CHALLENGE.items} />
                     <Say>{CHALLENGE.answer}</Say>
                 </Sec>
 
-                <Sec tone="white" id="isi-paket">
+                <Sec tone="mist" id="isi-paket">
                     <Head no="02" title={INCLUDED.title} />
                     <Defs items={INCLUDED.items} />
                     <Say>{INCLUDED.foot}</Say>
                 </Sec>
 
-                <Sec tone="mist" id="permintaan-harga">
+                <Sec tone="white" id="permintaan-harga">
                     <Head no="03" title={LEADS.title} lead={LEADS.lead} />
                     <Shot src={LEADS.img} alt={LEADS.imgAlt} className="framed" />
                     <Feats items={LEADS.items} />
                 </Sec>
 
-                <Sec tone="white" id="tampilan">
+                <Sec tone="mist" id="tampilan">
                     <Head no="04" title={RESPONSIVE.title} lead={RESPONSIVE.lead} />
                     <Shot src={RESPONSIVE.img} alt={RESPONSIVE.imgAlt} className="framed" />
                     <p className="cx-note">{rich(RESPONSIVE.lang)}</p>
                 </Sec>
 
-                <Sec tone="mist" id="sektor">
+                <Sec tone="white" id="sektor">
                     <Head no="05" title={SECTORS.title} lead={SECTORS.lead} />
                     <div className="cx-table">
                         <table>
@@ -192,14 +197,14 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                     <p className="cx-note">{rich(SECTORS.foot)}</p>
                 </Sec>
 
-                <Sec tone="blue" id="toko-online">
+                <Sec tone="mist" id="toko-online">
                     <Head no="06" title={SHOP.title} lead={SHOP.lead} />
-                    <Shot src={SHOP.img} alt={SHOP.imgAlt} className="bleed" />
+                    <Shot src={SHOP.img} alt={SHOP.imgAlt} className="framed" />
                     <Feats items={SHOP.items} cols={4} />
                     <p className="cx-note">{rich(SHOP.foot)}</p>
                 </Sec>
 
-                <Sec tone="navy" id="portofolio">
+                <Sec tone="white" id="portofolio">
                     <Head no="07" title={PORTFOLIO.title} />
                     <div className="cx-featured">
                         <Shot src={PORTFOLIO.featured.img} alt={PORTFOLIO.featured.imgAlt} className="framed" />
@@ -269,13 +274,15 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                     <FaqGrid items={FAQ} />
                 </Sec>
 
-                <Sec tone="navy" className="cx-final">
-                    <Head title={FINAL.title} lead={FINAL.lead} />
-                    <Contact label="Sales Anda" name={p.sales.name} phone={waText}>
-                        <WaBtn message={WA.final} cta="final" number={wa}>
-                            Chat sekarang
-                        </WaBtn>
-                    </Contact>
+                <Sec tone="white" className="cx-final">
+                    <div className="cx-cta">
+                        <Head title={FINAL.title} lead={FINAL.lead} />
+                        <Contact label="Sales Anda" name={p.sales.name} phone={waText}>
+                            <WaBtn message={WA.final} cta="final" number={wa}>
+                                Chat sekarang
+                            </WaBtn>
+                        </Contact>
+                    </div>
                 </Sec>
 
                 <Sec tone="white" id="persetujuan">

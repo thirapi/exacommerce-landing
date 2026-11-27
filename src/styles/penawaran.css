@@ -1,0 +1,94 @@
+/* Proposal penawaran Exa Commerce: lapisan gaya di atas commerce.css supaya senada dengan landing
+   (styles/exacommerce.css) yang mengikuti pola halaman produk Mekari: Plus Jakarta Sans dengan judul kalem,
+   latar putih / abu sangat muda, kartu berbingkai tipis, centang biru, navy hanya untuk kartu harga & kotak CTA,
+   tombol hijau WhatsApp. Semua selektor diawali .cx.cx-proposal agar menang dari commerce.css tanpa !important. */
+
+.cx.cx-proposal {
+    --mist: #f7f8fc;
+    --ink: #141831;
+    --muted: #4b5170;
+    --faint: #6b7190;
+    --line: rgba(20, 24, 49, 0.13);
+    --blue-ink: #2a38c2;
+    font-size: 16px;
+}
+.cx.cx-proposal mark { background: linear-gradient(90deg, #b9c4ff, #d4c2ff) 0 88% / 100% 44% no-repeat; color: inherit; font-weight: 600; padding: 0 2px; }
+.cx.cx-proposal :is(a, button):focus-visible { outline-color: var(--blue); }
+
+/* Kepala terang seperti landing */
+.cx.cx-proposal .cx-top { background: rgba(255, 255, 255, 0.92); color: var(--ink); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.cx.cx-proposal .cx-top .cx-wrap { min-height: 64px; }
+.cx.cx-proposal .cx-brand img { box-shadow: none; border-radius: 0; width: 28px; height: 28px; }
+.cx.cx-proposal .cx-brand b { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.cx.cx-proposal .cx-top .cx-btn { min-height: 40px; padding: 0 14px; font-size: 15px; }
+
+/* Judul kalem */
+.cx.cx-proposal h1, .cx.cx-proposal h2 { font-weight: 700; letter-spacing: -0.015em; }
+.cx.cx-proposal h1 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.18; }
+.cx.cx-proposal h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.25; }
+.cx.cx-proposal h3 { margin-top: 48px; font-size: clamp(19px, 1.8vw, 22px); font-weight: 700; letter-spacing: -0.01em; }
+.cx.cx-proposal h2 .no { color: var(--blue); font-weight: 700; margin-right: 0.5em; }
+/* Aksen sampul (kompromi PDF): tetap satu kata, tapi satu keluarga huruf dengan judul */
+.cx.cx-proposal h1 i { font-family: inherit; font-weight: inherit; font-style: italic; letter-spacing: inherit; color: var(--blue); }
+.cx.cx-proposal .cx-lead { font-size: 17px; color: var(--muted); }
+.cx.cx-proposal .cx-kicker { font-size: 14px; font-weight: 600; color: var(--blue-ink); margin-bottom: 14px; }
+.cx.cx-proposal .cx-say { font-size: clamp(19px, 2vw, 22px); line-height: 1.4; letter-spacing: -0.01em; }
+.cx.cx-proposal .cx-sec[data-tone="mist"] { background: var(--mist); }
+
+/* Sampul: teks kiri, gambar kanan (seperti hero landing), data proposal di bawah */
+.cx.cx-proposal .cx-hero { padding-top: 32px; border-bottom: 1px solid var(--line); }
+.cx.cx-proposal .cx-cover .cx-shot { margin-top: 28px; }
+.cx.cx-proposal .cx-cover .cx-shot img { box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgba(20, 24, 49, 0.45); }
+.cx.cx-proposal .cx-hero-price { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); max-width: 46ch; }
+.cx.cx-proposal .cx-hero-price b { color: var(--ink); font-size: 20px; }
+.cx.cx-proposal .cx-meta { margin-top: 32px; border-top: 1px solid var(--line); }
+.cx.cx-proposal .cx-meta dt { color: var(--muted); }
+.cx.cx-proposal .cx-meta dd { color: var(--ink); }
+@media (min-width: 960px) {
+    .cx.cx-proposal .cx-hero { padding-top: 56px; }
+    .cx.cx-proposal .cx-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+    .cx.cx-proposal .cx-cover .cx-shot { margin-top: 0; }
+    .cx.cx-proposal .cx-meta { margin-top: 48px; grid-template-columns: 1fr 1fr 1fr 1.5fr; }
+}
+
+/* Daftar istilah | penjelasan: garis tipis, bukan garis tebal */
+.cx.cx-proposal .cx-defs { border-top: 1px solid var(--line); }
+.cx.cx-proposal .cx-defs dt { font-size: 16px; }
+.cx.cx-proposal .cx-defs dd { font-size: 15px; }
+
+/* Fitur jadi kartu berbingkai */
+.cx.cx-proposal .cx-feats { gap: 16px; }
+.cx.cx-proposal .cx-feats li { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: #fff; }
+.cx.cx-proposal .cx-feats b { font-size: 16px; }
+
+/* Gambar */
+.cx.cx-proposal .cx-shot.framed img { box-shadow: 0 0 0 1px var(--line), 0 24px 48px -32px rgba(20, 24, 49, 0.45); }
+
+/* Portofolio di latar terang */
+.cx.cx-proposal .cx-featured p { color: var(--muted); }
+.cx.cx-proposal .cx-link { color: var(--blue-ink); }
+.cx.cx-proposal .cx-clients { border-top: 1px solid var(--line); }
+.cx.cx-proposal .cx-clients b { font-size: clamp(18px, 1.8vw, 20px); letter-spacing: -0.01em; }
+.cx.cx-proposal .cx-clients a { color: var(--blue-ink); }
+
+/* Tabel sektor */
+.cx.cx-proposal .cx-table thead th { border-bottom: 1px solid var(--line); }
+.cx.cx-proposal .cx-table td.how { color: var(--blue-ink); }
+
+/* Kartu harga navy (sama dengan bagian harga landing) */
+.cx.cx-proposal .cx-price .amt { font-size: clamp(40px, 4.4vw, 56px); font-weight: 700; letter-spacing: -0.02em; }
+.cx.cx-proposal .cx-price .label { color: #b9c4ff; }
+
+/* Penutup: kotak CTA biru tua → ungu (sama dengan landing) */
+.cx.cx-proposal .cx-cta { background: linear-gradient(120deg, #1b2470, #3b2a9a 60%, #5a2bc4); color: #fff; border-radius: 16px; padding: 32px 24px; }
+.cx.cx-proposal .cx-cta .cx-lead { color: #d5d8f0; }
+.cx.cx-proposal .cx-cta .cx-contact { background: rgba(255, 255, 255, 0.08); max-width: none; }
+@media (min-width: 960px) { .cx.cx-proposal .cx-cta { padding: 48px 56px; } }
+
+/* Kaki terang */
+.cx.cx-proposal .cx-foot { background: var(--mist); color: var(--muted); border-top: 1px solid var(--line); }
+
+@media (max-width: 719px) {
+    .cx.cx-proposal .cx-sec { padding-block: 44px; }
+    .cx.cx-proposal .cx-hero { padding-top: 20px; }
+}
