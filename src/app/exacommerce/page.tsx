@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { Tracker } from "@/components/tracker";
-import { PRODUCTS, productHref, productOrigin } from "@/lib/products";
+import { Marquee } from "@/components/marquee";
+import { PRODUCTS, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
 import { Schibsted_Grotesk } from "next/font/google";
 import {
     CLOSE,
-    FAQ,
     FAQ_HEAD,
+    LP_FAQ,
     LP_HERO,
+    LP_STICKY,
     META,
     NAV,
     NEEDS,
@@ -19,13 +21,12 @@ import {
     SHOWCASE,
     SITES,
     STEPS,
-    STICKY,
     TEMPLATE_NOTE,
     TEMPLATES,
     TPL,
     WA,
 } from "./_content";
-import { Brand, Clock, Faq, OpenSign, Owner, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
+import { Brand, Faq, Owner, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
 import { Motion } from "./_motion/motion";
 import "@/styles/exacommerce.css";
 
@@ -81,9 +82,9 @@ export default function ExaCommercePage() {
                         <div className="copy">
                             <h1>{LP_HERO.title}</h1>
                             <div className="side">
-                                <p className="lead">{LP_HERO.lead}</p>
+                                <p className="lead">{rich(LP_HERO.lead)}</p>
                                 <p className="price">
-                                    <b>{LP_HERO.price}</b> {LP_HERO.priceNote}
+                                    <b>{LP_HERO.price}</b> {rich(LP_HERO.priceNote)}
                                 </p>
                                 <WaBtn message={WA.hero} cta="hero" number={wa}>
                                     {LP_HERO.cta}
@@ -98,11 +99,9 @@ export default function ExaCommercePage() {
                             ))}
                         </nav>
                         <div className="shop">
-                            <OpenSign />
                             <Window path={LP_HERO.domain} typing>
                                 <Shot src={LP_HERO.img} alt={LP_HERO.imgAlt} priority sizes="(min-width: 1240px) 1160px, 100vw" />
                             </Window>
-                            <Clock time={LP_HERO.time} />
                         </div>
                     </div>
                 </section>
@@ -136,7 +135,7 @@ export default function ExaCommercePage() {
                     <div className="ec-wrap">
                         <div className="ec-head" data-reveal>
                             <h2>{PACKAGE.title}</h2>
-                            <p>{PACKAGE.lead}</p>
+                            <p>{rich(PACKAGE.lead)}</p>
                         </div>
                         <Package groups={PACKAGE.groups} total={PACKAGE.total} />
                     </div>
@@ -159,13 +158,12 @@ export default function ExaCommercePage() {
                     <section id="harga" className="ec-sec ec-price">
                         <div className="ec-wrap">
                             <div className="amount">
-                                <OpenSign className="small" />
                                 <h2>{PRICE_SEC.title}</h2>
                                 <p className="big">
                                     {PRICE_SEC.amount}
                                     <small>{PRICE_SEC.first}</small>
                                 </p>
-                                <p>{PRICE_SEC.perMonth}</p>
+                                <p>{rich(PRICE_SEC.perDay)}</p>
                                 <p className="renew">{PRICE_SEC.renewal}</p>
                                 <WaBtn message={WA.price} cta="price" number={wa}>
                                     {PRICE_SEC.cta}
@@ -187,13 +185,12 @@ export default function ExaCommercePage() {
                     <section id="tanya" className="ec-sec">
                         <div className="ec-wrap ec-faq-wrap">
                             <h2>{FAQ_HEAD.title}</h2>
-                            <Faq items={FAQ} />
+                            <Faq items={LP_FAQ} />
                         </div>
                     </section>
 
                     <section className="ec-sec ec-close">
                         <div className="ec-wrap">
-                            <OpenSign />
                             <h2>{CLOSE.title}</h2>
                             <p>{CLOSE.lead}</p>
                             <div className="contact">
@@ -211,20 +208,11 @@ export default function ExaCommercePage() {
                         </div>
                     </section>
 
-                    <footer className="ec-foot">
-                        <div className="ec-wrap">
-                            <span>
-                                <b>Exa Commerce</b> by Exantara · <a href="https://exantara.com">exantara.com</a>
-                            </span>
-                            <span>
-                                Juga dari Exantara: <a href={productHref("exapos")}>ExaPOS</a> · <a href={productHref("examedia")}>Exa Media</a>
-                            </span>
-                        </div>
-                    </footer>
                 </div>
             </main>
 
-            <StickyBar price={STICKY.title} sub={STICKY.sub} label={STICKY.label} message={WA.hero} number={wa} />
+            <Marquee text={CLOSE.tagline} />
+            <StickyBar price={LP_STICKY.title} label={LP_STICKY.label} message={WA.hero} number={wa} />
         </div>
     );
 }

@@ -4,6 +4,16 @@
 **Halaman:** `src/app/exacommerce/page.tsx` · domain `exacommerce.exantara.com`
 **Di luar lingkup:** halaman proposal `/exacommerce/penawaran` (tidak disentuh).
 
+
+> **Revisi 27 Nov 2026 (lihat juga `02-prd-design-motion.md`; menggantikan bagian yang bertentangan di bawah).** Aturan sesi penyesuaian 19 Nov tetap berlaku untuk landing:
+> - **Tanpa jam** (WIB/CET, kota pembeli) dan **tanpa papan BUKA/OPEN**. Langkah Etalase diberi nomor 1–5, bukan jam.
+> - **Warna keluarga Exantara**, bukan langit pagi–senja hangat: kabut biru `#EEF0F6` → lavender `#E1DDF7` → navy `#0E1438`; aksen biru `#3346E6`; stabilo biru-ungu (`#B9C4FF` → `#D4C2FF`) untuk kalimat penting; tombol hijau WhatsApp `#25D366` dengan teks `#062512` (sama dengan ExaPOS & Exa Media). Tidak ada merah.
+> - Header hanya "Exa Commerce" (**tanpa "by Exantara"**). **Tanpa footer**; halaman ditutup marquee "Dicari. Dipercaya. Dihubungi." (gradasi biru tua → ungu → pink, komponen `Marquee` bersama). Di desktop tidak ada ruang di bawah marquee.
+> - Harga ditampilkan per hari: "kurang dari Rp9 ribu per hari"; sticky bar HP "Kurang dari Rp9rb‑an/hari" + "Konsultasi gratis".
+> - "Untuk semua sektor"; tanpa "seret-dan-lepas"/"geser-dan-lepas"; tanpa "tanpa komitmen apa pun"; tombol "Konsultasi gratis via WhatsApp" satu baris.
+> - Klien: "**Nama**, jenis usaha." lalu domain di baris berikutnya.
+> - Jarak header ke konten di HP rapat; section di HP 40 px atas-bawah.
+
 ---
 
 ## 1. Ringkasan
@@ -28,7 +38,7 @@ Landing sekarang benar secara isi (mengikuti Katalog & Proposal PDF 2026) tetapi
 |---|---|
 | `exa_commerce_wa_click` / `exa_commerce_view` | naik dari baseline saat ini (catat baseline 2 minggu sebelum rilis) |
 | Klik WA dari section Harga (`cta=price`) | jadi sumber klik terbesar kedua setelah hero |
-| Panjang halaman di HP | ≤ 8 layar (sekarang ±16) · **hasil build pertama: ±12 layar (10.300 px di 390×844)**, sisa pemangkasan menunggu data scroll depth |
+| Panjang halaman di HP | ≤ 8 layar (sekarang ±16) · hasil build pertama ±12 layar; **revisi 27 Nov: ±11 layar (9.340 px di 390×844)**, sisa pemangkasan menunggu data scroll depth |
 | Core Web Vitals (HP) | LCP < 2,5 s · INP < 200 ms · CLS < 0,1 |
 
 ---

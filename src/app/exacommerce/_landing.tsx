@@ -2,8 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { WaLink } from "@/components/wa-link";
 import { rich } from "@/lib/rich";
-import { awayTime } from "./_motion/time";
-import { CLOCK, type Qa, type ShowStep, type SiteCard, type Template } from "./_content";
+import type { Qa, ShowStep, SiteCard, Template } from "./_content";
 
 // Komponen landing Exa Commerce "Etalase 24 Jam" (docs/exacommerce/02-prd-design-motion.md).
 // Semua kelas di bawah .ec (styles/exacommerce.css). Proposal /penawaran tetap memakai _ui.tsx.
@@ -14,7 +13,7 @@ export function Brand() {
         <a className="ec-brand" href="#top" aria-label="Exa Commerce, ke atas">
             <Image src="/assets/exantara-mark.svg" alt="" width={28} height={28} priority />
             <span translate="no">
-                Exa Commerce<small>by Exantara</small>
+                Exa Commerce
             </span>
         </a>
     );
@@ -25,37 +24,6 @@ export function WaBtn({ message, cta, number, children, size }: { message: strin
         <WaLink className={size ? `ec-btn ${size}` : "ec-btn"} message={message} cta={cta} number={number} icon>
             {children}
         </WaLink>
-    );
-}
-
-/** Papan gantung BUKA/OPEN khas toko. Dekoratif; teksnya tidak dibacakan. */
-export function OpenSign({ className }: { className?: string }) {
-    return (
-        <div className={className ? `ec-sign ${className}` : "ec-sign"} data-sign aria-hidden="true">
-            <svg className="cord" viewBox="0 0 120 40">
-                <path d="M14 40 L60 4 L106 40" fill="none" stroke="currentColor" strokeWidth="2" />
-                <circle cx="60" cy="4" r="3.5" fill="currentColor" />
-            </svg>
-            <div className="board">
-                <b>BUKA</b>
-                <span>OPEN · 24 JAM</span>
-            </div>
-        </div>
-    );
-}
-
-/** Jam dua kota (ilustrasi zona waktu). `data-clock` diisi ulang oleh motion saat langkah berganti. */
-export function Clock({ time }: { time: string }) {
-    return (
-        <div className="ec-clock" data-clock>
-            <span>
-                <b data-clock-home>{time}</b> {CLOCK.homeTz} · {CLOCK.home}
-            </span>
-            <span>
-                <b data-clock-away>{awayTime(time)}</b> {CLOCK.awayTz} · {CLOCK.away}
-            </span>
-            <small>{CLOCK.note}</small>
-        </div>
     );
 }
 
@@ -91,9 +59,9 @@ export function Showcase({ steps, toast }: { steps: ShowStep[]; toast: { title: 
         <div className="ec-show" data-showcase>
             <ol className="steps">
                 {steps.map((s, i) => (
-                    <li key={s.t} data-step={i} data-time={s.time} data-path={s.path} data-toast-step={s.toast ? "" : undefined} className={i === 0 ? "on" : undefined}>
-                        <span className="time">
-                            {s.time} {CLOCK.homeTz}
+                    <li key={s.t} data-step={i} data-path={s.path} data-toast-step={s.toast ? "" : undefined} className={i === 0 ? "on" : undefined}>
+                        <span className="num" aria-hidden="true">
+                            {i + 1}
                         </span>
                         <h3>{s.t}</h3>
                         <p>{rich(s.d)}</p>
@@ -119,7 +87,6 @@ export function Showcase({ steps, toast }: { steps: ShowStep[]; toast: { title: 
                             <small>{toast.tag}</small>
                         </div>
                     </Window>
-                    <Clock time={steps[0].time} />
                 </div>
             </div>
         </div>
@@ -157,8 +124,9 @@ export function SitesRail({ items }: { items: SiteCard[] }) {
                                 <Image src={c.img} alt={`Beranda website ${c.name}`} sizes="(min-width: 960px) 640px, 84vw" placeholder="blur" />
                             </Window>
                             <span className="meta">
-                                <b>{c.name}</b>
-                                <span>{c.kind}</span>
+                                <span>
+                                    <b>{c.name}</b>, {c.kind.charAt(0).toLowerCase() + c.kind.slice(1)}.
+                                </span>
                                 <span className="go">{c.domain} ↗</span>
                             </span>
                         </a>
@@ -239,13 +207,10 @@ export function Faq({ items }: { items: Qa[] }) {
     );
 }
 
-export function StickyBar({ price, sub, label, message, number }: { price: string; sub: string; label: string; message: string; number: string }) {
+export function StickyBar({ price, label, message, number }: { price: string; label: string; message: string; number: string }) {
     return (
         <div className="ec-sticky" data-sticky>
-            <span>
-                <b>{price}</b>
-                {sub}
-            </span>
+            <b>{price}</b>
             <WaLink className="ec-btn sm" message={message} cta="sticky" number={number} icon>
                 {label}
             </WaLink>

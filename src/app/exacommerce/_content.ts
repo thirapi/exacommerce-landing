@@ -199,8 +199,8 @@ export const FINAL = {
 export const STICKY = { title: "Rp2.999.999", sub: "Tahun pertama, semua termasuk", label: "Chat WhatsApp" };
 
 /* ───────── Landing redesain 2026: "Etalase 24 Jam" (docs/exacommerce) ─────────
-   Fakta tetap dari konstanta di atas. Jam & kota pembeli di bawah adalah ilustrasi zona waktu,
-   bukan data kunjungan; komponen menampilkan label "ilustrasi". */
+   Fakta tetap dari konstanta di atas. Aturan sesi 19 Nov tetap berlaku: tanpa "by Exantara" di header,
+   tanpa footer (ditutup marquee tagline), harga ditampilkan per hari, stabilo biru-ungu untuk kalimat penting. */
 
 import homeEnImg from "../../../public/assets/exacommerce/live/coco-home-en.webp";
 import homeIdImg from "../../../public/assets/exacommerce/live/coco-home-id.webp";
@@ -221,29 +221,24 @@ export const NAV = [
     { href: "#tanya", label: "Tanya jawab" },
 ];
 
-/** Jam ilustrasi: Padang (WIB) dan kota pembeli (CET = WIB − 6 jam, November). */
-export const CLOCK = { home: "Padang", homeTz: "WIB", away: "Rotterdam", awayTz: "CET", note: "Ilustrasi zona waktu" };
-
 export const LP_HERO = {
     title: "Toko Anda, buka 24 jam.",
-    lead: "Website & toko online untuk bisnis Indonesia. Kami yang membangun, Anda tinggal menerima pesanan.",
+    lead: "Website & toko online untuk semua sektor. Kami yang membangun, ==Anda tinggal menerima pesanan.==",
     price: PRICE.amount,
-    priceNote: "untuk tahun pertama. Domain, hosting, toko online, dan pemeliharaan sudah termasuk.",
+    priceNote: "untuk tahun pertama, ==kurang dari Rp9 ribu per hari==. Domain, hosting, toko online, dan pemeliharaan sudah termasuk.",
     cta: "Konsultasi gratis via WhatsApp",
     domain: "cocokatapiang.com",
     img: homeEnImg,
     imgAlt: "Beranda website Coco Katapiang buatan Exa Commerce",
-    time: "09.10",
 };
 
-export type ShowStep = { time: string; t: string; d: string; img: StaticImageData; alt: string; path: string; toast?: boolean };
+export type ShowStep = { t: string; d: string; img: StaticImageData; alt: string; path: string; toast?: boolean };
 
 export const SHOWCASE = {
     title: "Etalase yang bekerja seharian",
     lead: "Ini website asli **Coco Katapiang**, produsen kopra, arang tempurung, dan briket kelapa dari Padang Pariaman. Kami yang membangun; mereka menerima pembeli dari dalam dan luar negeri.",
     steps: [
         {
-            time: "09.10",
             t: "Tampil meyakinkan sejak halaman pertama",
             d: "Video di beranda, produk yang jelas, dan tombol WhatsApp di setiap halaman.",
             img: homeEnImg,
@@ -251,7 +246,6 @@ export const SHOWCASE = {
             path: "cocokatapiang.com",
         },
         {
-            time: "11.40",
             t: "Dua bahasa, satu tombol",
             d: "Pembeli asing membaca bahasa Inggris, pembeli lokal bahasa Indonesia. Keduanya Anda atur dari editor.",
             img: homeIdImg,
@@ -259,7 +253,6 @@ export const SHOWCASE = {
             path: "cocokatapiang.com",
         },
         {
-            time: "15.20",
             t: "Katalog yang siap dipesan",
             d: "Kategori, pencarian, dan keranjang. Pembayaran transfer bank & QRIS, ongkir dihitung otomatis.",
             img: storeImg,
@@ -267,7 +260,6 @@ export const SHOWCASE = {
             path: "cocokatapiang.com/store",
         },
         {
-            time: "19.45",
             t: "Harga boleh tidak ditampilkan",
             d: "Produk bisa bertanda “On request”: pembeli memasukkannya ke daftar permintaan, tim Anda yang menjawab.",
             img: productImg,
@@ -275,16 +267,15 @@ export const SHOWCASE = {
             path: "cocokatapiang.com/store/product",
         },
         {
-            time: "23.30",
             t: "Permintaan penawaran masuk saat Anda tidur",
-            d: "Formulir minta penawaran terbuka 24 jam. Besok pagi Anda tinggal membalas.",
+            d: "Formulir minta penawaran terbuka 24 jam. ==Besok pagi Anda tinggal membalas.==",
             img: inquiryImg,
             alt: "Formulir permintaan penawaran di website Coco Katapiang",
             path: "cocokatapiang.com/store/contact",
             toast: true,
         },
     ] as ShowStep[],
-    toast: { title: "Permintaan penawaran baru", body: "Coconut Briquettes · Rotterdam", tag: "Contoh" },
+    toast: { title: "Permintaan penawaran baru", body: "Coconut Briquettes", tag: "Contoh" },
 };
 
 export const OWNER = {
@@ -311,20 +302,20 @@ export const SITES = {
 
 export const PACKAGE = {
     title: "Satu paket, semua termasuk",
-    lead: "Tanpa biaya tambahan untuk toko online, domain, hosting, atau pemeliharaan.",
+    lead: "==Tanpa biaya tambahan== untuk toko online, domain, hosting, atau pemeliharaan.",
     groups: [
         { t: "Tampil", items: ["Desain sesuai merek", "Domain .com", "Hosting & keamanan", "Pemeliharaan", "Indonesia & Inggris", "SEO & Search Console"] },
         { t: "Jualan", items: ["Katalog produk", "Toko online & keranjang", "Transfer bank & QRIS", "Ongkir otomatis", "Permintaan harga", "Tombol WhatsApp"] },
         { t: "Urus sendiri", items: ["Editor tanpa koding", "Dasbor pengunjung", "Input konten & pelatihan"] },
     ],
-    total: `${PRICE.amount} · tahun pertama, semua di atas`,
+    total: `${PRICE.amount} untuk tahun pertama, semua di atas`,
 };
 
 export const PRICE_SEC = {
     title: "Harga",
     amount: PRICE.amount,
     first: "tahun pertama",
-    perMonth: PRICE.perMonth,
+    perDay: "==Kurang dari Rp9 ribu per hari==, semua sudah termasuk. Satu pelanggan baru sudah menutupnya.",
     renewal: `Tahun berikutnya ${PRICE.renewal}/tahun: domain, hosting, pemeliharaan, dan keamanan tetap aktif.`,
     cta: PRICING.cta,
     processTitle: PRICING.processTitle,
@@ -336,4 +327,13 @@ export const CLOSE = {
     lead: FINAL.lead,
     contactLabel: FINAL.contactLabel,
     cta: FINAL.cta,
+    tagline: "Dicari. Dipercaya. Dihubungi.",
 };
+
+/** Sticky bar HP: harga per hari, sama dengan ExaPOS & Exa Media. */
+export const LP_STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };
+
+/** FAQ landing: sama dengan FAQ bersama, tanpa "seret-dan-lepas" (aturan 19 Nov). Proposal tetap mengikuti PDF. */
+export const LP_FAQ: Qa[] = FAQ.map((f) =>
+    f.q === "Bisa kami ubah sendiri nanti?" ? { ...f, a: "Bisa. Teks, foto, dan produk diubah lewat editor, ==tanpa koding==. Tim Anda kami latih." } : f,
+);

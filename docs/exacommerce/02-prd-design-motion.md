@@ -2,6 +2,16 @@
 
 **Versi:** 0.1 (draf untuk review) · **Dokumen terkait:** `01-prd-landing.md`, `03-workflow.md`
 
+
+> **Revisi 27 Nov 2026 (menggantikan bagian yang bertentangan di bawah).** Aturan sesi penyesuaian 19 Nov tetap berlaku untuk landing:
+> - **Tanpa jam** (WIB/CET, kota pembeli) dan **tanpa papan BUKA/OPEN**. Langkah Etalase diberi nomor 1–5, bukan jam.
+> - **Warna keluarga Exantara**, bukan langit pagi–senja hangat: kabut biru `#EEF0F6` → lavender `#E1DDF7` → navy `#0E1438`; aksen biru `#3346E6`; stabilo biru-ungu (`#B9C4FF` → `#D4C2FF`) untuk kalimat penting; tombol hijau WhatsApp `#25D366` dengan teks `#062512` (sama dengan ExaPOS & Exa Media). Tidak ada merah.
+> - Header hanya "Exa Commerce" (**tanpa "by Exantara"**). **Tanpa footer**; halaman ditutup marquee "Dicari. Dipercaya. Dihubungi." (gradasi biru tua → ungu → pink, komponen `Marquee` bersama). Di desktop tidak ada ruang di bawah marquee.
+> - Harga ditampilkan per hari: "kurang dari Rp9 ribu per hari"; sticky bar HP "Kurang dari Rp9rb‑an/hari" + "Konsultasi gratis".
+> - "Untuk semua sektor"; tanpa "seret-dan-lepas"/"geser-dan-lepas"; tanpa "tanpa komitmen apa pun"; tombol "Konsultasi gratis via WhatsApp" satu baris.
+> - Klien: "**Nama**, jenis usaha." lalu domain di baris berikutnya.
+> - Jarak header ke konten di HP rapat; section di HP 40 px atas-bawah.
+
 ---
 
 ## 1. Filosofi
