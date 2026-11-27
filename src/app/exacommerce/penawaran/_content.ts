@@ -1,4 +1,6 @@
 // Copy Proposal Penawaran Exa Commerce 2026 (sumber: Proposal_Penawaran_Exa_Commerce_by_Exantara.pdf).
+// S&K yang menyangkut pembayaran & masa aktif (pasal 4, 13, 16) mengikuti Panduan-Pengguna-Fitur-Sales-Exantara.pdf
+// dan perilaku exantara-backend: invoice manual dibayar penuh, perpanjangan otomatis H-7, tanpa masa tenggang.
 // Format sama dengan ../_content.ts. Data per klien/sales ada di _data.ts.
 
 import jmImg from "../../../../public/assets/exacommerce/jm.webp";
@@ -205,7 +207,7 @@ export const TERMS = {
         { t: "Ruang lingkup", d: "Satu paket yang mencakup website profil perusahaan, katalog produk, dan toko online (keranjang belanja, pembayaran transfer bank & QRIS, ongkir otomatis), beserta seluruh komponen pada bagian Investasi." },
         { t: "Harga", d: "Rp2.999.999 untuk tahun pertama dan Rp2.000.000 per tahun untuk perpanjangan." },
         { t: "Biaya pihak ketiga", d: "Biaya transaksi dari penyedia pembayaran dan ongkos kirim dari jasa ekspedisi mengikuti tarif masing-masing penyedia dan tidak termasuk harga paket." },
-        { t: "Pembayaran", d: "50% saat rapat awal dan 50% sebelum website tayang. Perpanjangan dibayarkan paling lambat 14 hari sebelum masa aktif berakhir." },
+        { t: "Pembayaran", d: "Dibayar penuh melalui invoice resmi Exantara: transfer ke rekening Exantara yang tercantum di invoice, dengan nominal dan nomor invoice yang sama. Pembayaran tidak pernah dilakukan ke rekening pribadi sales. Invoice perpanjangan dikirim otomatis lewat email 7 hari sebelum masa aktif berakhir dan dibayar langsung di aplikasi Exantara." },
         { t: "Waktu pengerjaan", d: "Sekitar 3 minggu sejak rapat awal, bergantung pada kelengkapan materi dan jumlah produk. Keterlambatan materi akan menggeser jadwal secara proporsional." },
         { t: "Kewajiban klien", d: "Menyediakan logo dan materi merek, daftar produk dan foto, satu penanggung jawab proyek, serta 2 jam untuk pelatihan." },
         { t: "Revisi", d: "Termasuk 2 putaran revisi desain pada tahap pembangunan. Perubahan struktur setelah desain disetujui dapat dikenakan biaya tambahan sesuai kesepakatan." },
@@ -214,10 +216,10 @@ export const TERMS = {
         { t: "Domain", d: "Satu domain .com termasuk paket. Kami membantu memilih nama dan mengaktifkannya atas nama perusahaan Anda." },
         { t: "Kepemilikan", d: "Konten, logo, foto, dan data produk tetap menjadi milik klien sepenuhnya." },
         { t: "Layanan purnajual", d: "Hosting, pemeliharaan, dan keamanan berjalan selama masa paket aktif." },
-        { t: "Masa aktif", d: "Jika perpanjangan belum dibayarkan, website tetap aktif selama masa tenggang 14 hari sebelum dinonaktifkan sementara." },
+        { t: "Masa aktif", d: "Paket aktif 1 tahun setelah pembayaran diverifikasi dan akun Exantara perusahaan Anda terhubung. Bayar invoice perpanjangan sebelum masa aktif berakhir agar layanan tidak terputus." },
         { t: "Di luar lingkup", d: "Fotografi produk, iklan berbayar, integrasi dengan sistem internal perusahaan, dan fitur khusus lainnya dapat ditawarkan secara terpisah." },
         { t: "Portofolio", d: "Exa Commerce dapat menampilkan website klien sebagai portofolio, kecuali klien menyatakan keberatan secara tertulis." },
-        { t: "Masa berlaku", d: "Penawaran ini berlaku 14 hari sejak tanggal proposal. Pekerjaan dimulai setelah persetujuan ditandatangani dan pembayaran pertama diterima." },
+        { t: "Masa berlaku", d: "Harga dalam proposal ini dikunci melalui invoice. Batas pembayaran mengikuti jatuh tempo yang tercantum di invoice. Pekerjaan dimulai setelah pembayaran diverifikasi Exantara." },
     ] as Item[],
 };
 

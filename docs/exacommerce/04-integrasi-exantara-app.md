@@ -44,7 +44,7 @@ Paket yang ada: Free, **Pro (Rp1,8 jt / tahun, termasuk Commerce Builder)**, Ent
 - Perpanjangan: invoice manual berikutnya, paket Pro tahunan, nominal Rp2.000.000. Catatan: perpanjangan tidak dihitung sebagai performa sales.
 - Klien harus punya akun & organisasi Exantara (daftar Free dulu) agar invoice bisa dihubungkan dan diaktifkan.
 
-**Perlu diputuskan:** S&K pasal 4 (PDF) menyebut pembayaran 50% saat rapat awal dan 50% sebelum tayang. Invoice manual hanya satu nominal dan setiap aktivasi membuat satu langganan, jadi termin 50/50 belum didukung langsung. Pilihan: satu invoice penuh, atau invoice uang muka tanpa organisasi (tidak diaktifkan) + invoice pelunasan yang diaktifkan.
+**Diputuskan (27 Nov 2026):** S&K proposal mengikuti `Panduan-Pengguna-Fitur-Sales-Exantara.pdf` (kemampuan app): pasal 4 dibayar penuh lewat invoice resmi ke rekening Exantara (tanpa termin 50/50), pasal 13 tanpa masa tenggang (backend tidak punya), pasal 16 batas bayar = jatuh tempo invoice. Perpanjangan di app: job H-7 menerbitkan invoice otomatis seharga `plan.Price` (Pro Rp1,8 jt), dibayar lewat payment gateway.
 
 ## 5. Subdomain `exacommerce.exantara.com`
 
