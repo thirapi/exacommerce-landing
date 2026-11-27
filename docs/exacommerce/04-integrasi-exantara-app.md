@@ -41,7 +41,7 @@ Aturan backend yang menentukan pilihan paket (`internal/usecase/sales/manual_inv
 Paket yang ada: Free, **Pro (Rp1,8 jt / tahun, termasuk Commerce Builder)**, Enterprise (harga khusus, pay as you go).
 - **Rekomendasi: Exa Commerce = paket Pro tahunan + invoice manual nominal Rp2.999.999.** Klien mendapat langganan Pro 1 tahun (website + toko online); selisih di atas harga Pro adalah jasa (desain, pembangunan, input konten, pelatihan, domain). Tidak perlu paket baru.
 - Bukan Enterprise: "harga khusus / pay as you go" bukan tahunan, sehingga langganan hanya 1 bulan.
-- Perpanjangan: otomatis oleh app (job H-7, invoice seharga paket Pro, dibayar lewat payment gateway). Landing & proposal menulis "mengikuti harga paket Pro yang berlaku", bukan angka tetap. Perpanjangan otomatis tidak dihitung sebagai performa sales.
+- Perpanjangan: invoice manual berikutnya, paket Pro tahunan, nominal Rp2.000.000. Catatan: perpanjangan tidak dihitung sebagai performa sales.
 - Klien harus punya akun & organisasi Exantara (daftar Free dulu) agar invoice bisa dihubungkan dan diaktifkan.
 
 **Diputuskan (27 Nov 2026):** S&K proposal mengikuti `Panduan-Pengguna-Fitur-Sales-Exantara.pdf` (kemampuan app): pasal 4 dibayar penuh lewat invoice resmi ke rekening Exantara (tanpa termin 50/50), pasal 13 tanpa masa tenggang (backend tidak punya), pasal 16 batas bayar = jatuh tempo invoice. Perpanjangan di app: job H-7 menerbitkan invoice otomatis seharga `plan.Price` (Pro Rp1,8 jt), dibayar lewat payment gateway.
@@ -70,5 +70,5 @@ Di exantara-app, `src/proxy.ts` memperlakukan semua host di luar `FORBIDDEN_SUBD
 - [ ] `/penawaran/<kode aktif>` (dan `?ref=` lama) → nama & WhatsApp sales; kode salah / nonaktif → Tim Exantara.
 - [ ] Panggilan referral hanya di server (tidak ada `x-api-key` di bundle browser).
 - [ ] Sales Console: link penawaran bisa disalin (di balik flag `sales`).
-- [ ] Invoice manual Exa Commerce memakai paket Pro tahunan, nominal Rp2.999.999 (perpanjangan otomatis seharga paket Pro).
+- [ ] Invoice manual Exa Commerce memakai paket Pro tahunan, nominal Rp2.999.999 (perpanjangan Rp2.000.000).
 - [ ] Event PostHog `exa_commerce_view` / `exa_commerce_wa_click` (+ `sales_code`) masih terkirim.

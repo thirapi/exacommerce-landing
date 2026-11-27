@@ -2,8 +2,7 @@
 // Format paragraf: **tebal**, ==stabilo==, _miring_. Judul ditulis polos, kecuali judul sampul:
 // di sana _miring_ jadi aksen serif (satu-satunya, mengikuti PDF).
 //
-// Fakta paket: Rp2.999.999 tahun pertama (website + toko online); perpanjangan mengikuti harga paket Pro di app
-// (invoice otomatis H-7, exantara-backend), jadi tidak ditulis sebagai angka tetap;
+// Fakta paket: Rp2.999.999 tahun pertama (website + toko online), perpanjangan Rp2.000.000/tahun,
 // termasuk domain .com, hosting, pemeliharaan, keamanan; tayang ±3 minggu.
 // Jangan menambah testimoni, angka, atau kelangkaan yang tidak ada datanya.
 
@@ -30,9 +29,9 @@ export const PRICE = {
     first: "Tahun pertama",
     /** Harga ditampilkan per hari, bukan per bulan (aturan 19 Nov). Rp2.999.999 / 365 ≈ Rp8.217. */
     perDay: "Kurang dari Rp9 ribu per hari.",
-    renewal: "Harga paket Pro",
+    renewal: "Rp2.000.000",
     renewalLabel: "Perpanjangan tahun berikutnya",
-    renewalNote: "Mengikuti harga paket Pro yang berlaku, ditagih otomatis lewat aplikasi Exantara 7 hari sebelum masa aktif berakhir.",
+    renewalNote: "Per tahun, kurang dari Rp6 ribu per hari. Domain, hosting, pemeliharaan, dan keamanan tetap aktif.",
 };
 
 /** Daftar "sudah termasuk" versi ringkas (centang). */
@@ -91,7 +90,7 @@ export const FAQ: Qa[] = [
     { q: "Kami belum punya domain.", a: "Tidak masalah. Domain .com sudah termasuk paket. Kami bantu memilih nama dan mengaktifkannya." },
     { q: "Sebagian pembeli kami dari luar negeri.", a: "Website tampil dalam dua bahasa, Indonesia dan Inggris, sehingga pembeli lokal maupun asing sama-sama nyaman." },
     { q: "Apakah toko online sudah termasuk?", a: "Sudah. Keranjang belanja, pembayaran transfer bank & QRIS, dan ongkir otomatis termasuk dalam paket, tanpa biaya pengembangan tambahan." },
-    { q: "Ada biaya tersembunyi?", a: "Tidak ada. Rp2.999.999 di tahun pertama sudah termasuk toko online, domain .com, hosting, pemeliharaan, dan keamanan. Tahun berikutnya mengikuti harga paket Pro yang berlaku." },
+    { q: "Ada biaya tersembunyi?", a: "Tidak ada. Rp2.999.999 di tahun pertama sudah termasuk toko online, domain .com, hosting, pemeliharaan, dan keamanan. Tahun kedua Rp2.000.000." },
     { q: "Produk kami sangat banyak. Bisa?", a: "Bisa. Produk awal kami masukkan sesuai daftar yang disepakati, lalu tim Anda dapat menambah produk berikutnya sendiri lewat editor." },
     { q: "Harga produk boleh tidak ditampilkan?", a: "Boleh. Anda dapat menampilkan harga, atau cukup memakai tombol minta harga agar pembeli menghubungi tim Anda." },
 ];
@@ -185,7 +184,7 @@ export const PORTFOLIO = {
 
 export const PRICING = {
     title: "Rp2.999.999 untuk tahun pertama",
-    lead: "Kurang dari Rp9 ribu per hari, untuk semua yang ada di daftar di atas. Tahun berikutnya mengikuti harga paket Pro yang berlaku.",
+    lead: "Kurang dari Rp9 ribu per hari, untuk semua yang ada di daftar di atas. Tahun berikutnya Rp2.000.000.",
     processTitle: "Tayang dalam sekitar tiga minggu",
     needsTitle: "Yang kami perlukan dari Anda",
     cta: "Ambil paket ini via WhatsApp",
@@ -323,7 +322,7 @@ export const PRICE_SEC = {
     amount: PRICE.amount,
     first: "tahun pertama",
     perDay: "==Kurang dari Rp9 ribu per hari==, semua sudah termasuk. Satu pelanggan baru sudah menutupnya.",
-    renewal: "Tahun berikutnya mengikuti harga paket Pro yang berlaku, ditagih otomatis lewat aplikasi Exantara 7 hari sebelum masa aktif berakhir.",
+    renewal: `Tahun berikutnya ${PRICE.renewal}/tahun: domain, hosting, pemeliharaan, dan keamanan tetap aktif.`,
     cta: PRICING.cta,
     processTitle: PRICING.processTitle,
     needsTitle: PRICING.needsTitle,

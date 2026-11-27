@@ -28,7 +28,7 @@ One yearly package that includes everything a producer needs to sell online: des
 
 ## Capabilities and Constraints
 
-- Price: **Rp2.999.999** first year (shown per day: kurang dari Rp9 ribu per hari, never per month); renewal follows the app's Pro plan price (auto invoice H-7), never a fixed number. No hidden costs.
+- Price: **Rp2.999.999** first year (± Rp250 ribu/bulan); renewal **Rp2.000.000/tahun**. No hidden costs.
 - Content facts (price, inclusions, steps, needs, clients, FAQ) must match the 2026 PDF catalog. **Visual presentation is free to change**; the PDF does not bind the look.
 - Copy lives in `src/app/exacommerce/_content.ts`; Bahasa Indonesia, formal "Anda".
 - Next.js 16, static pages, plain CSS (no Tailwind/shadcn). PostHog events `exa_commerce_*` with `data-cta` per button must keep working.

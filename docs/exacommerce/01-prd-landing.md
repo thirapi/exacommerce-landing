@@ -44,7 +44,7 @@ Landing sekarang benar secara isi (mengikuti Katalog & Proposal PDF 2026) tetapi
 ---
 
 ## 2. Aturan isi (tidak boleh dilanggar)
-- Semua fakta mengikuti `src/app/exacommerce/_content.ts` / PDF 2026: Rp2.999.999 tahun pertama (kurang dari Rp9 ribu per hari), perpanjangan mengikuti harga paket Pro di app (invoice otomatis H-7), daftar "sudah termasuk", 4 langkah ±3 minggu, kebutuhan dari klien, 5 klien, 4 templat (merek contoh), FAQ.
+- Semua fakta mengikuti `src/app/exacommerce/_content.ts` / PDF 2026: Rp2.999.999 tahun pertama, perpanjangan Rp2.000.000/tahun, daftar "sudah termasuk", 4 langkah ±3 minggu, kebutuhan dari klien, 5 klien, 4 templat (merek contoh), FAQ.
 - **Tidak ada** testimoni, angka pelanggan, rating, kelangkaan, atau jam layanan yang tidak ada datanya.
 - Contoh/ilustrasi (rute pembeli, jam dunia, pesanan contoh) **diberi label "ilustrasi"**.
 - Setiap tombol WA tetap memakai `WaLink` dengan `data-cta` (hero, price, template, final, sticky) dan pesan WA yang sama.
@@ -91,7 +91,7 @@ Landing sekarang benar secara isi (mengikuti Katalog & Proposal PDF 2026) tetapi
 - 4 templat dengan label "Templat memakai merek contoh, bukan klien." + CTA template.
 
 ### 06. Harga & Tiga Minggu
-- **Isi:** Rp2.999.999 tahun pertama (kurang dari Rp9 ribu per hari), perpanjangan mengikuti harga paket Pro di app (invoice otomatis H-7); 4 langkah Minggu 1–3; "Yang kami perlukan dari Anda"; tombol "Ambil paket ini via WhatsApp" (`cta=price`).
+- **Isi:** Rp2.999.999 tahun pertama (± Rp250 ribu/bulan), perpanjangan Rp2.000.000/tahun; 4 langkah Minggu 1–3; "Yang kami perlukan dari Anda"; tombol "Ambil paket ini via WhatsApp" (`cta=price`).
 - **Diterima bila:** harga, langkah, dan tombol muat dalam satu layar desktop.
 
 ### 07. Tanya Jawab
