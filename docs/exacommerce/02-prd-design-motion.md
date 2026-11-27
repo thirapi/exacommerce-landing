@@ -16,6 +16,7 @@
 > - Font Plus Jakarta Sans (sama dengan ExaPOS & Exa Media), skala judul kalem: H1 32–48 px tebal 700, H2 26–36 px.
 > - Hero dua kolom: judul, lead, 4 poin centang biru (fakta paket), harga, tombol di kiri; jendela situs Coco Katapiang di kanan; baris "Website klien kami" (nama klien, tanpa angka).
 > - Latar mendekati putih (`#F7F8FC` → `#FFFFFF` → `#EFEDFB`) lalu navy; isi paket jadi tiga kartu putih berbingkai tipis; penutup jadi kotak CTA biru tua → ungu di dalam bagian navy.
+> - HP mengikuti pola yang sama: Etalase Bekerja dan Isi Paket jadi akordeon berbingkai (satu terbuka, daftar bercentang). Galeri klien di HP digeser manual dengan petunjuk "Geser ke samping…"; scroll ter-pin hanya di desktop.
 
 ---
 

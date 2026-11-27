@@ -38,7 +38,7 @@ Landing sekarang benar secara isi (mengikuti Katalog & Proposal PDF 2026) tetapi
 |---|---|
 | `exa_commerce_wa_click` / `exa_commerce_view` | naik dari baseline saat ini (catat baseline 2 minggu sebelum rilis) |
 | Klik WA dari section Harga (`cta=price`) | jadi sumber klik terbesar kedua setelah hero |
-| Panjang halaman di HP | ≤ 8 layar (sekarang ±16) · hasil build pertama ±12 layar; **revisi 27 Nov: ±11 layar (9.340 px di 390×844)**, sisa pemangkasan menunggu data scroll depth |
+| Panjang halaman di HP | ≤ 8 layar (sekarang ±16) · hasil build pertama ±12 layar; **revisi 27 Nov: ±9,6 layar (8.070 px di 390×844) setelah akordeon HP**, sisa pemangkasan menunggu data scroll depth |
 | Core Web Vitals (HP) | LCP < 2,5 s · INP < 200 ms · CLS < 0,1 |
 
 ---

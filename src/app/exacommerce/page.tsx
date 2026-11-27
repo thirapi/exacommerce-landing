@@ -123,6 +123,9 @@ export default function ExaCommercePage() {
                             <p>{SITES.lead}</p>
                         </div>
                     </div>
+                    <div className="ec-wrap">
+                        <p className="ec-swipe">{SITES.hint}</p>
+                    </div>
                     <SitesRail items={SITES.items} />
                     <div className="ec-wrap">
                         <p className="ec-fine">{SITES.note}</p>

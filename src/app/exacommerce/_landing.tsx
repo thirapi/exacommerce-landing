@@ -53,6 +53,20 @@ export function Shot({ src, alt, priority, sizes = "(min-width: 960px) 720px, 10
     return <Image src={src} alt={alt} priority={priority} sizes={sizes} placeholder="blur" />;
 }
 
+/** Akordeon berbingkai untuk HP. `name` membuat hanya satu item terbuka (browser yang belum mendukung: boleh beberapa). */
+export function Acc({ items, name, className }: { items: { key: string; head: ReactNode; body: ReactNode }[]; name: string; className?: string }) {
+    return (
+        <div className={className ? `ec-acc ${className}` : "ec-acc"}>
+            {items.map((it, i) => (
+                <details key={it.key} open={i === 0} {...{ name }}>
+                    <summary>{it.head}</summary>
+                    <div className="body">{it.body}</div>
+                </details>
+            ))}
+        </div>
+    );
+}
+
 /** Etalase Bekerja: langkah di kiri, satu jendela menempel di kanan (desktop). Di HP tiap langkah membawa gambarnya sendiri. */
 export function Showcase({ steps, toast }: { steps: ShowStep[]; toast: { title: string; body: string; tag: string } }) {
     return (
@@ -65,14 +79,33 @@ export function Showcase({ steps, toast }: { steps: ShowStep[]; toast: { title: 
                         </span>
                         <h3>{s.t}</h3>
                         <p>{rich(s.d)}</p>
-                        <div className="m-shot">
-                            <Window path={s.path}>
-                                <Shot src={s.img} alt={s.alt} sizes="100vw" />
-                            </Window>
-                        </div>
                     </li>
                 ))}
             </ol>
+            {/* HP: akordeon (pola halaman produk Mekari), satu langkah terbuka dengan gambarnya. */}
+            <Acc
+                className="show-m"
+                name="etalase"
+                items={steps.map((s, i) => ({
+                    key: s.t,
+                    head: (
+                        <>
+                            <span className="num" aria-hidden="true">
+                                {i + 1}
+                            </span>
+                            {s.t}
+                        </>
+                    ),
+                    body: (
+                        <>
+                            <p>{rich(s.d)}</p>
+                            <Window path={s.path}>
+                                <Shot src={s.img} alt={s.alt} sizes="100vw" />
+                            </Window>
+                        </>
+                    ),
+                }))}
+            />
             <div className="stage">
                 <div className="pin">
                     <Window path={steps[0].path}>
@@ -137,21 +170,41 @@ export function SitesRail({ items }: { items: SiteCard[] }) {
     );
 }
 
+/** Isi paket: tiga kartu di desktop, akordeon bercentang di HP. */
 export function Package({ groups, total }: { groups: { t: string; items: string[] }[]; total: string }) {
-    return (
-        <div className="ec-pack">
-            {groups.map((g) => (
-                <div key={g.t} className="group">
-                    <h3>{g.t}</h3>
-                    <ul>
-                        {g.items.map((i) => (
-                            <li key={i}>{i}</li>
-                        ))}
-                    </ul>
-                </div>
+    const list = (items: string[]) => (
+        <ul className="ec-checks">
+            {items.map((i) => (
+                <li key={i}>{i}</li>
             ))}
-            <p className="total">{total}</p>
-        </div>
+        </ul>
+    );
+    return (
+        <>
+            <div className="ec-pack">
+                {groups.map((g) => (
+                    <div key={g.t} className="group">
+                        <h3>{g.t}</h3>
+                        {list(g.items)}
+                    </div>
+                ))}
+            </div>
+            <Acc
+                className="pack-m"
+                name="paket"
+                items={groups.map((g) => ({
+                    key: g.t,
+                    head: (
+                        <>
+                            {g.t}
+                            <small>{g.items.length} termasuk</small>
+                        </>
+                    ),
+                    body: list(g.items),
+                }))}
+            />
+            <p className="ec-pack-total">{total}</p>
+        </>
     );
 }
 

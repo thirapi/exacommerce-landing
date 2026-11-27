@@ -303,6 +303,7 @@ export const SITES = {
         { ...CLIENTS[4], img: siteJmImg },
     ] as SiteCard[],
     note: "Tampilan beranda per November 2026.",
+    hint: "Geser ke samping untuk melihat kelima website.",
 };
 
 export const PACKAGE = {

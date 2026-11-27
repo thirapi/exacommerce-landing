@@ -44,6 +44,8 @@ export function Motion({ rootId }: { rootId: string }) {
                 ScrollTrigger.create({
                     trigger: night,
                     start: "top 64px",
+                    // Dihitung setelah pin galeri klien (dibuat belakangan) supaya posisinya ikut bergeser.
+                    refreshPriority: -1,
                     onEnter: () => root.classList.add("is-night"),
                     onLeaveBack: () => root.classList.remove("is-night"),
                 });
