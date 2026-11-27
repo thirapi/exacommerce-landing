@@ -53,7 +53,7 @@ export const SUMMARY = {
     cards: [
         { t: "Masalah", d: "Pembeli menilai pemasok lewat Google sebelum menghubungi. Katalog PDF di WhatsApp mudah tenggelam, perusahaan terlihat lebih kecil dari kenyataan, dan permintaan harga tercecer." },
         { t: "Solusi", d: "Website resmi dengan katalog produk, toko online (transfer bank, QRIS, ongkir otomatis), formulir permintaan harga, tombol WhatsApp, tampilan 2 bahasa, dan SEO dasar." },
-        { t: "Investasi", d: "Rp2.999.999 untuk tahun pertama, satu paket semua termasuk. Perpanjangan Rp2.000.000 per tahun. Tanpa biaya tersembunyi." },
+        { t: "Investasi", d: "Rp2.999.999 untuk tahun pertama, satu paket semua termasuk. Perpanjangan mengikuti harga paket Pro yang berlaku. Tanpa biaya tersembunyi." },
         { t: "Waktu", d: "Sekitar tiga minggu dari rapat awal sampai website tayang. Anda cukup menyiapkan materi; sisanya kami kerjakan." },
     ] as Item[],
     nextTitle: "Langkah berikutnya",
@@ -205,7 +205,7 @@ export const TERMS = {
     title: "Syarat & ketentuan",
     items: [
         { t: "Ruang lingkup", d: "Satu paket yang mencakup website profil perusahaan, katalog produk, dan toko online (keranjang belanja, pembayaran transfer bank & QRIS, ongkir otomatis), beserta seluruh komponen pada bagian Investasi." },
-        { t: "Harga", d: "Rp2.999.999 untuk tahun pertama dan Rp2.000.000 per tahun untuk perpanjangan." },
+        { t: "Harga", d: "Rp2.999.999 untuk tahun pertama. Perpanjangan mengikuti harga paket Pro yang berlaku di aplikasi Exantara saat invoice perpanjangan diterbitkan." },
         { t: "Biaya pihak ketiga", d: "Biaya transaksi dari penyedia pembayaran dan ongkos kirim dari jasa ekspedisi mengikuti tarif masing-masing penyedia dan tidak termasuk harga paket." },
         { t: "Pembayaran", d: "Dibayar penuh melalui invoice resmi Exantara: transfer ke rekening Exantara yang tercantum di invoice, dengan nominal dan nomor invoice yang sama. Pembayaran tidak pernah dilakukan ke rekening pribadi sales. Invoice perpanjangan dikirim otomatis lewat email 7 hari sebelum masa aktif berakhir dan dibayar langsung di aplikasi Exantara." },
         { t: "Waktu pengerjaan", d: "Sekitar 3 minggu sejak rapat awal, bergantung pada kelengkapan materi dan jumlah produk. Keterlambatan materi akan menggeser jadwal secara proporsional." },
@@ -232,7 +232,7 @@ export const FINAL = {
 
 export const APPROVAL = {
     title: "Persetujuan penawaran",
-    pkg: "Paket **Website + Toko Online**: Rp2.999.999 untuk tahun pertama, perpanjangan Rp2.000.000 per tahun.",
+    pkg: "Paket **Website + Toko Online**: Rp2.999.999 untuk tahun pertama, perpanjangan mengikuti harga paket Pro yang berlaku.",
     client: "Pihak Klien",
     us: "Exa Commerce",
     fields: { name: "Nama", role: "Jabatan", company: "Perusahaan", contact: "Kontak", date: "Tanggal", sign: "Tanda tangan & cap" },
