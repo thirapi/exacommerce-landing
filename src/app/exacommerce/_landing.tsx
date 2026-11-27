@@ -11,10 +11,8 @@ import type { Qa, ShowStep, SiteCard, Template } from "./_content";
 export function Brand() {
     return (
         <a className="ec-brand" href="#top" aria-label="Exa Commerce, ke atas">
-            <Image src="/assets/exantara-mark.svg" alt="" width={28} height={28} priority />
-            <span translate="no">
-                Exa Commerce
-            </span>
+            <Image src="/assets/exacommerce-mark.svg" alt="" width={28} height={28} priority />
+            <span translate="no">Exa Commerce</span>
         </a>
     );
 }
@@ -145,28 +143,35 @@ export function Owner({ items }: { items: { t: string; d: string; img: StaticIma
     );
 }
 
-/** Rel situs klien: geser native; desktop dipin dan digeser oleh motion. */
+/** Rel situs klien. HP: carousel geser otomatis + titik (motion.tsx); desktop: dipin dan digeser oleh scroll. */
 export function SitesRail({ items }: { items: SiteCard[] }) {
     return (
-        <div className="ec-rail" data-rail tabIndex={0} role="region" aria-label="Galeri website klien, geser ke samping">
-            <ul className="track" data-track>
-                {items.map((c) => (
-                    <li key={c.domain}>
-                        <a href={`https://${c.domain}`} target="_blank" rel="noopener">
-                            <Window path={c.domain}>
-                                <Image src={c.img} alt={`Beranda website ${c.name}`} sizes="(min-width: 960px) 640px, 84vw" placeholder="blur" />
-                            </Window>
-                            <span className="meta">
-                                <span>
-                                    <b>{c.name}</b>, {c.kind.charAt(0).toLowerCase() + c.kind.slice(1)}.
+        <>
+            <div className="ec-rail" data-rail tabIndex={0} role="region" aria-label="Galeri website klien, geser ke samping">
+                <ul className="track" data-track>
+                    {items.map((c) => (
+                        <li key={c.domain}>
+                            <a href={`https://${c.domain}`} target="_blank" rel="noopener">
+                                <Window path={c.domain}>
+                                    <Image src={c.img} alt={`Beranda website ${c.name}`} sizes="(min-width: 960px) 640px, 84vw" placeholder="blur" />
+                                </Window>
+                                <span className="meta">
+                                    <span>
+                                        <b>{c.name}</b>, {c.kind.charAt(0).toLowerCase() + c.kind.slice(1)}.
+                                    </span>
+                                    <span className="go">{c.domain} ↗</span>
                                 </span>
-                                <span className="go">{c.domain} ↗</span>
-                            </span>
-                        </a>
-                    </li>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <div className="ec-dots" data-dots>
+                {items.map((c, i) => (
+                    <button key={c.domain} type="button" aria-label={`Tampilkan ${c.name}`} aria-current={i === 0 ? "true" : undefined} />
                 ))}
-            </ul>
-        </div>
+            </div>
+        </>
     );
 }
 
@@ -215,7 +220,12 @@ export function Templates({ items, note }: { items: Template[]; note: string }) 
                 {items.map((t, i) => (
                     <li key={t.name} className={i === 0 ? "big" : undefined}>
                         <a href={`https://${t.domain}`} target="_blank" rel="noopener">
-                            <Image src={t.img} alt={`Templat ${t.name}`} sizes={i === 0 ? "(min-width: 960px) 720px, 100vw" : "(min-width: 960px) 360px, 50vw"} placeholder="blur" />
+                            <Image
+                                src={t.img}
+                                alt={`Templat ${t.name}`}
+                                sizes={i === 0 ? "(min-width: 960px) 720px, 100vw" : "(min-width: 960px) 360px, 50vw"}
+                                placeholder="blur"
+                            />
                             <span className="meta">
                                 <b>{t.name}</b>
                                 <span>{t.kind}</span>

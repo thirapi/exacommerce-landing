@@ -13,7 +13,7 @@ export type Tone = "navy" | "mist" | "white" | "blue" | "brown";
 export function Brand({ href = "#top" }: { href?: string }) {
     return (
         <a className="cx-brand" href={href}>
-            <Image src="/assets/exantara-mark.svg" alt="" width={30} height={30} priority />
+            <Image src="/assets/exacommerce-mark.svg" alt="" width={30} height={30} priority />
             <span>
                 <b>Exa Commerce</b>
                 <small>by Exantara</small>

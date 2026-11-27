@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: META.description,
     alternates: { canonical: "/" },
     robots: { index: true, follow: true },
-    icons: { icon: "/assets/exantara-mark.svg" },
+    icons: { icon: "/assets/exacommerce-mark.svg" },
     openGraph: {
         type: "website",
         locale: "id_ID",
@@ -122,9 +122,6 @@ export default function ExaCommercePage() {
                             <h2>{SITES.title}</h2>
                             <p>{SITES.lead}</p>
                         </div>
-                    </div>
-                    <div className="ec-wrap">
-                        <p className="ec-swipe">{SITES.hint}</p>
                     </div>
                     <SitesRail items={SITES.items} />
                     <div className="ec-wrap">

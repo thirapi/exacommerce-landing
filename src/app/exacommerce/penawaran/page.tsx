@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: META.title,
     description: META.description,
     robots: { index: false, follow: false },
-    icons: { icon: "/assets/exantara-mark.svg" },
+    icons: { icon: "/assets/exacommerce-mark.svg" },
     openGraph: {
         type: "website",
         locale: "id_ID",

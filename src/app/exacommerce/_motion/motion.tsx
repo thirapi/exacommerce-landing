@@ -16,6 +16,7 @@ export function Motion({ rootId }: { rootId: string }) {
         if (!root) return;
         let cleanup = () => {};
         let cancelled = false;
+        const stopCarousel = carousel(root);
 
         (async () => {
             const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
@@ -133,9 +134,69 @@ export function Motion({ rootId }: { rootId: string }) {
 
         return () => {
             cancelled = true;
+            stopCarousel();
             cleanup();
         };
     }, [rootId]);
 
     return null;
+}
+
+/**
+ * Carousel situs klien di HP: geser otomatis tiap 4 detik dan kembali ke awal setelah yang terakhir,
+ * titik indikator bisa diketuk, tetap bisa digeser jari. Berhenti saat disentuh/difokus (lanjut 8 detik kemudian),
+ * saat galeri tidak terlihat, dan tidak berjalan otomatis bila reduced motion. Desktop tidak memakai ini (dipin GSAP).
+ */
+function carousel(root: HTMLElement) {
+    const rail = root.querySelector<HTMLElement>("[data-rail]");
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dots] button"));
+    const cards = rail ? Array.from(rail.querySelectorAll<HTMLElement>("[data-track] > li")) : [];
+    if (!rail || !cards.length) return () => {};
+    const mobile = window.matchMedia("(max-width: 959px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = 0;
+    let visible = false;
+    let holdUntil = 0;
+
+    const mark = (i: number) => {
+        active = i;
+        dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+    };
+    const go = (i: number) => {
+        const c = cards[i].getBoundingClientRect();
+        const r = rail.getBoundingClientRect();
+        rail.scrollBy({ left: c.left + c.width / 2 - (r.left + r.width / 2), behavior: reduce.matches ? "auto" : "smooth" });
+    };
+    const hold = () => (holdUntil = Date.now() + 8000);
+
+    // Kartu yang paling tengah = aktif.
+    const cardIo = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && mark(cards.indexOf(e.target as HTMLElement))),
+        { root: rail, threshold: 0.6 },
+    );
+    cards.forEach((c) => cardIo.observe(c));
+    const railIo = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
+    railIo.observe(rail);
+
+    const onDot = (e: Event) => {
+        const i = dots.indexOf(e.currentTarget as HTMLButtonElement);
+        hold();
+        go(i);
+    };
+    dots.forEach((d) => d.addEventListener("click", onDot));
+    const events = ["pointerdown", "touchstart", "wheel", "focusin"] as const;
+    events.forEach((ev) => rail.addEventListener(ev, hold, { passive: true }));
+
+    const timer = window.setInterval(() => {
+        if (!mobile.matches || reduce.matches || !visible || document.hidden || Date.now() < holdUntil) return;
+        go((active + 1) % cards.length);
+    }, 4000);
+
+    return () => {
+        window.clearInterval(timer);
+        cardIo.disconnect();
+        railIo.disconnect();
+        dots.forEach((d) => d.removeEventListener("click", onDot));
+        events.forEach((ev) => rail.removeEventListener(ev, hold));
+    };
 }
