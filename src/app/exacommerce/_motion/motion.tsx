@@ -29,9 +29,13 @@ export function Motion({ rootId }: { rootId: string }) {
             /* Bar bawah HP: sembunyi selama hero masih terlihat (status, bukan animasi). */
             const sticky = root.querySelector<HTMLElement>("[data-sticky]");
             const hero = root.querySelector<HTMLElement>("[data-hero]");
+            // IntersectionObserver, bukan ScrollTrigger: trigger ini tidak lepas di mode reduced motion sehingga bar tak pernah muncul.
+            // Area pengamatan = 70% bawah layar; bar sembunyi selama bagian bawah hero masih di bawah 30% tinggi layar.
+            let io: IntersectionObserver | undefined;
             if (sticky && hero) {
                 sticky.classList.add("hide");
-                ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom 30%", onToggle: (s) => sticky.classList.toggle("hide", s.isActive) });
+                io = new IntersectionObserver(([e]) => sticky.classList.toggle("hide", e.isIntersecting), { rootMargin: "-30% 0px 0px 0px" });
+                io.observe(hero);
             }
 
             /* Bar atas berganti gelap saat memasuki bagian malam. */
@@ -116,6 +120,7 @@ export function Motion({ rootId }: { rootId: string }) {
 
             cleanup = () => {
                 window.removeEventListener("load", refresh);
+                io?.disconnect();
                 mm.revert();
                 root.classList.remove("sky-on");
                 sticky?.classList.remove("hide");
