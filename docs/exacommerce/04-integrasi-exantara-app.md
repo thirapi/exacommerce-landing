@@ -1,6 +1,6 @@
 # 04: Memindahkan Exa Commerce ke exantara-app
 
-**Tujuan:** landing `exacommerce.exantara.com` dan proposal `/penawaran?ref=KODE` hidup di exantara-app (frontend), memakai fitur sales yang **sudah ada** di exantara-backend. Repo ini (exantara-product-landings) menjadi acuan tampilan.
+**Tujuan:** landing `exacommerce.exantara.com` dan proposal `exacommerce.exantara.com/penawaran/KODE` hidup di exantara-app (frontend), memakai fitur sales yang **sudah ada** di exantara-backend. Repo ini (exantara-product-landings) menjadi acuan tampilan.
 
 **Prinsip:** halaman hanya menampilkan data yang disediakan backend. Yang tidak didukung backend sudah dihapus dari proposal (nama perusahaan "Disiapkan untuk", penerima surat, tanggal terbit, "berlaku hingga", footer masa berlaku). Kolom perusahaan/tanggal di kotak persetujuan tetap kosong untuk diisi tangan saat dicetak.
 
@@ -17,21 +17,34 @@
 
 Kontrak dan fallback sudah ditulis di `src/app/exacommerce/penawaran/_data.ts` (`SalesReferralProfile`, `getProposal`). Di exantara-app, ganti `findReferral()` dengan panggilan backend.
 
-**Wajib server-side:** endpoint butuh `x-api-key`. Panggil dari server component / server action lewat `backendApi` yang sudah ada (`src/lib/infrastructure/services/backend-api.service.ts`), jangan dari browser. Pratinjau di repo ini: `?ref=CONTOH`.
+**Wajib server-side:** endpoint butuh `x-api-key`. Panggil dari server component / server action lewat `backendApi` yang sudah ada (`src/lib/infrastructure/services/backend-api.service.ts`), jangan dari browser. Pratinjau di repo ini: `/penawaran/CONTOH`. Route: `penawaran/page.tsx` (umum, juga menerima `?ref=` lama) dan `penawaran/[kode]/page.tsx`, keduanya merender `_proposal.tsx`.
 
 ## 2. Sales membuat link penawaran
 
-Data yang dibutuhkan sudah ada (kode referral sales di `/v1/sales/me`). Tambahkan di Sales Console exantara-app (`src/app/sales/page.tsx`): kartu **"Link penawaran Exa Commerce"** berisi `https://exacommerce.exantara.com/penawaran?ref=<referral_code>` + tombol salin. Tidak perlu tabel atau endpoint baru.
+Data yang dibutuhkan sudah ada (kode referral sales di `/v1/sales/me`). Tambahkan di Sales Console exantara-app (`src/app/sales/page.tsx`): kartu **"Link penawaran Exa Commerce"** berisi `https://exacommerce.exantara.com/penawaran/<referral_code>` + tombol salin. Tidak perlu tabel atau endpoint baru.
 
 ## 3. Feature flag `sales`
 
 Flag dievaluasi per organisasi aktif; pengunjung proposal tidak punya organisasi. Karena itu **proposal tidak memeriksa flag**. Keamanannya tetap dari backend: kode milik sales nonaktif → 404 → proposal umum. Kartu link penawaran di Sales Console (poin 2) ikut aturan flag seperti UI sales lainnya.
 
-## 4. Closing lewat invoice manual
+## 4. Closing lewat invoice manual (di dalam app, bayar transfer bank)
 
-Alur yang ada: admin membuat invoice manual di `/admin/sales/invoices`, sales meneruskan & mengunggah bukti transfer, admin memverifikasi. Invoice manual **wajib memilih paket (`plan_id`)**, dan aktivasi membuat langganan sesuai interval paket.
-- **Cek di Admin:** paket untuk Exa Commerce (Rp2.999.999, 1 tahun) harus ada di tabel plans. Jika belum, buat lewat pengelolaan paket yang ada; jangan hardcode harga di app.
-- Perpanjangan Rp2.000.000/tahun mengikuti aturan langganan yang ada (renewal tidak dihitung ke sales).
+Invoice dibuat dan dicatat **di exantara-app**, pembayarannya transfer bank ke rekening Exantara (bukan payment gateway):
+1. Admin membuat invoice manual di `/admin/sales/invoices`: pilih sales, pembeli, **paket**, nominal, jatuh tempo (default/maks dari app settings).
+2. Sales meneruskan invoice ke klien (cetak di `/sales-invoice-print/[id]`), lalu mengunggah bukti transfer di `/sales/manual-invoices`.
+3. Admin memverifikasi. Jika PAID **dan** sudah terhubung ke organisasi klien, backend membuat invoice PAID + langganan + transaksi, dan mengunci organisasi ke sales.
+
+Aturan backend yang menentukan pilihan paket (`internal/usecase/sales/manual_invoice.go`):
+- Nominal **bebas** (tidak harus sama dengan harga paket).
+- Masa langganan mengikuti interval paket: `ANNUALLY` → 1 tahun, selain itu → 1 bulan.
+
+Paket yang ada: Free, **Pro (Rp1,8 jt / tahun, termasuk Commerce Builder)**, Enterprise (harga khusus, pay as you go).
+- **Rekomendasi: Exa Commerce = paket Pro tahunan + invoice manual nominal Rp2.999.999.** Klien mendapat langganan Pro 1 tahun (website + toko online); selisih di atas harga Pro adalah jasa (desain, pembangunan, input konten, pelatihan, domain). Tidak perlu paket baru.
+- Bukan Enterprise: "harga khusus / pay as you go" bukan tahunan, sehingga langganan hanya 1 bulan.
+- Perpanjangan: invoice manual berikutnya, paket Pro tahunan, nominal Rp2.000.000. Catatan: perpanjangan tidak dihitung sebagai performa sales.
+- Klien harus punya akun & organisasi Exantara (daftar Free dulu) agar invoice bisa dihubungkan dan diaktifkan.
+
+**Perlu diputuskan:** S&K pasal 4 (PDF) menyebut pembayaran 50% saat rapat awal dan 50% sebelum tayang. Invoice manual hanya satu nominal dan setiap aktivasi membuat satu langganan, jadi termin 50/50 belum didukung langsung. Pilihan: satu invoice penuh, atau invoice uang muka tanpa organisasi (tidak diaktifkan) + invoice pelunasan yang diaktifkan.
 
 ## 5. Subdomain `exacommerce.exantara.com`
 
@@ -54,8 +67,8 @@ Di exantara-app, `src/proxy.ts` memperlakukan semua host di luar `FORBIDDEN_SUBD
 
 ## Checklist
 - [ ] `exacommerce.exantara.com` → landing, `/penawaran` → proposal; subdomain tidak jatuh ke tenant.
-- [ ] `/penawaran?ref=<kode aktif>` → nama & WhatsApp sales; kode salah / nonaktif → Tim Exantara.
+- [ ] `/penawaran/<kode aktif>` (dan `?ref=` lama) → nama & WhatsApp sales; kode salah / nonaktif → Tim Exantara.
 - [ ] Panggilan referral hanya di server (tidak ada `x-api-key` di bundle browser).
 - [ ] Sales Console: link penawaran bisa disalin (di balik flag `sales`).
-- [ ] Paket Exa Commerce 1 tahun ada di tabel plans untuk invoice manual.
+- [ ] Invoice manual Exa Commerce memakai paket Pro tahunan, nominal Rp2.999.999 (perpanjangan Rp2.000.000).
 - [ ] Event PostHog `exa_commerce_view` / `exa_commerce_wa_click` (+ `sales_code`) masih terkirim.

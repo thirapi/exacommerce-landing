@@ -5,7 +5,7 @@ import { productFromHost } from "@/lib/products";
  * Subdomain produk → halaman produk.
  *   exacommerce.exantara.com/        → rewrite ke /exacommerce (query ikut, mis. utm_*)
  *   exacommerce.exantara.com/exacommerce → redirect ke / supaya hanya ada satu URL
- *   exacommerce.exantara.com/penawaran   → rewrite ke /exacommerce/penawaran (lihat Product.subpages)
+ *   exacommerce.exantara.com/penawaran[/KODE] → rewrite ke /exacommerce/penawaran[/KODE] (lihat Product.subpages)
  * Development: exacommerce.localhost:3000.
  * Host lain (localhost, domain Railway) menampilkan app apa adanya: / = halaman ringkasan.
  */
@@ -20,7 +20,8 @@ export function proxy(req: NextRequest) {
         url.pathname = product.path;
         return NextResponse.rewrite(url);
     }
-    if (product.subpages?.includes(pathname)) {
+    // Subhalaman beserta turunannya, mis. /penawaran dan /penawaran/KODE.
+    if (product.subpages?.some((sp) => pathname === sp || pathname.startsWith(`${sp}/`))) {
         const url = req.nextUrl.clone();
         url.pathname = `${product.path}${pathname}`;
         return NextResponse.rewrite(url);
