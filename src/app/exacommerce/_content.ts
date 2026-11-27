@@ -69,7 +69,7 @@ export const TEMPLATES: Template[] = [
 ];
 export const TEMPLATE_NOTE = "Templat memakai merek contoh, bukan klien.";
 
-/** Kontak sales di katalog & PDF. Proposal memakai sales dari ref (lihat penawaran/_data.ts). */
+/** Kontak sales sesuai PDF. Landing publik memakai nomor tim Exantara (WA_NUMBER); proposal memakai sales dari ref (penawaran/_data.ts). */
 export const SALES = { name: "Syahrul Hanafi", whatsapp: "6285156497078" };
 
 export type Client = { name: string; kind: string; domain: string };
@@ -326,6 +326,7 @@ export const CLOSE = {
     title: "Kirim “WEBSITE” ke WhatsApp kami",
     lead: FINAL.lead,
     contactLabel: FINAL.contactLabel,
+    team: "Tim Exantara",
     cta: FINAL.cta,
     tagline: "Dicari. Dipercaya. Dihubungi.",
 };

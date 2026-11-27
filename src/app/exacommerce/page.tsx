@@ -3,7 +3,7 @@ import { Tracker } from "@/components/tracker";
 import { Marquee } from "@/components/marquee";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
-import { formatWhatsapp } from "@/lib/whatsapp";
+import { formatWhatsapp, WA_NUMBER } from "@/lib/whatsapp";
 import { Schibsted_Grotesk } from "next/font/google";
 import {
     CLOSE,
@@ -17,7 +17,6 @@ import {
     OWNER,
     PACKAGE,
     PRICE_SEC,
-    SALES,
     SHOWCASE,
     SITES,
     STEPS,
@@ -34,7 +33,8 @@ import "@/styles/exacommerce.css";
 const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
 
 const product = PRODUCTS.exacommerce;
-const wa = SALES.whatsapp;
+// Landing publik mengarah ke tim Exantara (nomor kantor). Nama & nomor sales hanya di proposal /penawaran (dari ref).
+const wa = WA_NUMBER;
 
 export const metadata: Metadata = {
     metadataBase: new URL(productOrigin(product.key)),
@@ -196,7 +196,7 @@ export default function ExaCommercePage() {
                             <div className="contact">
                                 <span>
                                     <small>{CLOSE.contactLabel}</small>
-                                    <b>{SALES.name}</b>
+                                    <b>{CLOSE.team}</b>
                                     <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener" data-cta="final-number">
                                         WhatsApp {formatWhatsapp(wa)}
                                     </a>
