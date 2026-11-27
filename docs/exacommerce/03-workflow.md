@@ -48,23 +48,23 @@ useEffect(() => {
 
 ---
 
-## 3. Struktur file
+## 3. Struktur file (hasil akhir)
 
 ```
 src/app/exacommerce/
-  page.tsx               susunan 8 section (server)
-  _content.ts            copy & fakta (tetap satu sumber; tambah key baru, jangan ubah fakta)
-  _ui.tsx                komponen statis (tombol, jendela, struk paket, FAQ, footer)
-  _motion/
-    gsap.ts              registerPlugin
-    sky.tsx              Langit Jam (scrub --sky)
-    showcase.tsx         Etalase Bekerja (pin + langkah aktif)
-    clients-rail.tsx     galeri horizontal Situs Klien
-    weeks.tsx            garis 3 minggu
-    open-sign.tsx        papan BUKA (ayun sekali)
-src/styles/commerce.css  ditulis ulang untuk sistem baru
-public/assets/exacommerce/  aset; tambah tangkapan layar klien yang kurang
+  page.tsx               landing (server)
+  _content.ts            copy & fakta (satu sumber untuk landing & proposal)
+  _landing.tsx           komponen landing (statis)
+  _ui.tsx                komponen proposal
+  _motion/motion.tsx     semua gerak landing (GSAP dinamis) + carousel klien HP
+  penawaran/             proposal: page.tsx, _content.ts, _data.ts (kontrak sales backend), print-button.tsx
+src/styles/exacommerce.css   landing (.ec)
+src/styles/commerce.css      dasar proposal (.cx)
+src/styles/penawaran.css     lapisan proposal agar senada dengan landing (.cx.cx-proposal)
+public/assets/exacommerce/   aset; logo: public/assets/exacommerce-mark.svg
 ```
+
+Pindah ke exantara-app: lihat `04-integrasi-exantara-app.md`.
 
 ---
 
