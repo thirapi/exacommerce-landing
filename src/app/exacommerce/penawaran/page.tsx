@@ -120,7 +120,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                         <p>{LETTER.closing}</p>
                         <p className="sig">
                             <b>{p.sales.name}</b>
-                            <span>Exa Commerce by Exantara</span>
+                            <span>Exa Commerce</span>
                             <span>WhatsApp {waText}</span>
                         </p>
                     </div>
@@ -233,7 +233,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                         <PriceCard
                             label={`${INVEST.cardTitle}, ${PRICE.first.toLowerCase()}`}
                             amount={PRICE.amount}
-                            note={PRICE.perMonth}
+                            note={PRICE.perDay}
                             renewalLabel={PRICE.renewalLabel}
                             renewal={PRICE.renewal}
                             renewalNote={PRICE.renewalNote}
@@ -318,7 +318,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
             </main>
 
             <Footer right={<span>Penawaran berlaku hingga {formatDate(p.validUntil)}</span>} />
-            <Sticky title={p.sales.name} sub={`WhatsApp ${waText}`} label="Chat WhatsApp" message={WA.final} number={wa} />
+            <Sticky title={p.sales.name} sub="Sales Exa Commerce Anda" label="Chat WhatsApp" message={WA.final} number={wa} />
         </div>
     );
 }

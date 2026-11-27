@@ -9,14 +9,13 @@ import type { Client, Item, Qa, Template } from "./_content";
 
 export type Tone = "navy" | "mist" | "white" | "blue" | "brown";
 
-/** Logo: tanda Exantara + nama produk. */
+/** Logo Exa Commerce + nama produk (tanpa "by Exantara", aturan 19 Nov). */
 export function Brand({ href = "#top" }: { href?: string }) {
     return (
         <a className="cx-brand" href={href}>
             <Image src="/assets/exacommerce-mark.svg" alt="" width={30} height={30} priority />
             <span>
                 <b>Exa Commerce</b>
-                <small>by Exantara</small>
             </span>
         </a>
     );
@@ -269,7 +268,7 @@ export function Footer({ right }: { right?: ReactNode }) {
     return (
         <footer className="cx-foot">
             <div className="cx-wrap">
-                <span>Exa Commerce by Exantara</span>
+                <span>Exa Commerce</span>
                 {right}
             </div>
         </footer>

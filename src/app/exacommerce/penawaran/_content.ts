@@ -82,7 +82,7 @@ export const INCLUDED = {
         { t: "Tombol WhatsApp", d: "Satu ketukan, pembeli terhubung ke tim penjualan Anda." },
         { t: "Muncul di Google", d: "SEO dasar, peta situs, dan Google Search Console kami siapkan." },
         { t: "Kami isi kontennya", d: "Teks, foto, dan produk Anda kami masukkan dan rapikan." },
-        { t: "Bisa diedit sendiri", d: "Ubah harga atau foto lewat editor seret-dan-lepas. Tim Anda kami latih." },
+        { t: "Bisa diedit sendiri", d: "Ubah harga atau foto lewat editor, tanpa koding. Tim Anda kami latih." },
         { t: "Toko online", d: "Keranjang belanja; pembeli memesan dan menyelesaikan pembelian sendiri." },
         { t: "Transfer bank & QRIS", d: "Metode pembayaran yang paling akrab bagi pembeli Indonesia." },
         { t: "Ongkir otomatis", d: "Biaya kirim dihitung otomatis sesuai alamat tujuan pembeli." },

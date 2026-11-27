@@ -27,10 +27,11 @@ export type Qa = { q: string; a: string };
 export const PRICE = {
     amount: "Rp2.999.999",
     first: "Tahun pertama",
-    perMonth: "Sekitar Rp250 ribu per bulan. Kurang dari Rp9 ribu per hari.",
+    /** Harga ditampilkan per hari, bukan per bulan (aturan 19 Nov). Rp2.999.999 / 365 ≈ Rp8.217. */
+    perDay: "Kurang dari Rp9 ribu per hari.",
     renewal: "Rp2.000.000",
     renewalLabel: "Perpanjangan tahun berikutnya",
-    renewalNote: "Per tahun, sekitar Rp167 ribu per bulan. Domain, hosting, pemeliharaan, dan keamanan tetap aktif.",
+    renewalNote: "Per tahun, kurang dari Rp6 ribu per hari. Domain, hosting, pemeliharaan, dan keamanan tetap aktif.",
 };
 
 /** Daftar "sudah termasuk" versi ringkas (centang). */
@@ -85,7 +86,7 @@ export const CLIENTS: Client[] = [
 
 export const FAQ: Qa[] = [
     { q: "Berapa lama sampai tayang?", a: "Sekitar tiga minggu sejak rapat awal, tergantung kelengkapan materi dan jumlah produk." },
-    { q: "Bisa kami ubah sendiri nanti?", a: "Bisa. Teks, foto, dan produk diubah lewat editor seret-dan-lepas, tanpa koding. Tim Anda kami latih." },
+    { q: "Bisa kami ubah sendiri nanti?", a: "Bisa. Teks, foto, dan produk diubah lewat editor, tanpa koding. Tim Anda kami latih." },
     { q: "Kami belum punya domain.", a: "Tidak masalah. Domain .com sudah termasuk paket. Kami bantu memilih nama dan mengaktifkannya." },
     { q: "Sebagian pembeli kami dari luar negeri.", a: "Website tampil dalam dua bahasa, Indonesia dan Inggris, sehingga pembeli lokal maupun asing sama-sama nyaman." },
     { q: "Apakah toko online sudah termasuk?", a: "Sudah. Keranjang belanja, pembayaran transfer bank & QRIS, dan ongkir otomatis termasuk dalam paket, tanpa biaya pengembangan tambahan." },
@@ -183,7 +184,7 @@ export const PORTFOLIO = {
 
 export const PRICING = {
     title: "Rp2.999.999 untuk tahun pertama",
-    lead: "Sekitar Rp250 ribu per bulan, untuk semua yang ada di daftar di atas. Tahun berikutnya Rp2.000.000.",
+    lead: "Kurang dari Rp9 ribu per hari, untuk semua yang ada di daftar di atas. Tahun berikutnya Rp2.000.000.",
     processTitle: "Tayang dalam sekitar tiga minggu",
     needsTitle: "Yang kami perlukan dari Anda",
     cta: "Ambil paket ini via WhatsApp",
@@ -345,7 +346,3 @@ export const LP_TEMPLATES: Template[] = [
 /** Sticky bar HP: harga per hari, sama dengan ExaPOS & Exa Media. */
 export const LP_STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };
 
-/** FAQ landing: sama dengan FAQ bersama, tanpa "seret-dan-lepas" (aturan 19 Nov). Proposal tetap mengikuti PDF. */
-export const LP_FAQ: Qa[] = FAQ.map((f) =>
-    f.q === "Bisa kami ubah sendiri nanti?" ? { ...f, a: "Bisa. Teks, foto, dan produk diubah lewat editor, ==tanpa koding==. Tim Anda kami latih." } : f,
-);

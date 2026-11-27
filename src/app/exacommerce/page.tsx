@@ -4,7 +4,7 @@ import { Marquee } from "@/components/marquee";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { kern, rich } from "@/lib/rich";
 import { formatWhatsapp, WA_NUMBER } from "@/lib/whatsapp";
-import { CLOSE, FAQ_HEAD, LP_FAQ, LP_HERO, LP_STICKY, META, NAV, NEEDS, OWNER, PACKAGE, PRICE_SEC, SHOWCASE, SITES, STEPS, LP_TEMPLATES, TEMPLATE_NOTE, TPL, WA } from "./_content";
+import { CLOSE, FAQ, FAQ_HEAD, LP_HERO, LP_STICKY, META, NAV, NEEDS, OWNER, PACKAGE, PRICE_SEC, SHOWCASE, SITES, STEPS, LP_TEMPLATES, TEMPLATE_NOTE, TPL, WA } from "./_content";
 import { Brand, Faq, Owner, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
 import { Motion } from "./_motion/motion";
 import "@/styles/exacommerce.css";
@@ -183,7 +183,7 @@ export default function ExaCommercePage() {
                     <section id="tanya" className="ec-sec">
                         <div className="ec-wrap ec-faq-wrap">
                             <h2>{FAQ_HEAD.title}</h2>
-                            <Faq items={LP_FAQ} />
+                            <Faq items={FAQ} />
                         </div>
                     </section>
 
