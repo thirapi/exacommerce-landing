@@ -17,6 +17,7 @@ import havenImg from "../../../public/assets/exacommerce/tpl-haven.webp";
 import kopiteraImg from "../../../public/assets/exacommerce/tpl-kopitera.webp";
 import nexusImg from "../../../public/assets/exacommerce/tpl-nexus.webp";
 import silkImg from "../../../public/assets/exacommerce/tpl-silkstone.webp";
+import eliteImg from "../../../public/assets/exacommerce/tpl-elitebrew.webp";
 
 export type Item = { t: string; d: string };
 export type Qa = { q: string; a: string };
@@ -62,10 +63,11 @@ export const NEEDS = ["Logo & materi merek", "Daftar produk, harga & foto", "Sat
 
 export type Template = { name: string; kind: string; domain: string; img: StaticImageData };
 export const TEMPLATES: Template[] = [
-    { name: "Kopitera", kind: "Komoditas & kopi", domain: "kopitera.exantara.com", img: kopiteraImg },
-    { name: "Nexus", kind: "Distribusi & grosir", domain: "nexus.exantara.com", img: nexusImg },
-    { name: "Silk & Stone", kind: "Tekstil & fesyen", domain: "silkandstone.exantara.com", img: silkImg },
-    { name: "Haven", kind: "Ritel & furnitur", domain: "haven.exantara.com", img: havenImg },
+    // Pratinjau langsung ada di exantara.com/tema (subdomain *.exantara.com di PDF tidak aktif / 404).
+    { name: "Kopitera", kind: "Komoditas & kopi", domain: "exantara.com/coffee", img: kopiteraImg },
+    { name: "Nexus", kind: "Distribusi & grosir", domain: "exantara.com/distribution", img: nexusImg },
+    { name: "Silk & Stone", kind: "Tekstil & fesyen", domain: "exantara.com/textile", img: silkImg },
+    { name: "Haven", kind: "Ritel & furnitur", domain: "exantara.com/retail", img: havenImg },
 ];
 export const TEMPLATE_NOTE = "Templat memakai merek contoh, bukan klien.";
 
@@ -330,6 +332,12 @@ export const CLOSE = {
     cta: FINAL.cta,
     tagline: "Dicari. Dipercaya. Dihubungi.",
 };
+
+/** Templat di landing: 4 templat PDF + Elite Brew dari exantara.com/tema. Proposal tetap 4 (mengikuti PDF). */
+export const LP_TEMPLATES: Template[] = [
+    ...TEMPLATES,
+    { name: "Elite Brew", kind: "Roastery & perlengkapan kopi", domain: "exantara.com/roastery", img: eliteImg },
+];
 
 /** Sticky bar HP: harga per hari, sama dengan ExaPOS & Exa Media. */
 export const LP_STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };

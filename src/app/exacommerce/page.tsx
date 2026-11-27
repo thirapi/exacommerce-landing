@@ -20,8 +20,8 @@ import {
     SHOWCASE,
     SITES,
     STEPS,
+    LP_TEMPLATES,
     TEMPLATE_NOTE,
-    TEMPLATES,
     TPL,
     WA,
 } from "./_content";
@@ -147,7 +147,7 @@ export default function ExaCommercePage() {
                             <h2>{TPL.title}</h2>
                             <p>{TPL.lead}</p>
                         </div>
-                        <Templates items={TEMPLATES} note={TEMPLATE_NOTE} />
+                        <Templates items={LP_TEMPLATES} note={TEMPLATE_NOTE} />
                         <WaBtn message={WA.template} cta="template" number={wa}>
                             Tanya templat via WhatsApp
                         </WaBtn>
@@ -211,7 +211,9 @@ export default function ExaCommercePage() {
                 </div>
             </main>
 
-            <Marquee text={CLOSE.tagline} />
+            <div className="ec-end">
+                <Marquee text={CLOSE.tagline} />
+            </div>
             <StickyBar price={LP_STICKY.title} label={LP_STICKY.label} message={WA.hero} number={wa} />
         </div>
     );

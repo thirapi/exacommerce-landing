@@ -211,7 +211,7 @@ export function StickyBar({ price, label, message, number }: { price: string; la
     return (
         <div className="ec-sticky" data-sticky>
             <b>{price}</b>
-            <WaLink className="ec-btn sm" message={message} cta="sticky" number={number} icon>
+            <WaLink className="ec-btn sm" message={message} cta="sticky" number={number}>
                 {label}
             </WaLink>
         </div>

@@ -209,14 +209,14 @@
 .ec-tpl { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .ec-tpl li.big { grid-column: 1 / -1; }
 .ec-tpl a { display: block; text-decoration: none; }
-.ec-tpl img { border-radius: 10px; border: 1px solid var(--line); }
+.ec-tpl img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
 .ec-tpl .meta { display: grid; margin-top: 10px; }
 .ec-tpl .meta b { font-size: 17px; }
 .ec-tpl .meta span { font-size: 14px; color: var(--muted); }
 .ec-tpl + .ec-fine + .ec-btn { margin-top: 24px; }
 @media (min-width: 960px) {
-    .ec-tpl { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(3, auto); gap: 20px 28px; }
-    .ec-tpl li.big { grid-column: 1; grid-row: 1 / span 3; }
+    .ec-tpl { grid-template-columns: 2fr 1fr; grid-template-rows: repeat(4, auto); gap: 18px 28px; }
+    .ec-tpl li.big { grid-column: 1; grid-row: 1 / span 4; }
     .ec-tpl li:not(.big) a { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
     .ec-tpl li:not(.big) .meta { margin-top: 0; }
 }
@@ -274,13 +274,16 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom, 0px));
-    background: var(--sky-malam); color: var(--paper); border-top: 1px solid var(--line-n);
+    background: var(--sky-malam); color: var(--paper);
     transition: transform 0.3s;
 }
-.ec-sticky b { flex: 1; min-width: 0; font-size: 16px; line-height: 1.25; color: var(--paper); }
-.ec-sticky .ec-btn { flex: none; }
+.ec-sticky b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--paper); }
+.ec-sticky .ec-btn { flex: none; padding: 0 12px; }
+.ec-sticky { gap: 10px; }
 /* Ruang untuk sticky bar hanya di HP; di desktop halaman berakhir tepat di marquee. */
-@media (max-width: 959px) { .ec { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); } }
+/* Marquee menempel langsung ke sticky bar: ruang di bawahnya navy (warna bar), bukan warna latar halaman. */
+.ec-end { background: var(--sky-malam); }
+@media (max-width: 959px) { .ec-end { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); } }
 .ec-sticky.hide { transform: translateY(110%); }
 @media (min-width: 960px) { .ec-sticky { display: none; } }
 
