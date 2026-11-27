@@ -27,15 +27,14 @@ export const COVER = {
     price: "**Rp2.999.999** untuk tahun pertama, semua termasuk.",
     img: heroImg,
     imgAlt: "Templat Kopitera di laptop dan ponsel",
-    preparedFor: "Disiapkan untuk",
-    date: "Tanggal",
-    validUntil: "Berlaku hingga",
+    salesLabel: "Sales Anda",
+    teamLabel: "Hubungi",
 };
 
 export const LETTER = {
     title: "Terima kasih atas waktu Anda.",
     to: "Kepada Yth.",
-    toDefault: "Pimpinan",
+    toDefault: "Bapak/Ibu Pimpinan",
     place: "di tempat",
     greeting: "Dengan hormat,",
     paras: [

@@ -44,11 +44,12 @@
 .cx.cx-proposal .cx-meta { margin-top: 32px; border-top: 1px solid var(--line); }
 .cx.cx-proposal .cx-meta dt { color: var(--muted); }
 .cx.cx-proposal .cx-meta dd { color: var(--ink); }
+@media (max-width: 719px) { .cx.cx-proposal .cx-meta > div { grid-column: auto; } }
 @media (min-width: 960px) {
     .cx.cx-proposal .cx-hero { padding-top: 56px; }
     .cx.cx-proposal .cx-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
     .cx.cx-proposal .cx-cover .cx-shot { margin-top: 0; }
-    .cx.cx-proposal .cx-meta { margin-top: 48px; grid-template-columns: 1fr 1fr 1fr 1.5fr; }
+    .cx.cx-proposal .cx-meta { margin-top: 48px; grid-template-columns: repeat(2, max-content); column-gap: 64px; }
 }
 
 /* Daftar istilah | penjelasan: garis tipis, bukan garis tebal */

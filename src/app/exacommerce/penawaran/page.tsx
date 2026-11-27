@@ -4,7 +4,7 @@ import { PRODUCTS, productOrigin } from "@/lib/products";
 import { rich } from "@/lib/rich";
 import { formatWhatsapp } from "@/lib/whatsapp";
 import { CLIENTS, FAQ, PRICE, TEMPLATE_NOTE, TEMPLATES } from "../_content";
-import { Checks, ClientList, Contact, Defs, FaqGrid, Feats, Footer, Head, Needs, PriceCard, Say, Sec, Shot, Steps, Sticky, Templates, TopBar, WaBtn } from "../_ui";
+import { Checks, ClientList, Contact, Defs, FaqGrid, Feats, Head, Needs, PriceCard, Say, Sec, Shot, Steps, Sticky, Templates, TopBar, WaBtn } from "../_ui";
 import {
     APPROVAL,
     CHALLENGE,
@@ -26,7 +26,7 @@ import {
     TPL,
     WA,
 } from "./_content";
-import { formatDate, getProposal } from "./_data";
+import { getProposal } from "./_data";
 import { PrintButton } from "./print-button";
 import "@/styles/commerce.css";
 import "@/styles/penawaran.css";
@@ -55,17 +55,18 @@ export const metadata: Metadata = {
 export default async function PenawaranPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
     const { ref } = await searchParams;
     const p = await getProposal(typeof ref === "string" ? ref : null);
-    const wa = p.sales.whatsapp;
+    const c = p.contact;
+    const wa = c.whatsapp;
     const waText = formatWhatsapp(wa);
     const otherClients = CLIENTS.filter((c) => c.domain !== PORTFOLIO.featured.domain);
 
     return (
         <div className="cx cx-proposal" id="top">
-            <Tracker event={product.event} variant="proposal" salesCode={p.ref} />
+            <Tracker event={product.event} variant="proposal" salesCode={p.referralCode} />
             <TopBar
                 right={
                     <WaBtn message={WA.cover} cta="top" number={wa}>
-                        Chat {p.sales.name}
+                        Chat {c.name}
                     </WaBtn>
                 }
             />
@@ -83,22 +84,12 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                     </div>
                     <dl className="cx-meta">
                         <div>
-                            <dt>{COVER.preparedFor}</dt>
-                            <dd>{p.company ?? <span className="blank" />}</dd>
+                            <dt>{c.isSales ? COVER.salesLabel : COVER.teamLabel}</dt>
+                            <dd>{c.name}</dd>
                         </div>
                         <div>
-                            <dt>{COVER.date}</dt>
-                            <dd>{formatDate(p.issuedAt)}</dd>
-                        </div>
-                        <div>
-                            <dt>{COVER.validUntil}</dt>
-                            <dd>{formatDate(p.validUntil)}</dd>
-                        </div>
-                        <div>
-                            <dt>Kontak</dt>
-                            <dd>
-                                {p.sales.name}, {waText}
-                            </dd>
+                            <dt>WhatsApp</dt>
+                            <dd>{waText}</dd>
                         </div>
                     </dl>
                 </Sec>
@@ -110,11 +101,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                         <p className="to">
                             {LETTER.to}
                             <br />
-                            {p.recipient ?? (
-                                <>
-                                    {LETTER.toDefault} {p.company ?? <span className="blank" />}
-                                </>
-                            )}
+                            {LETTER.toDefault}
                             <br />
                             {LETTER.place}
                         </p>
@@ -124,7 +111,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                         ))}
                         <p>{LETTER.closing}</p>
                         <p className="sig">
-                            <b>{p.sales.name}</b>
+                            <b>{c.name}</b>
                             <span>Exa Commerce</span>
                             <span>WhatsApp {waText}</span>
                         </p>
@@ -136,7 +123,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                     <Head title={SUMMARY.title} />
                     <Defs items={SUMMARY.cards} />
                     <div className="cx-next">
-                        <p>{SUMMARY.next.replace("{sales}", p.sales.name)}</p>
+                        <p>{SUMMARY.next.replace("{sales}", c.name)}</p>
                         <WaBtn message={WA.summary} cta="summary" number={wa}>
                             Kirim “WEBSITE”
                         </WaBtn>
@@ -277,7 +264,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                 <Sec tone="white" className="cx-final">
                     <div className="cx-cta">
                         <Head title={FINAL.title} lead={FINAL.lead} />
-                        <Contact label="Sales Anda" name={p.sales.name} phone={waText}>
+                        <Contact label={c.isSales ? "Sales Anda" : "Hubungi langsung"} name={c.name} phone={waText}>
                             <WaBtn message={WA.final} cta="final" number={wa}>
                                 Chat sekarang
                             </WaBtn>
@@ -297,7 +284,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                                 <dt>{APPROVAL.fields.role}</dt>
                                 <dd />
                                 <dt>{APPROVAL.fields.company}</dt>
-                                <dd>{p.company}</dd>
+                                <dd />
                                 <dt>{APPROVAL.fields.date}</dt>
                                 <dd />
                             </dl>
@@ -308,7 +295,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                             <b>{APPROVAL.us}</b>
                             <dl>
                                 <dt>{APPROVAL.fields.name}</dt>
-                                <dd>{p.sales.name}</dd>
+                                <dd>{c.isSales ? c.name : null}</dd>
                                 <dt>{APPROVAL.fields.role}</dt>
                                 <dd />
                                 <dt>{APPROVAL.fields.contact}</dt>
@@ -324,8 +311,7 @@ export default async function PenawaranPage({ searchParams }: { searchParams: Pr
                 </Sec>
             </main>
 
-            <Footer right={<span>Penawaran berlaku hingga {formatDate(p.validUntil)}</span>} />
-            <Sticky title={p.sales.name} sub="Sales Exa Commerce Anda" label="Chat WhatsApp" message={WA.final} number={wa} />
+            <Sticky title={c.name} sub={c.isSales ? "Sales Exa Commerce Anda" : "Konsultasi gratis"} label="Chat WhatsApp" message={WA.final} number={wa} />
         </div>
     );
 }

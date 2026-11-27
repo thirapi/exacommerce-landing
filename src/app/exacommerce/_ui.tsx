@@ -264,17 +264,6 @@ export function Contact({ label, name, phone, children }: { label: string; name:
     );
 }
 
-export function Footer({ right }: { right?: ReactNode }) {
-    return (
-        <footer className="cx-foot">
-            <div className="cx-wrap">
-                <span>Exa Commerce</span>
-                {right}
-            </div>
-        </footer>
-    );
-}
-
 /** Bar WhatsApp menempel di bawah layar HP (disembunyikan ≥720px). */
 export function Sticky({ title, sub, label, message, number }: { title: string; sub?: string; label: string; message: string; number?: string }) {
     return (
