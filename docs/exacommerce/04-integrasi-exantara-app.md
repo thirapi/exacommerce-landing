@@ -75,3 +75,23 @@ Di exantara-app, `src/proxy.ts` memperlakukan semua host di luar `FORBIDDEN_SUBD
 - [ ] Sales Console: link penawaran bisa disalin (di balik flag `sales`).
 - [ ] Paket "Exa Commerce" (ANNUALLY, Rp2.000.000, fitur = Pro) dibuat di Admin; invoice manual pertama memakai paket ini dengan nominal Rp2.999.999.
 - [ ] Event PostHog `exa_commerce_view` / `exa_commerce_wa_click` (+ `sales_code`) masih terkirim.
+
+---
+
+## Status migrasi (27 Nov 2026)
+
+Branch `feat/exacommerce-landing` di exantara-saas (dari `development`, worktree `~/project/work/exantara-saas-exacommerce`). **Belum di-commit / push.**
+
+Sudah:
+- `src/app/exacommerce/` (landing, `penawaran/`, `penawaran/[kode]/`) + `_components`, `_lib`, `_styles`; aset di `public/assets/exacommerce/**`, `exacommerce-mark.svg`.
+- `Tracker` memakai PostHog dari `PostHogProvider` root; nomor kantor dari `components/marketing/contact/channels.ts`.
+- Proxy: `src/utils/product-host.ts` (`exacommerceHostAction`), dipanggil sebelum pengecekan tenant; `.localhost` hanya di dev.
+- Referral: `SalesReferralProfileDTO` → `ISalesService.referralProfile` → `SalesBackendService` (404 → null) → `GetSalesReferralProfileUseCase` → `getSalesReferralProfileController` → `penawaran.action.ts`. Data contoh sales dihapus.
+- Sales Console: kartu "Link penawaran Exa Commerce" (`components/sales/copy-proposal-link.tsx`, `exacommerceProposalUrl`).
+- `npx tsc --noEmit` bersih; eslint file yang berubah bersih; 12 tes Vitest baru lulus (`tests/unit/lib/product-host.test.ts`, `tests/unit/app/exacommerce-proposal.test.ts`).
+
+Belum:
+- Cek tampilan di browser (`exacommerce.localhost:<port>`, `/penawaran/<kode sales dev>`, Sales Console) dan `next build`. Ditunda karena RAM mesin lokal penuh; jalankan saat RAM longgar.
+- Admin: tambah `exacommerce` ke `domain.reserved_subdomains` (Konfigurasi Aplikasi) agar tidak bisa diklaim tenant; idealnya juga ke `domain.LockedReservedSubdomains` di backend + `LOCKED_RESERVED_SUBDOMAINS_FALLBACK`.
+- Admin: paket "Exa Commerce" (ANNUALLY, Rp2.000.000) dan rekening Exantara.
+- DNS `exacommerce.exantara.com` → exantara-app.
