@@ -39,12 +39,15 @@ Aturan backend yang menentukan pilihan paket (`internal/usecase/sales/manual_inv
 - Masa langganan mengikuti interval paket: `ANNUALLY` → 1 tahun, selain itu → 1 bulan.
 
 Paket yang ada: Free, **Pro (Rp1,8 jt / tahun, termasuk Commerce Builder)**, Enterprise (harga khusus, pay as you go).
-- **Rekomendasi: Exa Commerce = paket Pro tahunan + invoice manual nominal Rp2.999.999.** Klien mendapat langganan Pro 1 tahun (website + toko online); selisih di atas harga Pro adalah jasa (desain, pembangunan, input konten, pelatihan, domain). Tidak perlu paket baru.
+- **Keputusan: buat paket khusus "Exa Commerce" di Admin → paket (`/v1/admin/plans`): interval `ANNUALLY`, harga Rp2.000.000, fitur sama dengan Pro (Commerce Builder).**
+  - Tahun pertama: invoice manual dengan paket ini, nominal diganti Rp2.999.999 (nominal bebas).
+  - Perpanjangan: job H-7 otomatis menagih `plan.Price` = Rp2.000.000, sesuai yang tertulis di landing & proposal. Tanpa kode baru.
+  - Jangan pakai paket Pro: perpanjangan otomatisnya akan menagih harga Pro (Rp1,8 jt), berbeda dari Rp2.000.000 yang dijanjikan.
 - Bukan Enterprise: "harga khusus / pay as you go" bukan tahunan, sehingga langganan hanya 1 bulan.
-- Perpanjangan: invoice manual berikutnya, paket Pro tahunan, nominal Rp2.000.000. Catatan: perpanjangan tidak dihitung sebagai performa sales.
+- Perpanjangan otomatis tidak dihitung sebagai performa sales (aturan app).
 - Klien harus punya akun & organisasi Exantara (daftar Free dulu) agar invoice bisa dihubungkan dan diaktifkan.
 
-**Diputuskan (27 Nov 2026):** S&K proposal mengikuti `Panduan-Pengguna-Fitur-Sales-Exantara.pdf` (kemampuan app): pasal 4 dibayar penuh lewat invoice resmi ke rekening Exantara (tanpa termin 50/50), pasal 13 tanpa masa tenggang (backend tidak punya), pasal 16 batas bayar = jatuh tempo invoice. Perpanjangan di app: job H-7 menerbitkan invoice otomatis seharga `plan.Price` (Pro Rp1,8 jt), dibayar lewat payment gateway.
+**Diputuskan (27 Nov 2026):** S&K proposal mengikuti `Panduan-Pengguna-Fitur-Sales-Exantara.pdf` (kemampuan app): pasal 4 dibayar penuh lewat invoice resmi ke rekening Exantara (tanpa termin 50/50), pasal 13 tanpa masa tenggang (backend tidak punya), pasal 16 batas bayar = jatuh tempo invoice. Perpanjangan Rp2.000.000/tahun tetap; app menagihnya otomatis (job H-7, `plan.Price`) bila klien memakai paket khusus Exa Commerce di atas.
 
 ## 5. Subdomain `exacommerce.exantara.com`
 
@@ -70,5 +73,5 @@ Di exantara-app, `src/proxy.ts` memperlakukan semua host di luar `FORBIDDEN_SUBD
 - [ ] `/penawaran/<kode aktif>` (dan `?ref=` lama) → nama & WhatsApp sales; kode salah / nonaktif → Tim Exantara.
 - [ ] Panggilan referral hanya di server (tidak ada `x-api-key` di bundle browser).
 - [ ] Sales Console: link penawaran bisa disalin (di balik flag `sales`).
-- [ ] Invoice manual Exa Commerce memakai paket Pro tahunan, nominal Rp2.999.999 (perpanjangan Rp2.000.000).
+- [ ] Paket "Exa Commerce" (ANNUALLY, Rp2.000.000, fitur = Pro) dibuat di Admin; invoice manual pertama memakai paket ini dengan nominal Rp2.999.999.
 - [ ] Event PostHog `exa_commerce_view` / `exa_commerce_wa_click` (+ `sales_code`) masih terkirim.
