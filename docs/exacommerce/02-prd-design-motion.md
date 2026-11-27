@@ -11,6 +11,11 @@
 > - "Untuk semua sektor"; tanpa "seret-dan-lepas"/"geser-dan-lepas"; tanpa "tanpa komitmen apa pun"; tombol "Konsultasi gratis via WhatsApp" satu baris.
 > - Klien: "**Nama**, jenis usaha." lalu domain di baris berikutnya.
 > - Jarak header ke konten di HP rapat; section di HP 40 px atas-bawah.
+>
+> **Revisi 27 Nov 2026 (2): gaya profesional ala halaman produk Mekari (mekari.com/produk/desty), tanpa melanggar aturan di atas.**
+> - Font Plus Jakarta Sans (sama dengan ExaPOS & Exa Media), skala judul kalem: H1 32–48 px tebal 700, H2 26–36 px.
+> - Hero dua kolom: judul, lead, 4 poin centang biru (fakta paket), harga, tombol di kiri; jendela situs Coco Katapiang di kanan; baris "Website klien kami" (nama klien, tanpa angka).
+> - Latar mendekati putih (`#F7F8FC` → `#FFFFFF` → `#EFEDFB`) lalu navy; isi paket jadi tiga kartu putih berbingkai tipis; penutup jadi kotak CTA biru tua → ungu di dalam bagian navy.
 
 ---
 

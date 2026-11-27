@@ -4,11 +4,11 @@
    Satu keluarga huruf: Schibsted Grotesk. Teks berisi informasi minimal 14px. Proposal /penawaran memakai commerce.css (.cx). */
 
 .ec {
-    --sky-pagi: #eef0f6;
-    --sky-siang: #f5f6fb;
-    --sky-sore: #eceefa;
-    --sky-senja: #e9e6fa;
-    --sky-petang: #e1ddf7;
+    --sky-pagi: #f7f8fc;
+    --sky-siang: #ffffff;
+    --sky-sore: #f5f6fb;
+    --sky-senja: #f4f3fd;
+    --sky-petang: #efedfb;
     --sky-malam: #0e1438;
     --sky: var(--sky-pagi);
     --ink: #141831;
@@ -24,15 +24,14 @@
     --wa-h: #33e077;
     --wa-ink: #062512;
     --gut: max(20px, env(safe-area-inset-left, 0px));
-    --sans: var(--font-schibsted), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     color-scheme: light;
     background: var(--sky);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.6;
     min-height: 100vh;
-    font-feature-settings: "ss01";
 }
 .ec *, .ec *::before, .ec *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .ec img { max-width: 100%; height: auto; display: block; }
@@ -78,7 +77,7 @@
 }
 .ec-top .ec-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
 .ec-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.ec-brand span { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; line-height: 1.1; }
+.ec-brand span { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; line-height: 1.1; }
 .ec-top nav { display: none; }
 .ec-top { transition: background 0.3s, color 0.3s, border-color 0.3s; }
 .ec.is-night .ec-top { background: rgba(14, 20, 56, 0.92); color: var(--paper); border-bottom-color: var(--line-n); }
@@ -89,23 +88,37 @@
     .ec-top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
-/* ───── Hero ───── */
-.ec-hero { padding: 24px 0 44px; overflow: clip; }
-.ec-hero h1 { font-size: clamp(44px, 7.6vw, 108px); line-height: 0.94; letter-spacing: -0.04em; font-weight: 800; }
-.ec-hero .side { margin-top: 20px; display: grid; gap: 16px; justify-items: start; }
-.ec-hero .lead { font-size: 19px; color: var(--ink); max-width: 34ch; }
-.ec-hero .price { font-size: 16px; color: var(--muted); max-width: 40ch; }
-.ec-hero .price b { color: var(--ink); font-size: 20px; }
+/* ───── Hero (dua kolom ala halaman produk Mekari: teks + centang kiri, produk kanan, baris klien) ───── */
+.ec-hero { padding: 20px 0 40px; overflow: clip; }
+.ec-hero h1 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 700; max-width: 16ch; }
+.ec-hero .copy { display: grid; gap: 18px; justify-items: start; }
+.ec-hero .lead { font-size: 17px; color: var(--muted); max-width: 46ch; }
+.ec-hero .lead mark { color: var(--ink); }
+.ec-checks { display: grid; gap: 10px; }
+.ec-checks li { position: relative; padding-left: 30px; font-size: 16px; line-height: 1.45; }
+.ec-checks li::before {
+    content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--blue);
+    -webkit-mask: none;
+}
+.ec-checks li::after { content: ""; position: absolute; left: 7px; top: 6px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ec-hero .price { font-size: 15px; color: var(--muted); max-width: 46ch; padding-top: 16px; border-top: 1px solid var(--line); }
+.ec-hero .price b { color: var(--ink); font-size: 22px; letter-spacing: -0.01em; }
+.ec-hero .shop { position: relative; margin-top: 32px; }
+.ec-trust { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.ec-trust > a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; }
+.ec-trust > a:hover { color: var(--blue-ink); }
+.ec-trust ul { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.ec-trust li { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #5b6180; }
 .ec-chips { display: flex; gap: 8px; overflow-x: auto; margin: 24px calc(var(--gut) * -1) 0; padding: 2px var(--gut); scrollbar-width: none; }
 .ec-chips a:hover { border-color: var(--ink); }
-.ec-chips a { flex: none; font-size: 15px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.55); border-radius: 999px; padding: 8px 14px; }
-.ec-hero .shop { position: relative; margin-top: 28px; }
+.ec-chips a { flex: none; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 14px; }
 @media (min-width: 960px) {
-    .ec-hero { padding-top: 64px; }
-    .ec-hero .copy { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: end; }
-    .ec-hero .side { margin-top: 0; padding-bottom: 8px; }
+    .ec-hero { padding: 56px 0 48px; }
+    .ec-hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: center; }
+    .ec-hero .shop { margin-top: 0; }
+    .ec-trust { margin-top: 56px; grid-template-columns: auto 1fr; align-items: center; gap: 40px; }
+    .ec-trust ul { justify-content: space-between; }
     .ec-chips { display: none; }
-    .ec-hero .shop { margin-top: 64px; }
 }
 
 /* ───── Jendela etalase ───── */
@@ -124,18 +137,18 @@
 /* ───── Section umum ───── */
 .ec-sec { padding: 40px 0; }
 .ec-head { max-width: 780px; }
-.ec-head h2, .ec-faq-wrap h2, .ec-close h2 { font-size: clamp(32px, 4.6vw, 58px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; }
+.ec-head h2, .ec-faq-wrap h2, .ec-close h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.25; letter-spacing: -0.015em; font-weight: 700; }
 .ec-head p { margin-top: 14px; font-size: 18px; color: var(--muted); max-width: 60ch; }
 .ec-fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
-.ec-sub { margin: 24px 0 20px; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.02em; line-height: 1.15; font-weight: 800; }
+.ec-sub { margin: 24px 0 20px; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.01em; line-height: 1.3; font-weight: 700; }
 @media (min-width: 960px) { .ec-sec { padding: 112px 0; } .ec-sub { margin-top: 64px; } }
 
 /* ───── Etalase bekerja ───── */
 .ec-show { margin-top: 32px; }
 .ec-show .steps li { padding: 0 0 36px; }
 .ec-show .num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; font-weight: 800; color: #fff; background: var(--blue); }
-.ec-show h3 { margin-top: 10px; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
-.ec-show .steps p { margin-top: 8px; font-size: 17px; color: var(--muted); max-width: 46ch; }
+.ec-show h3 { margin-top: 12px; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 700; }
+.ec-show .steps p { margin-top: 8px; font-size: 16px; color: var(--muted); max-width: 46ch; }
 .ec-show .m-shot { margin-top: 18px; }
 .ec-show .stage { display: none; }
 .ec-toast {
@@ -168,7 +181,7 @@
 .ec-owner { display: grid; gap: 32px; }
 .ec-owner .img { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
 .ec-owner figcaption { margin-top: 16px; }
-.ec-owner h3 { font-size: 21px; letter-spacing: -0.015em; font-weight: 800; line-height: 1.2; }
+.ec-owner h3 { font-size: 19px; letter-spacing: -0.01em; font-weight: 700; line-height: 1.3; }
 .ec-owner p { margin-top: 6px; font-size: 16px; color: var(--muted); max-width: 56ch; }
 .ec-owner small { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 @media (min-width: 960px) { .ec-owner { grid-template-columns: 1.45fr 1fr; align-items: start; gap: 40px; } }
@@ -188,22 +201,23 @@
 
 /* ───── Isi paket ───── */
 .ec-pack { margin-top: 32px; display: grid; gap: 36px; }
-.ec-pack .group { border-top: 3px solid var(--ink); padding-top: 14px; }
-.ec-pack h3 { font-size: clamp(32px, 3.6vw, 46px); letter-spacing: -0.03em; font-weight: 800; line-height: 1; }
+.ec-pack .group { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px 14px; }
+.ec-pack h3 { font-size: 20px; letter-spacing: -0.01em; font-weight: 700; line-height: 1.3; }
 .ec-pack ul { margin-top: 14px; }
-.ec-pack li { font-size: 17px; padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.ec-pack li { font-size: 15px; padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
 .ec-pack li::after { content: "termasuk"; font-size: 14px; color: var(--muted); }
-.ec-pack .total { border-top: 3px solid var(--ink); padding-top: 14px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.ec-pack li:last-child { border-bottom: 0; }
+.ec-pack .total { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
 @media (max-width: 959px) {
     .ec-pack { gap: 28px; }
     .ec-pack ul { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ec-pack li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: rgba(255, 255, 255, 0.4); }
+    .ec-pack li, .ec-pack li:last-child { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; background: var(--sky-sore); }
     .ec-pack li::after { content: none; }
     .ec-owner figure + figure .img { display: none; }
     .ec-show .steps li:nth-child(2) .m-shot { display: none; }
     .ec-show .steps li { padding-bottom: 32px; }
 }
-@media (min-width: 960px) { .ec-pack { grid-template-columns: repeat(3, 1fr); gap: 40px; } .ec-pack .total { grid-column: 1 / -1; } }
+@media (min-width: 960px) { .ec-pack { grid-template-columns: repeat(3, 1fr); gap: 24px; } .ec-pack .total { grid-column: 1 / -1; } }
 
 /* ───── Templat ───── */
 .ec-tpl { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -211,7 +225,7 @@
 .ec-tpl a { display: block; text-decoration: none; }
 .ec-tpl img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
 .ec-tpl .meta { display: grid; margin-top: 10px; }
-.ec-tpl .meta b { font-size: 17px; }
+.ec-tpl .meta b { font-size: 16px; }
 .ec-tpl .meta span { font-size: 14px; color: var(--muted); }
 .ec-tpl + .ec-fine + .ec-btn { margin-top: 24px; }
 @media (min-width: 960px) {
@@ -228,13 +242,13 @@
 .ec-night .ec-btn:focus-visible, .ec-night a:focus-visible { outline-color: var(--paper); }
 
 .ec-price .amount h2 { margin-top: 0; font-size: 20px; font-weight: 700; color: var(--muted-n); letter-spacing: 0; }
-.ec-price .big { margin-top: 4px; font-size: clamp(54px, 8.4vw, 116px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; }
-.ec-price .big small { display: block; margin-top: 10px; font-size: 20px; letter-spacing: 0; font-weight: 600; color: var(--muted-n); }
-.ec-price .amount p:not(.big) { margin-top: 14px; font-size: 17px; color: var(--muted-n); max-width: 42ch; }
+.ec-price .big { margin-top: 8px; font-size: clamp(40px, 4.4vw, 60px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+.ec-price .big small { display: block; margin-top: 6px; font-size: 17px; letter-spacing: 0; font-weight: 600; color: var(--muted-n); }
+.ec-price .amount p:not(.big) { margin-top: 14px; font-size: 16px; color: var(--muted-n); max-width: 42ch; }
 .ec-price .amount .renew { font-size: 16px; }
 .ec-price .amount .ec-btn { margin-top: 26px; }
 .ec-price .plan { margin-top: 44px; }
-.ec-price .plan h3 { font-size: 20px; letter-spacing: -0.01em; font-weight: 800; margin-bottom: 20px; }
+.ec-price .plan h3 { font-size: 18px; letter-spacing: -0.01em; font-weight: 700; margin-bottom: 20px; }
 .ec-price .plan h3 + .ec-needs { margin-bottom: 0; }
 .ec-price .plan .ec-weeks + h3 { margin-top: 36px; }
 @media (min-width: 960px) { .ec-price .ec-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; } .ec-price .plan { margin-top: 0; padding-top: 40px; } }
@@ -254,16 +268,19 @@
 @media (min-width: 960px) { .ec-faq-wrap { grid-template-columns: 1fr 1.7fr; gap: 64px; } }
 .ec-faq details { border-bottom: 1px solid var(--line-n); }
 .ec-faq details:first-child { border-top: 1px solid var(--line-n); }
-.ec-faq summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.ec-faq summary { list-style: none; cursor: pointer; position: relative; padding: 20px 44px 20px 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
 .ec-faq summary::-webkit-details-marker { display: none; }
 .ec-faq summary:hover { color: #fff; }
 .ec-faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 28px; font-weight: 400; line-height: 1; transition: transform 0.25s; color: var(--muted-n); }
 .ec-faq details[open] summary::after { transform: rotate(45deg); }
-.ec-faq p { padding: 0 44px 22px 0; font-size: 17px; color: var(--muted-n); }
+.ec-faq p { padding: 0 44px 22px 0; font-size: 16px; color: var(--muted-n); }
 
-.ec-close h2 { max-width: 16ch; }
-.ec-close > .ec-wrap > p { margin-top: 14px; font-size: 19px; color: var(--muted-n); }
-.ec-close .contact { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-top: 24px; border-top: 1px solid var(--line-n); }
+/* Penutup sebagai kotak CTA (gaya banner halaman produk Mekari), tetap di dalam bagian navy. */
+.ec-close .card { background: linear-gradient(120deg, #1b2470, #3b2a9a 60%, #5a2bc4); border-radius: 16px; padding: 32px 24px; }
+.ec-close h2 { max-width: 20ch; }
+@media (min-width: 960px) { .ec-close .card { padding: 48px 56px; } }
+.ec-close p.lead { margin-top: 12px; font-size: 17px; color: #d5d8f0; }
+.ec-close .contact { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
 .ec-close .contact span { display: grid; gap: 2px; }
 .ec-close .contact small { font-size: 14px; color: var(--muted-n); }
 .ec-close .contact b { font-size: 20px; }
