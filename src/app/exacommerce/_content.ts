@@ -298,7 +298,6 @@ export const OWNER = {
             d: "Jumlah pengunjung, tren harian, dan halaman yang paling sering dibuka, dari dasbor maupun ponsel. Keputusan pemasaran jadi berdasarkan data.",
             img: dashboardImg,
             alt: DASHBOARD.imgAlt,
-            note: DASHBOARD.note,
         },
     ],
 };
