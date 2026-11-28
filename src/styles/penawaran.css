@@ -17,7 +17,7 @@
 
 /* Tombol: .cx a { color: inherit } di commerce.css lebih spesifik dari .cx-btn, jadi warna teks dikunci di sini
    (tanpa ini teks tombol hijau jadi putih di kartu navy / kotak CTA). Tombol cetak: garis tepi, bukan hijau. */
-.cx.cx-proposal .cx-btn { color: var(--wa-ink); }
+.cx.cx-proposal .cx-btn, .cx.cx-proposal .cx-sticky a { color: #f6f7fc; }
 .cx.cx-proposal .cx-print { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
 .cx.cx-proposal .cx-print:hover { background: var(--mist); }
 

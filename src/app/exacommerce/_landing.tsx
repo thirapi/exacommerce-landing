@@ -148,9 +148,8 @@ export function SitesRail({ items }: { items: SiteCard[] }) {
                                     <Image src={c.img} alt={`Beranda website ${c.name}`} sizes="(min-width: 960px) 640px, 84vw" placeholder="blur" />
                                 </Window>
                                 <span className="meta">
-                                    <span>
-                                        <b>{c.name}</b>, {c.kind.charAt(0).toLowerCase() + c.kind.slice(1)}.
-                                    </span>
+                                    <b>{c.name}</b>
+                                    <span>{c.kind}</span>
                                     <span className="go">{c.domain} ↗</span>
                                 </span>
                             </a>

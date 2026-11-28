@@ -289,7 +289,6 @@ export const SITES = {
         { ...CLIENTS[3], img: siteKokitopiaImg },
         { ...CLIENTS[4], img: siteJmImg },
     ] as SiteCard[],
-    note: "Tampilan beranda per November 2026.",
 };
 
 export const PACKAGE = {
@@ -311,7 +310,7 @@ export const PRICE_SEC = {
     renewal: `Tahun berikutnya ${PRICE.renewal}/tahun: domain, hosting, pemeliharaan, dan keamanan tetap aktif.`,
     cta: PRICING.cta,
     processTitle: PRICING.processTitle,
-    needsTitle: PRICING.needsTitle,
+    needsTitle: "Yang perlu Anda siapkan",
 };
 
 export const CLOSE = {

@@ -105,9 +105,6 @@ export default function ExaCommercePage() {
                         </div>
                     </div>
                     <SitesRail items={SITES.items} />
-                    <div className="ec-wrap">
-                        <p className="ec-fine">{SITES.note}</p>
-                    </div>
                 </section>
 
                 <section id="paket" className="ec-sec" data-sky style={{ ["--here" as string]: "var(--sky-senja)" }}>
@@ -152,11 +149,11 @@ export default function ExaCommercePage() {
                                 <h3>{PRICE_SEC.processTitle}</h3>
                                 <Weeks steps={STEPS} />
                                 <h3>{PRICE_SEC.needsTitle}</h3>
-                                <ul className="ec-needs">
+                                <ol className="ec-needs">
                                     {NEEDS.map((n) => (
                                         <li key={n}>{n}</li>
                                     ))}
-                                </ul>
+                                </ol>
                             </div>
                         </div>
                     </section>

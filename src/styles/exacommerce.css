@@ -59,7 +59,7 @@
 .ec-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     min-height: 52px; padding: 0 22px; border-radius: 10px;
-    background: var(--wa); color: var(--wa-ink) !important; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
+    background: var(--wa); color: #f6f7fc !important; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap;
     transition: background 0.2s;
 }
 .ec-btn:hover { background: var(--wa-h); }
@@ -179,7 +179,7 @@
 .ec-rail .track { display: flex; gap: 20px; padding-inline: max(var(--gut), calc((100vw - 1240px) / 2 + var(--gut))); width: max-content; }
 .ec-rail li { flex: none; width: min(84vw, 640px); scroll-snap-align: center; }
 .ec-rail a { display: block; text-decoration: none; }
-/* Nama, jenis usaha. (baris baru) domain — format yang diminta untuk HP, dipakai juga di desktop. */
+/* Tiga baris: nama, jenis usaha, domain. */
 .ec-rail .meta { display: grid; gap: 2px; margin-top: 14px; font-size: 16px; color: var(--muted); }
 .ec-rail .meta b { font-size: 18px; color: var(--ink); letter-spacing: -0.01em; }
 .ec-rail .meta .go { color: var(--blue-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
@@ -256,8 +256,10 @@
 .ec-weeks small { display: block; font-size: 14px; font-weight: 700; color: var(--muted-n); }
 .ec-weeks b { display: block; font-size: 18px; margin-top: 2px; }
 .ec-weeks p { font-size: 16px; color: var(--muted-n); }
-.ec-needs { display: flex; flex-wrap: wrap; gap: 8px; }
-.ec-needs li { font-size: 15px; border: 1px solid var(--line-n); border-radius: 999px; padding: 7px 14px; }
+/* Yang perlu Anda siapkan: daftar bernomor, satu baris per hal */
+.ec-needs { display: grid; gap: 12px; counter-reset: need; }
+.ec-needs li { counter-increment: need; display: flex; align-items: center; gap: 12px; font-size: 16px; }
+.ec-needs li::before { content: counter(need); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--line-n); font-size: 14px; font-weight: 700; color: #fff; }
 
 .ec-faq-wrap { display: grid; gap: 28px; }
 @media (min-width: 960px) { .ec-faq-wrap { grid-template-columns: 1fr 1.7fr; gap: 64px; } }
