@@ -232,7 +232,6 @@ export const LP_HERO = {
     cta: "Konsultasi gratis via WhatsApp",
     /** Poin centang di hero (gaya halaman produk Mekari): semuanya fakta paket. */
     points: ["Domain .com, hosting & pemeliharaan termasuk", "Toko online, transfer bank & QRIS", "Tampil dua bahasa, Indonesia & Inggris", "Tayang dalam sekitar tiga minggu"],
-    trust: "Website klien kami",
     domain: "cocokatapiang.com",
     img: homeEnImg,
     imgAlt: "Beranda website Coco Katapiang buatan Exa Commerce",

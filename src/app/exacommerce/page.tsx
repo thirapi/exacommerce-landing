@@ -84,16 +84,6 @@ export default function ExaCommercePage() {
                                 </Window>
                             </div>
                         </div>
-                        <div className="ec-trust">
-                            <a href="#klien">{LP_HERO.trust}</a>
-                            <ul>
-                                {SITES.items.map((c) => (
-                                    <li key={c.domain} translate="no">
-                                        {c.name}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
                         <nav className="ec-chips" aria-label="Bagian halaman">
                             {NAV.map((n) => (
                                 <a key={n.href} href={n.href}>

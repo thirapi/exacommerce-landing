@@ -87,7 +87,7 @@
     .ec-top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
-/* ───── Hero (dua kolom ala halaman produk Mekari: teks + centang kiri, produk kanan, baris klien) ───── */
+/* ───── Hero (dua kolom ala halaman produk Mekari: teks + centang kiri, produk kanan) ───── */
 .ec-hero { padding: 20px 0 40px; overflow: clip; }
 .ec-hero h1 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 700; max-width: 16ch; }
 .ec-hero .copy { display: grid; gap: 18px; justify-items: start; }
@@ -103,11 +103,6 @@
 .ec-hero .price { font-size: 15px; color: var(--muted); max-width: 46ch; padding-top: 16px; border-top: 1px solid var(--line); }
 .ec-hero .price b { color: var(--ink); font-size: 22px; letter-spacing: -0.01em; }
 .ec-hero .shop { position: relative; margin-top: 32px; }
-.ec-trust { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
-.ec-trust > a { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; }
-.ec-trust > a:hover { color: var(--blue-ink); }
-.ec-trust ul { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.ec-trust li { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #5b6180; }
 .ec-chips { display: flex; gap: 8px; overflow-x: auto; margin: 24px calc(var(--gut) * -1) 0; padding: 2px var(--gut); scrollbar-width: none; }
 .ec-chips a:hover { border-color: var(--ink); }
 .ec-chips a { flex: none; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 14px; }
@@ -115,8 +110,6 @@
     .ec-hero { padding: 56px 0 48px; }
     .ec-hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: center; }
     .ec-hero .shop { margin-top: 0; }
-    .ec-trust { margin-top: 56px; grid-template-columns: auto 1fr; align-items: center; gap: 40px; }
-    .ec-trust ul { justify-content: space-between; }
     .ec-chips { display: none; }
 }
 
