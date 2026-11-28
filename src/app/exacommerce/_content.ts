@@ -179,15 +179,15 @@ export const TPL = {
 
 export const PORTFOLIO = {
     title: "Website yang sudah kami bangun",
-    lead: "Kunjungi website mereka dan nilai sendiri hasilnya.",
+    lead: "Kunjungi website kelima klien kami dan nilai sendiri hasilnya.",
 };
 
 export const PRICING = {
     title: "Rp2.999.999 untuk tahun pertama",
-    lead: "Kurang dari Rp9 ribu per hari, untuk semua yang ada di daftar di atas. Tahun berikutnya Rp2.000.000.",
+    lead: "Kurang dari Rp9 ribu per hari, untuk seluruh isi paket. Tahun berikutnya Rp2.000.000.",
     processTitle: "Tayang dalam sekitar tiga minggu",
     needsTitle: "Yang kami perlukan dari Anda",
-    cta: "Ambil paket ini via WhatsApp",
+    cta: "Ambil paket Exa Commerce via WhatsApp",
 };
 
 export const FAQ_HEAD = { title: "Pertanyaan yang sering muncul" };
@@ -241,7 +241,7 @@ export type ShowStep = { t: string; d: string; img: StaticImageData; alt: string
 
 export const SHOWCASE = {
     title: "Etalase yang bekerja seharian",
-    lead: "Ini website asli **Coco Katapiang**, produsen kopra, arang tempurung, dan briket kelapa dari Padang Pariaman. Kami yang membangun; mereka menerima pembeli dari dalam dan luar negeri.",
+    lead: "Contoh pada langkah 1–5 berasal dari website asli **Coco Katapiang**, produsen kopra, arang tempurung, dan briket kelapa dari Padang Pariaman. Exa Commerce membangun website Coco Katapiang, yang kini menerima pembeli dari dalam dan luar negeri.",
     // 1–3 dari sisi pembeli, 4–5 dari sisi pemilik. Judul menyebut hasil, bukan tugas.
     steps: [
         {
@@ -280,7 +280,7 @@ export const SHOWCASE = {
 export type SiteCard = Client & { img: StaticImageData };
 export const SITES = {
     title: "Situs yang sudah kami bangun",
-    lead: "Kunjungi website mereka dan nilai sendiri hasilnya.",
+    lead: "Kunjungi website kelima klien kami dan nilai sendiri hasilnya.",
     items: [
         { ...CLIENTS[0], img: siteCocoImg },
         { ...CLIENTS[1], img: siteHancocoImg },
@@ -299,7 +299,7 @@ export const PACKAGE = {
         { t: "Jualan", items: ["Katalog produk", "Toko online & keranjang", "Transfer bank & QRIS", "Ongkir otomatis", "Permintaan harga", "Tombol WhatsApp"] },
         { t: "Untuk tim Anda", items: ["Editor tanpa koding", "Dasbor pengunjung", "Input konten & pelatihan"] },
     ],
-    total: `${PRICE.amount} untuk tahun pertama, semua di atas`,
+    total: `${PRICE.amount} untuk tahun pertama, sudah termasuk semua isi Tampil, Jualan, dan Untuk tim Anda.`,
 };
 
 export const PRICE_SEC = {

@@ -62,7 +62,7 @@ export const SUMMARY = {
 
 export const CHALLENGE = {
     title: "Tantangan",
-    lead: "Manajer pengadaan, pemilik toko, dan kontraktor mencari pemasok di internet sebelum mengirim satu pesan pun. Empat hal ini membuat mereka pergi tanpa pamit.",
+    lead: "Manajer pengadaan, pemilik toko, dan kontraktor mencari pemasok di internet sebelum mengirim satu pesan pun. Empat masalah yang membuat calon pembeli pergi tanpa pamit:",
     items: [
         { t: "Katalog masih PDF di WhatsApp", d: "Tenggelam di antara ratusan chat, cepat usang, dan sulit diteruskan pembeli ke atasannya." },
         { t: "Terlihat lebih kecil dari kenyataan", d: "Tanpa website resmi, perusahaan mapan pun terlihat seperti usaha rumahan." },
@@ -88,7 +88,7 @@ export const INCLUDED = {
         { t: "Transfer bank & QRIS", d: "Metode pembayaran yang paling akrab bagi pembeli Indonesia." },
         { t: "Ongkir otomatis", d: "Biaya kirim dihitung otomatis sesuai alamat tujuan pembeli." },
     ] as Item[],
-    foot: "Semua di atas: Rp2.999.999 untuk tahun pertama, tanpa tambahan apa pun.",
+    foot: "Seluruh isi paket: Rp2.999.999 untuk tahun pertama, tanpa tambahan apa pun.",
 };
 
 export const LEADS = {
@@ -133,7 +133,7 @@ export const SECTORS = {
 
 export const SHOP = {
     title: "Toko online",
-    lead: "Pembeli tidak perlu menunggu balasan. Mereka bisa memilih produk, membayar, dan melacak pesanan langsung dari website Anda, tanpa biaya pengembangan tambahan.",
+    lead: "Pembeli tidak perlu menunggu balasan. Pembeli bisa memilih produk, membayar, dan melacak pesanan langsung dari website Anda, tanpa biaya pengembangan tambahan.",
     img: shopImg,
     imgAlt: "Alur belanja di ponsel: produk, keranjang, pembayaran, status pesanan",
     items: [
@@ -227,7 +227,7 @@ export const FAQ_HEAD = { title: "Tanya jawab" };
 
 export const FINAL = {
     title: "Kirim “WEBSITE” ke WhatsApp kami",
-    lead: "Dapatkan rekomendasi desain gratis untuk bisnis Anda. Atau isi persetujuan di bawah ini untuk memulai.",
+    lead: "Dapatkan rekomendasi desain gratis untuk bisnis Anda. Atau isi bagian Persetujuan penawaran untuk memulai.",
 };
 
 export const APPROVAL = {
