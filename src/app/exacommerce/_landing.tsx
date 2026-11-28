@@ -93,6 +93,7 @@ export function Showcase({ steps }: { steps: ShowStep[] }) {
                         </span>
                         <h3>{s.t}</h3>
                         <p>{rich(s.d)}</p>
+                        {s.note && <small className="note">{s.note}</small>}
                     </li>
                 ))}
             </ol>
@@ -113,6 +114,7 @@ export function Showcase({ steps }: { steps: ShowStep[] }) {
                     body: (
                         <>
                             <p>{rich(s.d)}</p>
+                            {s.note && <small className="note">{s.note}</small>}
                             <div className="shot">
                                 <Shot src={s.img} alt={s.alt} sizes="100vw" />
                             </div>

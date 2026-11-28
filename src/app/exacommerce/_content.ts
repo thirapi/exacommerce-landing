@@ -237,7 +237,7 @@ export const LP_HERO = {
 };
 
 /** Satu langkah Etalase: gambar komposisi UI asli (bingkai browser + panel diperbesar, tanpa ilustrasi buatan). */
-export type ShowStep = { t: string; d: string; img: StaticImageData; alt: string };
+export type ShowStep = { t: string; d: string; img: StaticImageData; alt: string; /** Keterangan kecil, mis. penanda contoh. */ note?: string };
 
 export const SHOWCASE = {
     title: "Dari kunjungan pertama sampai permintaan penawaran",
@@ -254,13 +254,14 @@ export const SHOWCASE = {
             t: "Katalog yang mudah dicari",
             d: "Kategori dan pencarian membantu pembeli menemukan produk sendiri. Harga boleh ditampilkan, atau ditandai “On request”.",
             img: etalaseKatalogImg,
-            alt: "Katalog produk Coco Katapiang dan halaman Coconut Briquettes dengan harga on request",
+            alt: "Katalog Coco Katapiang dengan filter kategori dan pencarian, hasil pencarian copra, dan halaman produk dengan harga on request",
         },
         {
             t: "Permintaan penawaran masuk saat Anda tidur",
-            d: "Formulir minta penawaran dan tombol WhatsApp terbuka 24 jam. ==Besok pagi Anda tinggal membalas.==",
+            d: "Formulir minta penawaran terbuka 24 jam, dan setiap permintaan masuk sebagai notifikasi. ==Besok pagi Anda tinggal membalas.==",
             img: etalasePermintaanImg,
-            alt: "Formulir permintaan penawaran Coco Katapiang dan contoh notifikasi permintaan baru",
+            alt: "Formulir permintaan penawaran Coco Katapiang dan daftar notifikasi permintaan baru yang masuk dini hari",
+            note: "Nama dan jam pada notifikasi adalah contoh.",
         },
         {
             t: "Harga dan foto selalu terbaru",
