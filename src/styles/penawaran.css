@@ -78,6 +78,11 @@
 .cx.cx-proposal .cx-clients b { font-size: clamp(18px, 1.8vw, 20px); letter-spacing: -0.01em; }
 .cx.cx-proposal .cx-clients a { color: var(--blue-ink); }
 
+/* Yang perlu Anda siapkan: daftar bernomor (sama dengan landing), bukan pil */
+.cx.cx-proposal .cx-needs ol { margin-top: 14px; display: grid; gap: 12px; counter-reset: need; }
+.cx.cx-proposal .cx-needs li { counter-increment: need; display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; padding: 0; border: 0; border-radius: 0; background: none; }
+.cx.cx-proposal .cx-needs li::before { content: counter(need); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 14px; font-weight: 700; }
+
 /* Tabel sektor */
 .cx.cx-proposal .cx-table thead th { border-bottom: 1px solid var(--line); }
 .cx.cx-proposal .cx-table td.how { color: var(--blue-ink); }

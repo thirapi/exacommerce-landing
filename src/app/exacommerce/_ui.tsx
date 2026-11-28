@@ -145,11 +145,11 @@ export function Needs({ title, items }: { title: string; items: string[] }) {
     return (
         <div className="cx-needs">
             <b>{title}</b>
-            <ul>
+            <ol>
                 {items.map((n) => (
                     <li key={n}>{n}</li>
                 ))}
-            </ul>
+            </ol>
         </div>
     );
 }
@@ -161,7 +161,7 @@ export function Templates({ items, note, more }: { items: Template[]; note: stri
                 {items.map((t) => (
                     <li key={t.name}>
                         <a href={`https://${t.domain}`} target="_blank" rel="noopener">
-                            <Image src={t.img} alt={`Templat ${t.name}`} sizes="(min-width: 720px) 540px, 100vw" placeholder="blur" />
+                            <Image src={t.img} alt={`Contoh desain ${t.name}`} sizes="(min-width: 720px) 540px, 100vw" placeholder="blur" />
                             <span className="meta">
                                 <b>{t.name}</b>
                                 <span>{t.kind}</span>

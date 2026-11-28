@@ -28,7 +28,7 @@ export const COVER = {
     lead: "Satu paket website & toko online untuk produsen, distributor, grosir, pemasok, dan pelaku usaha di berbagai sektor. Kami yang membangun, Anda tinggal menerima pesanan.",
     price: "**Rp2.999.999** untuk tahun pertama, semua termasuk.",
     img: heroImg,
-    imgAlt: "Templat Kopitera di laptop dan ponsel",
+    imgAlt: "Contoh desain Kopitera di laptop dan ponsel",
     salesLabel: "Sales Anda",
     teamLabel: "Hubungi",
 };
@@ -83,7 +83,7 @@ export const INCLUDED = {
         { t: "Tombol WhatsApp", d: "Satu ketukan, pembeli terhubung ke tim penjualan Anda." },
         { t: "Muncul di Google", d: "SEO dasar, peta situs, dan Google Search Console kami siapkan." },
         { t: "Kami isi kontennya", d: "Teks, foto, dan produk Anda kami masukkan dan rapikan." },
-        { t: "Bisa diedit sendiri", d: "Ubah harga atau foto lewat editor, tanpa koding. Tim Anda kami latih." },
+        { t: "Harga dan foto selalu terbaru", d: "Ganti harga atau foto lewat editor, tanpa koding. Tim Anda kami latih." },
         { t: "Toko online", d: "Keranjang belanja; pembeli memesan dan menyelesaikan pembelian sendiri." },
         { t: "Transfer bank & QRIS", d: "Metode pembayaran yang paling akrab bagi pembeli Indonesia." },
         { t: "Ongkir otomatis", d: "Biaya kirim dihitung otomatis sesuai alamat tujuan pembeli." },
@@ -107,7 +107,7 @@ export const RESPONSIVE = {
     title: "Tampilan di ponsel & laptop",
     lead: "Kebanyakan pembeli pertama kali membuka website Anda dari ponsel. Karena itu setiap halaman kami rancang untuk layar kecil lebih dulu, lalu kami sempurnakan untuk tablet dan laptop.",
     img: responsiveImg,
-    imgAlt: "Templat Kopitera di monitor, laptop, tablet, dan ponsel",
+    imgAlt: "Contoh desain Kopitera di monitor, laptop, tablet, dan ponsel",
     lang: "**Bahasa: Indonesia & Inggris.** Satu website untuk pembeli lokal dan pembeli luar negeri, tanpa perlu dua website terpisah. Penting bagi eksportir dan pemasok yang melayani pembeli asing.",
 };
 
@@ -157,8 +157,8 @@ export const PORTFOLIO = {
 };
 
 export const TPL = {
-    title: "Templat",
-    lead: "Pilih templat yang paling dekat dengan bisnis Anda. Kami sesuaikan dengan merek, warna, dan produk Anda.",
+    title: "Contoh arah desain",
+    lead: "Contoh arah desain untuk industri berbeda. Website Anda tetap disesuaikan dengan logo, warna, foto, dan produk Anda sendiri, bukan templat mentah.",
     callout: "Industri Anda belum ada? Manufaktur, suplemen, konstruksi: apa pun bisnisnya, kami rancang tampilan yang pas untuk pembeli Anda.",
 };
 
@@ -171,7 +171,7 @@ export const PROCESS = {
         { when: "Minggu 2", t: "Desain & pembangunan", d: "Website dibangun dan diisi. Anda meninjau dan meminta revisi." },
         { when: "Minggu 3", t: "Uji, pelatihan & peluncuran", d: "Kami uji semua halaman dan formulir, melatih tim Anda, lalu website resmi tayang." },
     ],
-    needsTitle: "Yang kami perlukan dari Anda",
+    needsTitle: "Yang perlu Anda siapkan",
     needs: ["Logo & materi merek", "Daftar produk & foto", "Satu penanggung jawab proyek", "2 jam untuk pelatihan"],
     after: "Setelah tayang, hosting, pemeliharaan, dan keamanan berjalan sepanjang masa paket, dan tim Anda sudah kami latih untuk mengelola konten sendiri.",
 };

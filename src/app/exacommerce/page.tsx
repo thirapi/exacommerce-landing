@@ -4,7 +4,7 @@ import { Marquee } from "@/components/marquee";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { kern, rich } from "@/lib/rich";
 import { formatWhatsapp, WA_NUMBER } from "@/lib/whatsapp";
-import { CLOSE, FAQ, FAQ_HEAD, LP_HERO, LP_STICKY, META, NAV, NEEDS, PACKAGE, PRICE_SEC, SHOWCASE, SITES, STEPS, LP_TEMPLATE_NOTE, LP_TEMPLATES, TPL, WA } from "./_content";
+import { CLOSE, FAQ, FAQ_HEAD, LP_HERO, LP_STICKY, META, NAV, NEEDS, PACKAGE, PRICE_SEC, SHOWCASE, SITES, STEPS, LP_TEMPLATES, TEMPLATE_NOTE, TPL, WA } from "./_content";
 import { Brand, ExaCommerceMark, Faq, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
 import { Motion } from "./_motion/motion";
 import "@/styles/exacommerce.css";
@@ -123,7 +123,7 @@ export default function ExaCommercePage() {
                             <h2>{TPL.title}</h2>
                             <p>{TPL.lead}</p>
                         </div>
-                        <Templates items={LP_TEMPLATES} note={LP_TEMPLATE_NOTE} />
+                        <Templates items={LP_TEMPLATES} note={TEMPLATE_NOTE} />
                         <WaBtn message={WA.template} cta="template" number={wa}>
                             Diskusikan desain via WhatsApp
                         </WaBtn>

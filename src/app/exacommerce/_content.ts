@@ -70,7 +70,8 @@ export const TEMPLATES: Template[] = [
     { name: "Silk & Stone", kind: "Tekstil & fesyen", domain: "exantara.com/textile", img: silkImg },
     { name: "Haven", kind: "Ritel & furnitur", domain: "exantara.com/retail", img: havenImg },
 ];
-export const TEMPLATE_NOTE = "Templat memakai merek contoh, bukan klien.";
+/** Catatan di bawah contoh desain (landing & proposal). */
+export const TEMPLATE_NOTE = "Contoh memakai merek fiktif, bukan klien.";
 
 /** Kontak sales sesuai PDF. Landing publik memakai nomor tim Exantara (WA_NUMBER); proposal memakai sales dari ref (penawaran/_data.ts). */
 export const SALES = { name: "Syahrul Hanafi", whatsapp: "6285156497078" };
@@ -326,7 +327,6 @@ export const CLOSE = {
  * Contoh arah desain di landing: 4 templat PDF + Elite Brew dari exantara.com/tema. Proposal tetap 4 (mengikuti PDF).
  * Di landing tidak disebut "templat" supaya tidak terkesan website jadi-jadian: tiap website disesuaikan dengan merek klien.
  */
-export const LP_TEMPLATE_NOTE = "Contoh memakai merek fiktif, bukan klien.";
 export const LP_TEMPLATES: Template[] = [
     ...TEMPLATES,
     { name: "Elite Brew", kind: "Roastery & perlengkapan kopi", domain: "exantara.com/roastery", img: eliteImg },
