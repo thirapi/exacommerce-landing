@@ -240,7 +240,7 @@ export const LP_HERO = {
 export type ShowStep = { t: string; d: string; img: StaticImageData; alt: string };
 
 export const SHOWCASE = {
-    title: "Etalase yang bekerja seharian",
+    title: "Dari kunjungan pertama sampai permintaan penawaran",
     lead: "Contoh pada langkah 1–5 berasal dari website asli **Coco Katapiang**, produsen kopra, arang tempurung, dan briket kelapa dari Padang Pariaman. Exa Commerce membangun website Coco Katapiang, yang kini menerima pembeli dari dalam dan luar negeri.",
     // 1–3 dari sisi pembeli, 4–5 dari sisi pemilik. Judul menyebut hasil, bukan tugas.
     steps: [
@@ -248,7 +248,7 @@ export const SHOWCASE = {
             t: "Satu website, dua bahasa",
             d: "Pembeli asing membaca bahasa Inggris, pembeli lokal bahasa Indonesia, dengan foto dan cerita usaha yang sama. Pindah bahasa cukup satu klik.",
             img: etalaseBahasaImg,
-            alt: "Website Coco Katapiang dalam bahasa Inggris dan Indonesia, dengan menu pilihan bahasa",
+            alt: "Website Coco Katapiang berdampingan dalam bahasa Indonesia dan bahasa Inggris, dengan pilihan bahasa",
         },
         {
             t: "Katalog yang mudah dicari",
