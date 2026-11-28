@@ -283,11 +283,23 @@ export const SHOWCASE = {
     toast: { title: "Permintaan penawaran baru", body: "Coconut Briquettes", tag: "Contoh" },
 };
 
+/** Sisi pemilik: judul menyebut hasil (selalu terbaru, tahu yang dicari), bukan tugas ("ubah sendiri", "pantau"). */
 export const OWNER = {
-    title: "Dari sisi Anda: urus sendiri, tanpa koding",
+    title: "Dari sisi Anda: selalu terbaru, selalu terpantau",
     items: [
-        { t: EDITOR.items[0].t, d: EDITOR.lead, img: editorImg, alt: EDITOR.imgAlt },
-        { t: "Pantau dari ponsel & dasbor", d: `${MOBILE.lead} ${DASHBOARD.lead}`, img: dashboardImg, alt: DASHBOARD.imgAlt, note: DASHBOARD.note },
+        {
+            t: "Harga dan foto selalu terbaru",
+            d: "Ganti teks, foto, atau harga langsung dari halamannya, tanpa koding dan tanpa menunggu kami. Perubahan langsung tayang.",
+            img: editorImg,
+            alt: EDITOR.imgAlt,
+        },
+        {
+            t: "Tahu produk mana yang paling dicari",
+            d: "Jumlah pengunjung, tren harian, dan halaman yang paling sering dibuka, dari dasbor maupun ponsel. Keputusan pemasaran jadi berdasarkan data.",
+            img: dashboardImg,
+            alt: DASHBOARD.imgAlt,
+            note: DASHBOARD.note,
+        },
     ],
 };
 
