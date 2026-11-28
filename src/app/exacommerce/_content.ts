@@ -106,7 +106,7 @@ export const META = {
 export const WA = {
     hero: "Halo Exa Commerce, saya mau konsultasi website & toko online.",
     price: "Halo Exa Commerce, saya mau ambil paket Rp2.999.999.",
-    template: "Halo Exa Commerce, saya tertarik dengan templat website kalian.",
+    template: "Halo Exa Commerce, saya mau diskusi desain website untuk usaha saya.",
     final: "WEBSITE",
 };
 
@@ -173,8 +173,8 @@ export const INCLUDED = {
 };
 
 export const TPL = {
-    title: "Mulai dari templat",
-    lead: "Kami sesuaikan dengan merek, warna, dan produk Anda. Industri belum ada? Kami rancang khusus.",
+    title: "Contoh arah desain",
+    lead: "Lima contoh arah desain untuk industri berbeda. Website Anda tetap disesuaikan dengan logo, warna, foto, dan produk Anda sendiri, bukan templat mentah. Industri belum ada? Kami rancang khusus.",
 };
 
 export const PORTFOLIO = {
@@ -297,7 +297,7 @@ export const PACKAGE = {
     groups: [
         { t: "Tampil", items: ["Desain sesuai merek", "Domain .com", "Hosting & keamanan", "Pemeliharaan", "Indonesia & Inggris", "SEO & Search Console"] },
         { t: "Jualan", items: ["Katalog produk", "Toko online & keranjang", "Transfer bank & QRIS", "Ongkir otomatis", "Permintaan harga", "Tombol WhatsApp"] },
-        { t: "Urus sendiri", items: ["Editor tanpa koding", "Dasbor pengunjung", "Input konten & pelatihan"] },
+        { t: "Untuk tim Anda", items: ["Editor tanpa koding", "Dasbor pengunjung", "Input konten & pelatihan"] },
     ],
     total: `${PRICE.amount} untuk tahun pertama, semua di atas`,
 };
@@ -322,7 +322,11 @@ export const CLOSE = {
     tagline: "Dicari. Dipercaya. Dihubungi.",
 };
 
-/** Templat di landing: 4 templat PDF + Elite Brew dari exantara.com/tema. Proposal tetap 4 (mengikuti PDF). */
+/**
+ * Contoh arah desain di landing: 4 templat PDF + Elite Brew dari exantara.com/tema. Proposal tetap 4 (mengikuti PDF).
+ * Di landing tidak disebut "templat" supaya tidak terkesan website jadi-jadian: tiap website disesuaikan dengan merek klien.
+ */
+export const LP_TEMPLATE_NOTE = "Contoh memakai merek fiktif, bukan klien.";
 export const LP_TEMPLATES: Template[] = [
     ...TEMPLATES,
     { name: "Elite Brew", kind: "Roastery & perlengkapan kopi", domain: "exantara.com/roastery", img: eliteImg },

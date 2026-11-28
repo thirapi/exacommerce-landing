@@ -199,7 +199,7 @@ export function Templates({ items, note }: { items: Template[]; note: string }) 
                         <a href={`https://${t.domain}`} target="_blank" rel="noopener">
                             <Image
                                 src={t.img}
-                                alt={`Templat ${t.name}`}
+                                alt={`Contoh desain ${t.name}`}
                                 sizes={i === 0 ? "(min-width: 960px) 720px, 100vw" : "(min-width: 960px) 360px, 50vw"}
                                 placeholder="blur"
                             />
