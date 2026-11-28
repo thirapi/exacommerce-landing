@@ -84,13 +84,6 @@ export default function ExaCommercePage() {
                                 </Window>
                             </div>
                         </div>
-                        <nav className="ec-chips" aria-label="Bagian halaman">
-                            {NAV.map((n) => (
-                                <a key={n.href} href={n.href}>
-                                    {n.label}
-                                </a>
-                            ))}
-                        </nav>
                     </div>
                 </section>
 

@@ -187,7 +187,7 @@ export const PRICING = {
     lead: "Kurang dari Rp9 ribu per hari, untuk seluruh isi paket. Tahun berikutnya Rp2.000.000.",
     processTitle: "Tayang dalam sekitar tiga minggu",
     needsTitle: "Yang kami perlukan dari Anda",
-    cta: "Ambil paket Exa Commerce via WhatsApp",
+    cta: "Ambil paket via WhatsApp",
 };
 
 export const FAQ_HEAD = { title: "Pertanyaan yang sering muncul" };

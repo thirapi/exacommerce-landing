@@ -64,6 +64,16 @@
 }
 .ec-btn:hover { background: var(--wa-h); }
 @media (max-width: 359px) { .ec-btn { font-size: 15px; padding: 0 16px; } }
+/* Pengaman layar sempit: tombol boleh turun baris bila tidak muat, tidak pernah melebar keluar layar. */
+@media (max-width: 400px) {
+    .ec-btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding: 10px 16px; gap: 8px; }
+    /* Header & bar bawah: selalu satu baris */
+    .ec-top .ec-btn, .ec-sticky .ec-btn { white-space: nowrap; padding: 0 12px; }
+    .ec-brand span { white-space: nowrap; font-size: 16px; }
+    .ec-top .ec-wrap { gap: 10px; }
+    .ec-top .ec-btn svg { display: none; }
+    .ec-sticky b { font-size: 14px; }
+}
 .ec-btn svg { width: 20px; height: 20px; flex: none; }
 .ec-btn.sm { min-height: 40px; padding: 0 14px; font-size: 15px; gap: 8px; }
 .ec-btn.sm svg { width: 17px; height: 17px; }
@@ -103,14 +113,10 @@
 .ec-hero .price { font-size: 15px; color: var(--muted); max-width: 46ch; padding-top: 16px; border-top: 1px solid var(--line); }
 .ec-hero .price b { color: var(--ink); font-size: 22px; letter-spacing: -0.01em; }
 .ec-hero .shop { position: relative; margin-top: 32px; }
-.ec-chips { display: flex; gap: 8px; overflow-x: auto; margin: 24px calc(var(--gut) * -1) 0; padding: 2px var(--gut); scrollbar-width: none; }
-.ec-chips a:hover { border-color: var(--ink); }
-.ec-chips a { flex: none; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 14px; }
 @media (min-width: 960px) {
     .ec-hero { padding: 56px 0 48px; }
     .ec-hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 56px; align-items: center; }
     .ec-hero .shop { margin-top: 0; }
-    .ec-chips { display: none; }
 }
 
 /* ───── Jendela etalase ───── */
@@ -301,3 +307,9 @@
 /* Marquee: tanda Exa Commerce berbentuk persegi, jadi ukurannya disamakan dengan tinggi huruf (bukan 36×24 milik tanda Exantara). */
 .ec .marquee.marquee .mq-item svg.mq-ec { width: 30px; height: 30px; }
 @media (min-width: 720px) { .ec .marquee.marquee .mq-item svg.mq-ec { width: 44px; height: 44px; } }
+/* HP sangat kecil (≤340px, mis. iPhone SE generasi pertama): header tetap muat satu baris. */
+@media (max-width: 340px) {
+    .ec-brand span { font-size: 15px; }
+    .ec-brand img { width: 24px; height: 24px; }
+    .ec-top .ec-btn { font-size: 13px; padding: 0 10px; }
+}
