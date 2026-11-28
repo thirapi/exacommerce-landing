@@ -51,20 +51,15 @@ export function Motion({ rootId }: { rootId: string }) {
                     onLeaveBack: () => root.classList.remove("is-night"),
                 });
 
-            /* Etalase Bekerja (desktop): langkah aktif mengganti isi jendela dan alamat. Status, jadi juga jalan di reduced motion. */
+            /* Etalase Bekerja (desktop): langkah aktif mengganti gambar. Status, jadi juga jalan di reduced motion. */
             mm.add(DESK, () => {
                 const show = root.querySelector<HTMLElement>("[data-showcase]");
                 if (!show) return;
                 const steps = Array.from(show.querySelectorAll<HTMLElement>("[data-step]"));
                 const frames = Array.from(show.querySelectorAll<HTMLElement>("[data-frame]"));
-                const path = show.querySelector<HTMLElement>(".stage [data-path]");
-                const toast = show.querySelector<HTMLElement>("[data-toast]");
                 const set = (i: number) => {
                     steps.forEach((s, k) => s.classList.toggle("on", k === i));
                     frames.forEach((f, k) => f.classList.toggle("on", k === i));
-                    const st = steps[i];
-                    if (path) path.textContent = st.dataset.path ?? "";
-                    toast?.classList.toggle("on", st.hasAttribute("data-toast-step"));
                 };
                 steps.forEach((s, i) =>
                     ScrollTrigger.create({ trigger: s, start: "top 60%", end: "bottom 60%", onToggle: (self) => self.isActive && set(i) }),

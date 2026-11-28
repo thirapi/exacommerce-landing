@@ -4,8 +4,8 @@ import { Marquee } from "@/components/marquee";
 import { PRODUCTS, productOrigin } from "@/lib/products";
 import { kern, rich } from "@/lib/rich";
 import { formatWhatsapp, WA_NUMBER } from "@/lib/whatsapp";
-import { CLOSE, FAQ, FAQ_HEAD, LP_HERO, LP_STICKY, META, NAV, NEEDS, OWNER, PACKAGE, PRICE_SEC, SHOWCASE, SITES, STEPS, LP_TEMPLATES, TEMPLATE_NOTE, TPL, WA } from "./_content";
-import { Brand, Faq, Owner, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
+import { CLOSE, FAQ, FAQ_HEAD, LP_HERO, LP_STICKY, META, NAV, NEEDS, PACKAGE, PRICE_SEC, SHOWCASE, SITES, STEPS, LP_TEMPLATES, TEMPLATE_NOTE, TPL, WA } from "./_content";
+import { Brand, Faq, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
 import { Motion } from "./_motion/motion";
 import "@/styles/exacommerce.css";
 
@@ -100,9 +100,7 @@ export default function ExaCommercePage() {
                             <h2>{SHOWCASE.title}</h2>
                             <p>{rich(SHOWCASE.lead)}</p>
                         </div>
-                        <Showcase steps={SHOWCASE.steps} toast={SHOWCASE.toast} />
-                        <h3 className="ec-sub">{OWNER.title}</h3>
-                        <Owner items={OWNER.items} />
+                        <Showcase steps={SHOWCASE.steps} />
                     </div>
                 </section>
 

@@ -65,13 +65,16 @@ export function Acc({ items, name, className }: { items: { key: string; head: Re
     );
 }
 
-/** Etalase Bekerja: langkah di kiri, satu jendela menempel di kanan (desktop). Di HP tiap langkah membawa gambarnya sendiri. */
-export function Showcase({ steps, toast }: { steps: ShowStep[]; toast: { title: string; body: string; tag: string } }) {
+/**
+ * Etalase Bekerja: langkah di kiri, gambar menempel di kanan dan berganti mengikuti scroll (desktop);
+ * akordeon di HP. Gambar sudah berupa komposisi bingkai browser, jadi tidak dibungkus Window lagi.
+ */
+export function Showcase({ steps }: { steps: ShowStep[] }) {
     return (
         <div className="ec-show" data-showcase>
             <ol className="steps">
                 {steps.map((s, i) => (
-                    <li key={s.t} data-step={i} data-path={s.path} data-toast-step={s.toast ? "" : undefined} className={i === 0 ? "on" : undefined}>
+                    <li key={s.t} data-step={i} className={i === 0 ? "on" : undefined}>
                         <span className="num" aria-hidden="true">
                             {i + 1}
                         </span>
@@ -97,48 +100,22 @@ export function Showcase({ steps, toast }: { steps: ShowStep[]; toast: { title: 
                     body: (
                         <>
                             <p>{rich(s.d)}</p>
-                            <Window path={s.path}>
+                            <div className="shot">
                                 <Shot src={s.img} alt={s.alt} sizes="100vw" />
-                            </Window>
+                            </div>
                         </>
                     ),
                 }))}
             />
             <div className="stage">
                 <div className="pin">
-                    <Window path={steps[0].path}>
-                        {steps.map((s, i) => (
-                            <div key={s.t} className={i === 0 ? "frame on" : "frame"} data-frame={i}>
-                                <Shot src={s.img} alt={i === 0 ? s.alt : ""} sizes="(min-width: 960px) 760px, 1px" />
-                            </div>
-                        ))}
-                        <div className="ec-toast" data-toast>
-                            <b>{toast.title}</b>
-                            <span>{toast.body}</span>
-                            <small>{toast.tag}</small>
+                    {steps.map((s, i) => (
+                        <div key={s.t} className={i === 0 ? "frame on" : "frame"} data-frame={i}>
+                            <Shot src={s.img} alt={i === 0 ? s.alt : ""} sizes="(min-width: 960px) 800px, 1px" />
                         </div>
-                    </Window>
+                    ))}
                 </div>
             </div>
-        </div>
-    );
-}
-
-export function Owner({ items }: { items: { t: string; d: string; img: StaticImageData; alt: string; note?: string }[] }) {
-    return (
-        <div className="ec-owner">
-            {items.map((it) => (
-                <figure key={it.t}>
-                    <div className="img">
-                        <Image src={it.img} alt={it.alt} sizes="(min-width: 960px) 620px, 100vw" placeholder="blur" />
-                    </div>
-                    <figcaption>
-                        <h3>{it.t}</h3>
-                        <p>{it.d}</p>
-                        {it.note && <small>{it.note}</small>}
-                    </figcaption>
-                </figure>
-            ))}
         </div>
     );
 }

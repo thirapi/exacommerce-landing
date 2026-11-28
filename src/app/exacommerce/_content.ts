@@ -206,10 +206,9 @@ export const STICKY = { title: "Rp2.999.999", sub: "Tahun pertama, semua termasu
    tanpa footer (ditutup marquee tagline), harga ditampilkan per hari, stabilo biru-ungu untuk kalimat penting. */
 
 import homeEnImg from "../../../public/assets/exacommerce/live/coco-home-en.webp";
-import homeIdImg from "../../../public/assets/exacommerce/live/coco-home-id.webp";
-import inquiryImg from "../../../public/assets/exacommerce/live/coco-inquiry.webp";
-import productImg from "../../../public/assets/exacommerce/live/coco-product.webp";
-import storeImg from "../../../public/assets/exacommerce/live/coco-store.webp";
+import etalaseBahasaImg from "../../../public/assets/exacommerce/etalase/1-dua-bahasa.webp";
+import etalaseKatalogImg from "../../../public/assets/exacommerce/etalase/2-katalog.webp";
+import etalasePermintaanImg from "../../../public/assets/exacommerce/etalase/3-permintaan.webp";
 import siteCocoImg from "../../../public/assets/exacommerce/live/site-coco.webp";
 import siteHancocoImg from "../../../public/assets/exacommerce/live/site-hancoco.webp";
 import siteJmImg from "../../../public/assets/exacommerce/live/site-jm.webp";
@@ -237,56 +236,32 @@ export const LP_HERO = {
     imgAlt: "Beranda website Coco Katapiang buatan Exa Commerce",
 };
 
-export type ShowStep = { t: string; d: string; img: StaticImageData; alt: string; path: string; toast?: boolean };
+/** Satu langkah Etalase: gambar komposisi UI asli (bingkai browser + panel diperbesar, tanpa ilustrasi buatan). */
+export type ShowStep = { t: string; d: string; img: StaticImageData; alt: string };
 
 export const SHOWCASE = {
     title: "Etalase yang bekerja seharian",
     lead: "Ini website asli **Coco Katapiang**, produsen kopra, arang tempurung, dan briket kelapa dari Padang Pariaman. Kami yang membangun; mereka menerima pembeli dari dalam dan luar negeri.",
+    // 1–3 dari sisi pembeli, 4–5 dari sisi pemilik. Judul menyebut hasil, bukan tugas.
     steps: [
         {
-            t: "Tampil meyakinkan sejak halaman pertama",
-            d: "Judul yang jelas, angka usaha yang bisa dipercaya, dan tombol WhatsApp di setiap halaman.",
-            img: homeEnImg,
-            alt: "Beranda Coco Katapiang dalam bahasa Inggris",
-            path: "cocokatapiang.com",
-        },
-        {
-            t: "Dua bahasa, satu tombol",
-            d: "Pembeli asing membaca bahasa Inggris, pembeli lokal bahasa Indonesia. Keduanya Anda atur dari editor.",
-            img: homeIdImg,
-            alt: "Beranda Coco Katapiang dalam bahasa Indonesia",
-            path: "cocokatapiang.com",
+            t: "Satu website, dua bahasa",
+            d: "Pembeli asing membaca bahasa Inggris, pembeli lokal bahasa Indonesia, dengan foto dan cerita usaha yang sama. Pindah bahasa cukup satu klik.",
+            img: etalaseBahasaImg,
+            alt: "Website Coco Katapiang dalam bahasa Inggris dan Indonesia, dengan menu pilihan bahasa",
         },
         {
             t: "Katalog yang mudah dicari",
-            d: "Kategori, pencarian, dan urutan produk. Pembeli menemukan yang dicari tanpa harus bertanya dulu.",
-            img: storeImg,
-            alt: "Halaman toko Coco Katapiang berisi katalog produk",
-            path: "cocokatapiang.com/store",
-        },
-        {
-            t: "Harga boleh tidak ditampilkan",
-            d: "Produk bisa bertanda “On request”: pembeli memasukkannya ke daftar permintaan, tim Anda yang menjawab.",
-            img: productImg,
-            alt: "Halaman produk Coconut Briquettes dengan harga on request",
-            path: "cocokatapiang.com/store/product",
+            d: "Kategori dan pencarian membantu pembeli menemukan produk sendiri. Harga boleh ditampilkan, atau ditandai “On request”.",
+            img: etalaseKatalogImg,
+            alt: "Katalog produk Coco Katapiang dan halaman Coconut Briquettes dengan harga on request",
         },
         {
             t: "Permintaan penawaran masuk saat Anda tidur",
-            d: "Formulir minta penawaran terbuka 24 jam. ==Besok pagi Anda tinggal membalas.==",
-            img: inquiryImg,
-            alt: "Formulir permintaan penawaran di website Coco Katapiang",
-            path: "cocokatapiang.com/store/contact",
-            toast: true,
+            d: "Formulir minta penawaran dan tombol WhatsApp terbuka 24 jam. ==Besok pagi Anda tinggal membalas.==",
+            img: etalasePermintaanImg,
+            alt: "Formulir permintaan penawaran Coco Katapiang dan contoh notifikasi permintaan baru",
         },
-    ] as ShowStep[],
-    toast: { title: "Permintaan penawaran baru", body: "Coconut Briquettes", tag: "Contoh" },
-};
-
-/** Sisi pemilik: judul menyebut hasil (selalu terbaru, tahu yang dicari), bukan tugas ("ubah sendiri", "pantau"). */
-export const OWNER = {
-    title: "Dari sisi Anda: selalu terbaru, selalu terpantau",
-    items: [
         {
             t: "Harga dan foto selalu terbaru",
             d: "Ganti teks, foto, atau harga langsung dari halamannya, tanpa koding dan tanpa menunggu kami. Perubahan langsung tayang.",
@@ -295,11 +270,11 @@ export const OWNER = {
         },
         {
             t: "Tahu produk mana yang paling dicari",
-            d: "Jumlah pengunjung, tren harian, dan halaman yang paling sering dibuka, dari dasbor maupun ponsel. Keputusan pemasaran jadi berdasarkan data.",
+            d: "Jumlah pengunjung, tren harian, dan halaman yang paling sering dibuka. Keputusan pemasaran jadi berdasarkan data.",
             img: dashboardImg,
             alt: DASHBOARD.imgAlt,
         },
-    ],
+    ] as ShowStep[],
 };
 
 export type SiteCard = Client & { img: StaticImageData };

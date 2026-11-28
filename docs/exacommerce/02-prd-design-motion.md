@@ -17,6 +17,7 @@
 > - Hero dua kolom: judul, lead, 4 poin centang biru (fakta paket), harga, tombol di kiri; jendela situs Coco Katapiang di kanan; baris "Website klien kami" (nama klien, tanpa angka).
 > - Latar mendekati putih (`#F7F8FC` → `#FFFFFF` → `#EFEDFB`) lalu navy; isi paket jadi tiga kartu putih berbingkai tipis; penutup jadi kotak CTA biru tua → ungu di dalam bagian navy.
 > - HP mengikuti pola yang sama: Etalase Bekerja dan Isi Paket jadi akordeon berbingkai (satu terbuka, daftar bercentang). Galeri klien di HP digeser manual dengan petunjuk "Geser ke samping…"; scroll ter-pin hanya di desktop.
+> - Etalase Bekerja = 5 gambar komposisi UI asli (bingkai browser + panel diperbesar, gaya `editor.webp`; tidak memakai ilustrasi 3D / gambar AI): 1 dua bahasa, 2 katalog & "On request", 3 permintaan penawaran (notifikasi berlabel "Contoh"), 4 editor, 5 dasbor. Sumber komposisi 1–3: tangkapan cocokatapiang.com (27–28 Nov 2026), di `public/assets/exacommerce/etalase/`. Sub-bagian "Dari sisi Anda" dilebur ke langkah 4–5.
 
 ---
 
