@@ -245,7 +245,7 @@ export const SHOWCASE = {
     steps: [
         {
             t: "Tampil meyakinkan sejak halaman pertama",
-            d: "Video di beranda, produk yang jelas, dan tombol WhatsApp di setiap halaman.",
+            d: "Judul yang jelas, angka usaha yang bisa dipercaya, dan tombol WhatsApp di setiap halaman.",
             img: homeEnImg,
             alt: "Beranda Coco Katapiang dalam bahasa Inggris",
             path: "cocokatapiang.com",
@@ -258,8 +258,8 @@ export const SHOWCASE = {
             path: "cocokatapiang.com",
         },
         {
-            t: "Katalog yang siap dipesan",
-            d: "Kategori, pencarian, dan keranjang. Pembayaran transfer bank & QRIS, ongkir dihitung otomatis.",
+            t: "Katalog yang mudah dicari",
+            d: "Kategori, pencarian, dan urutan produk. Pembeli menemukan yang dicari tanpa harus bertanya dulu.",
             img: storeImg,
             alt: "Halaman toko Coco Katapiang berisi katalog produk",
             path: "cocokatapiang.com/store",
