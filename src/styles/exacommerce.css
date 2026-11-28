@@ -71,7 +71,6 @@
     .ec-top .ec-btn, .ec-sticky .ec-btn { white-space: nowrap; padding: 0 12px; }
     .ec-brand span { white-space: nowrap; font-size: 16px; }
     .ec-top .ec-wrap { gap: 10px; }
-    .ec-top .ec-btn svg { display: none; }
     .ec-sticky b { font-size: 14px; }
 }
 .ec-btn svg { width: 20px; height: 20px; flex: none; }
@@ -307,9 +306,8 @@
 /* Marquee: tanda Exa Commerce berbentuk persegi, jadi ukurannya disamakan dengan tinggi huruf (bukan 36×24 milik tanda Exantara). */
 .ec .marquee.marquee .mq-item svg.mq-ec { width: 30px; height: 30px; }
 @media (min-width: 720px) { .ec .marquee.marquee .mq-item svg.mq-ec { width: 44px; height: 44px; } }
-/* HP sangat kecil (≤340px, mis. iPhone SE generasi pertama): header tetap muat satu baris. */
-@media (max-width: 340px) {
-    .ec-brand span { font-size: 15px; }
-    .ec-brand img { width: 24px; height: 24px; }
-    .ec-top .ec-btn { font-size: 13px; padding: 0 10px; }
+/* Header HP: tombol cukup ikon WhatsApp + "Chat" supaya tidak mepet dengan nama.
+   Kata "WhatsApp" disembunyikan secara visual saja; pembaca layar tetap membaca "Chat WhatsApp". */
+@media (max-width: 959px) {
+    .ec-top .wa-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }

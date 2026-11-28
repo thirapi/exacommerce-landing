@@ -54,7 +54,7 @@ export default function ExaCommercePage() {
                         ))}
                     </nav>
                     <WaBtn message={WA.hero} cta="top" number={wa} size="sm">
-                        Chat WhatsApp
+                        Chat<span className="wa-word"> WhatsApp</span>
                     </WaBtn>
                 </div>
             </header>
