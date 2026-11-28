@@ -17,6 +17,19 @@ export function Brand() {
     );
 }
 
+/** Tanda Exa Commerce putih (huruf E + titik dari exacommerce-mark.svg, tanpa kotak biru) untuk marquee. */
+export function ExaCommerceMark() {
+    return (
+        <svg className="mq-ec" viewBox="14 11 40 42" aria-hidden="true">
+            <rect x="17" y="14" width="9" height="36" rx="2.5" />
+            <rect x="17" y="14" width="30" height="9" rx="2.5" />
+            <rect x="17" y="27.5" width="17" height="9" rx="2.5" />
+            <rect x="17" y="41" width="30" height="9" rx="2.5" />
+            <circle cx="45.5" cy="32" r="5" opacity="0.6" />
+        </svg>
+    );
+}
+
 export function WaBtn({ message, cta, number, children, size }: { message: string; cta: string; number: string; children: ReactNode; size?: "sm" }) {
     return (
         <WaLink className={size ? `ec-btn ${size}` : "ec-btn"} message={message} cta={cta} number={number} icon>

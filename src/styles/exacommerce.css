@@ -296,3 +296,7 @@
 @media (prefers-reduced-motion: reduce) {
     .ec *, .ec *::before, .ec *::after { transition: none !important; }
 }
+
+/* Marquee: tanda Exa Commerce berbentuk persegi, jadi ukurannya disamakan dengan tinggi huruf (bukan 36×24 milik tanda Exantara). */
+.ec .marquee.marquee .mq-item svg.mq-ec { width: 30px; height: 30px; }
+@media (min-width: 720px) { .ec .marquee.marquee .mq-item svg.mq-ec { width: 44px; height: 44px; } }

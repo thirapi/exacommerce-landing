@@ -5,7 +5,7 @@ import { PRODUCTS, productOrigin } from "@/lib/products";
 import { kern, rich } from "@/lib/rich";
 import { formatWhatsapp, WA_NUMBER } from "@/lib/whatsapp";
 import { CLOSE, FAQ, FAQ_HEAD, LP_HERO, LP_STICKY, META, NAV, NEEDS, PACKAGE, PRICE_SEC, SHOWCASE, SITES, STEPS, LP_TEMPLATE_NOTE, LP_TEMPLATES, TPL, WA } from "./_content";
-import { Brand, Faq, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
+import { Brand, ExaCommerceMark, Faq, Package, Shot, Showcase, SitesRail, StickyBar, Templates, WaBtn, Weeks, Window } from "./_landing";
 import { Motion } from "./_motion/motion";
 import "@/styles/exacommerce.css";
 
@@ -199,7 +199,7 @@ export default function ExaCommercePage() {
             </main>
 
             <div className="ec-end">
-                <Marquee text={CLOSE.tagline} />
+                <Marquee text={CLOSE.tagline} mark={<ExaCommerceMark />} />
             </div>
             <StickyBar price={LP_STICKY.title} label={LP_STICKY.label} message={WA.hero} number={wa} />
         </div>
