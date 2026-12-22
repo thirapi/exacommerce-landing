@@ -26,6 +26,8 @@ export type Qa = { q: string; a: string };
 
 export const PRICE = {
     amount: "Rp2.999.999",
+    /** Harga normal yang dicoret di landing (permintaan 8 Des 2026). */
+    original: "Rp5.000.000",
     first: "Tahun pertama",
     /** Harga ditampilkan per hari, bukan per bulan (aturan 19 Nov). Rp2.999.999 / 365 ≈ Rp8.217. */
     perDay: "Kurang dari Rp9 ribu per hari.",
@@ -73,8 +75,6 @@ export const TEMPLATES: Template[] = [
 /** Catatan di bawah contoh desain (landing & proposal). */
 export const TEMPLATE_NOTE = "Contoh memakai merek fiktif, bukan klien.";
 
-/** Kontak sales sesuai PDF. Landing publik memakai nomor tim Exantara (WA_NUMBER); proposal memakai sales dari ref (penawaran/_data.ts). */
-export const SALES = { name: "Syahrul Hanafi", whatsapp: "6285156497078" };
 
 export type Client = { name: string; kind: string; domain: string };
 export const CLIENTS: Client[] = [
@@ -99,7 +99,7 @@ export const FAQ: Qa[] = [
 /* ───────── Katalog (landing publik) ───────── */
 
 export const META = {
-    title: "Exa Commerce · Toko Anda, buka 24 jam.",
+    title: "Exa Commerce · Tinggal terima pesanan, sisanya kami urus",
     description:
         "Website & toko online untuk bisnis Indonesia. Kami yang membangun, Anda tinggal menerima pesanan. Rp2.999.999 tahun pertama, domain, hosting & pemeliharaan sudah termasuk.",
 };
@@ -191,7 +191,7 @@ export const PRICING = {
     cta: "Ambil paket via WhatsApp",
 };
 
-export const FAQ_HEAD = { title: "Pertanyaan yang sering muncul" };
+export const FAQ_HEAD = { title: "Pertanyaan yang sering muncul", aside: "Belum menemukan jawabannya? Tanyakan langsung, kami balas lewat WhatsApp.", cta: "Tanya via WhatsApp" };
 
 export const FINAL = {
     title: "Kirim “WEBSITE” ke WhatsApp kami",
@@ -206,7 +206,10 @@ export const STICKY = { title: "Rp2.999.999", sub: "Tahun pertama, semua termasu
    Fakta tetap dari konstanta di atas. Aturan sesi 19 Nov tetap berlaku: tanpa "by Exantara" di header,
    tanpa footer (ditutup marquee tagline), harga ditampilkan per hari, stabilo biru-ungu untuk kalimat penting. */
 
-import homeEnImg from "../../../public/assets/exacommerce/live/coco-home-en.webp";
+import heroMiringImg from "../../../public/assets/exacommerce/hero/beranda-miring.webp";
+import heroKartuImg from "../../../public/assets/exacommerce/hero/kartu.webp";
+import heroMintaImg from "../../../public/assets/exacommerce/hero/minta.webp";
+import heroProdukImg from "../../../public/assets/exacommerce/hero/produk.webp";
 import etalaseBahasaImg from "../../../public/assets/exacommerce/etalase/1-dua-bahasa.webp";
 import etalaseKatalogImg from "../../../public/assets/exacommerce/etalase/2-katalog.webp";
 import etalasePermintaanImg from "../../../public/assets/exacommerce/etalase/3-permintaan.webp";
@@ -217,24 +220,41 @@ import siteKokitopiaImg from "../../../public/assets/exacommerce/live/site-kokit
 import siteSpjImg from "../../../public/assets/exacommerce/live/site-spj.webp";
 
 export const NAV = [
-    { href: "#etalase", label: "Cara kerja" },
+    { href: "#platform", label: "Platform" },
     { href: "#klien", label: "Situs klien" },
-    { href: "#paket", label: "Isi paket" },
+    { href: "#etalase", label: "Studi kasus" },
     { href: "#harga", label: "Harga" },
     { href: "#tanya", label: "Tanya jawab" },
 ];
 
 export const LP_HERO = {
-    title: "Toko Anda, buka 24 jam.",
-    lead: "Website & toko online untuk semua sektor. Kami yang membangun, ==Anda tinggal menerima pesanan.==",
+    title: "Tinggal terima pesanan, sisanya kami urus",
+    /** Posisi ala Expatify ke Shopify: Exa Commerce = tim pengerja, Exantara = platformnya. Header tetap "Exa Commerce". */
+    lead: "Kami **tim resmi Exantara** yang membangun website & toko online untuk usaha di semua sektor, dari desain, domain, dan input produk sampai pelatihan tim Anda.",
     price: PRICE.amount,
+    priceWas: PRICE.original,
     priceNote: "untuk tahun pertama, ==kurang dari Rp9 ribu per hari==. Domain, hosting, toko online, dan pemeliharaan sudah termasuk.",
     cta: "Konsultasi gratis via WhatsApp",
     /** Poin centang di hero (gaya halaman produk Mekari): semuanya fakta paket. */
-    points: ["Domain .com, hosting & pemeliharaan termasuk", "Toko online, transfer bank & QRIS", "Tampil dua bahasa, Indonesia & Inggris", "Tayang dalam sekitar tiga minggu"],
+    /** Bahasa awam, tanpa istilah teknis (hosting, domain) di poin pertama. 10 bahasa = SUPPORTED_LOCALES (src/constants/locales.ts). */
+    points: ["Alamat website .com, server, dan perawatan sudah termasuk", "Toko online yang menerima transfer bank & QRIS", "Bisa tampil dalam 10 bahasa, termasuk Indonesia & Inggris", "Siap dipakai dalam sekitar tiga minggu"],
     domain: "cocokatapiang.com",
-    img: homeEnImg,
-    imgAlt: "Beranda website Coco Katapiang buatan Exa Commerce",
+    /**
+     * Gambar hero tajam di semua ukuran: semua tangkapan diambil langsung dari cocokatapiang.com (22 Des 2026) per elemen
+     * dengan deviceScaleFactor 2–3, disajikan next/image (srcset, kualitas 90). Kemiringan jendela di-render KE DALAM gambar
+     * (browser headless 3×, latar transparan), bukan transform CSS, supaya tidak di-resample jadi buram.
+     */
+    img: heroMiringImg,
+    imgAlt: "Beranda website Coco Katapiang buatan Exa Commerce, dalam jendela browser",
+    /** Panel yang "keluar" dari layar (pola hero Expatify). `m: false` = disembunyikan di HP supaya dua panel lain cukup besar. */
+    cards: [
+        { key: "produk", img: heroProdukImg, alt: "Halaman produk Copra Regular Grade dengan harga on request dan tombol Add to Inquiry", m: true },
+        { key: "kartu", img: heroKartuImg, alt: "Kartu produk Coconut Briquettes di katalog, dengan tombol Add to Inquiry", m: false },
+        { key: "minta", img: heroMintaImg, alt: "Formulir permintaan penawaran untuk pembeli", m: true },
+    ],
+    /** Tanda platform di lingkaran (padanan logo Shopify di hero Expatify). */
+    platformLabel: "Dibangun di platform Exantara",
+    note: "Tangkapan layar cocokatapiang.com, Desember 2026.",
 };
 
 /** Satu langkah Etalase: gambar komposisi UI asli (bingkai browser + panel diperbesar, tanpa ilustrasi buatan). */
@@ -282,7 +302,7 @@ export const SHOWCASE = {
 export type SiteCard = Client & { img: StaticImageData };
 export const SITES = {
     title: "Situs yang sudah kami bangun",
-    lead: "Kunjungi website kelima klien kami dan nilai sendiri hasilnya.",
+    lead: "Semuanya berjalan di platform Exantara. Kunjungi website kelima klien kami dan nilai sendiri hasilnya.",
     items: [
         { ...CLIENTS[0], img: siteCocoImg },
         { ...CLIENTS[1], img: siteHancocoImg },
@@ -306,6 +326,7 @@ export const PACKAGE = {
 export const PRICE_SEC = {
     title: "Harga",
     amount: PRICE.amount,
+    was: PRICE.original,
     first: "tahun pertama",
     perDay: "==Kurang dari Rp9 ribu per hari==, semua sudah termasuk. Satu pelanggan baru sudah menutupnya.",
     renewal: `Tahun berikutnya ${PRICE.renewal}/tahun: domain, hosting, pemeliharaan, dan keamanan tetap aktif.`,
@@ -332,6 +353,91 @@ export const LP_TEMPLATES: Template[] = [
     { name: "Elite Brew", kind: "Roastery & perlengkapan kopi", domain: "exantara.com/roastery", img: eliteImg },
 ];
 
+/* ───────── Posisi terhadap Exantara (pola Expatify ke Shopify) ───────── */
+
+/** Section "Platform": membedakan apa yang disediakan platform dan apa yang dikerjakan tim. */
+export const PLATFORM = {
+    title: "Platformnya Exantara, pengerjaannya kami",
+    lead: "Exantara adalah platform website dan toko online untuk usaha Indonesia, yang bisa dipakai sendiri mulai dari paket gratis. Exa Commerce adalah tim Exantara yang mengerjakannya untuk Anda.",
+    sides: [
+        {
+            t: "Exantara, platformnya",
+            d: "Editor tanpa koding, toko online dengan keranjang, pembayaran transfer bank & QRIS, ongkir otomatis, dua bahasa, dan dasbor pengunjung.",
+        },
+        {
+            t: "Exa Commerce, timnya",
+            d: "Kami merancang sesuai merek, memasang domain .com, memasukkan produk awal, melatih tim Anda, lalu merawat situsnya setelah tayang.",
+        },
+    ] as Item[],
+    link: "Kenali platform Exantara",
+};
+
+/** FAQ landing = FAQ bersama + pertanyaan posisi. Proposal tetap memakai FAQ. JSON-LD & llms.txt mengikuti LP_FAQ. */
+export const LP_FAQ: Qa[] = [
+    ...FAQ.slice(0, 2),
+    {
+        q: "Apa bedanya dengan daftar sendiri di Exantara?",
+        a: "Di Exantara Anda bisa membuat website sendiri, mulai dari paket gratis. Dengan Exa Commerce, tim kami yang mengerjakan desain, domain, input produk, dan pelatihan, lalu merawat situsnya setelah tayang.",
+    },
+    ...FAQ.slice(2).map((f) =>
+        f.q === "Sebagian pembeli kami dari luar negeri."
+            ? { q: "Pembeli kami ada yang dari luar negeri. Bisa?", a: "Bisa. Website dapat tampil dalam beberapa bahasa sekaligus, misalnya Indonesia dan Inggris, dengan pilihan hingga 10 bahasa. Pembeli tinggal memilih bahasanya." }
+            : f,
+    ),
+];
+
+/** Proses landing: tiga minggu, satu langkah per tahap (tanpa "Minggu 1" ganda). */
+export const LP_STEPS = [
+    { when: "Minggu 1", t: "Kenalan & kumpulkan materi", d: "Kami pelajari usaha, produk, dan pembeli Anda. Anda kirim logo, foto, dan daftar produk." },
+    { when: "Minggu 2", t: "Kami bangun, Anda tinjau", d: "Website dan toko dibangun. Anda melihat hasilnya dan memberi masukan." },
+    { when: "Minggu 3", t: "Uji, latih, tayang", d: "Semua diuji, tim Anda dilatih sekitar 2 jam, lalu website tayang." },
+];
+
+export const FOOTER = {
+    about: "Layanan pembuatan website & toko online dari Exantara, untuk usaha di semua sektor.",
+    navTitle: "Halaman",
+    contactTitle: "Hubungi",
+    platformTitle: "Platform",
+    poweredBy: "Dibangun di platform Exantara",
+    consult: "Konsultasi gratis",
+    themes: "Lihat contoh tema",
+};
+
+/** Harga: SATU paket, dijelaskan per tahun (tahun pertama vs tahun berikutnya), satu tombol. */
+export const PLANS = {
+    title: "Harga",
+    lead: "Satu paket, semua termasuk. Tanpa biaya tambahan untuk toko online, domain, hosting, atau pemeliharaan.",
+    name: "Website & toko online",
+    years: [
+        { label: "Tahun pertama", was: PRICE.original, amount: PRICE.amount, unit: "", d: "Kurang dari Rp9 ribu per hari. Termasuk desain, pembangunan, input konten, dan pelatihan." },
+        { label: "Tahun berikutnya", amount: PRICE.renewal, unit: "per tahun", d: "Domain, hosting, pemeliharaan, dan keamanan tetap aktif." },
+    ],
+    includedTitle: "Yang Anda dapatkan",
+    /**
+     * Manfaat ala halaman paket premium (Telegram Premium, X Premium): judul jelas + satu kalimat awam, tanpa kelompok.
+     * Isinya sama dengan PACKAGE.groups (fakta paket), hanya ditulis ulang. `i` = ikon.
+     */
+    benefits: [
+        { i: "brush", t: "Desain sesuai merek Anda", d: "Dibuat dari logo, warna, dan foto usaha Anda." },
+        { i: "globe", t: "Alamat website .com sendiri", d: "Nama domain .com untuk usaha Anda, sudah termasuk." },
+        { i: "shield", t: "Selalu online, aman, dan dirawat", d: "Server, keamanan, dan perawatan kami yang urus." },
+        { i: "cart", t: "Toko online lengkap", d: "Katalog produk, keranjang belanja, dan ongkir yang dihitung otomatis." },
+        { i: "card", t: "Terima transfer bank & QRIS", d: "Pembeli bisa langsung membayar pesanannya." },
+        { i: "chat", t: "Minta harga & chat WhatsApp", d: "Pembeli bisa minta penawaran atau menghubungi Anda dari setiap halaman." },
+        { i: "lang", t: "Tampil dalam banyak bahasa", d: "Pilih hingga 10 bahasa, termasuk Indonesia & Inggris." },
+        { i: "search", t: "Mudah ditemukan di Google", d: "Pengaturan SEO dasar dan terhubung ke Google Search Console." },
+        { i: "edit", t: "Ubah sendiri tanpa koding", d: "Ganti teks, foto, dan harga lewat editor kapan saja." },
+        { i: "chart", t: "Lihat jumlah pengunjung", d: "Dasbor berisi jumlah kunjungan dan halaman yang paling sering dibuka." },
+        { i: "teach", t: "Kami isi & ajari tim Anda", d: "Produk awal kami masukkan, lalu tim Anda dilatih sampai bisa." },
+    ],
+    cta: "Ambil paket via WhatsApp",
+    processTitle: PRICING.processTitle,
+    needsTitle: "Yang perlu Anda siapkan",
+};
+
 /** Sticky bar HP: harga per hari, sama dengan ExaPOS & Exa Media. */
 export const LP_STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };
 
+
+/** Kontak sales sesuai PDF. Landing publik memakai nomor tim Exantara (WA_NUMBER); proposal memakai sales dari ref (penawaran/_data.ts). */
+export const SALES = { name: "Syahrul Hanafi", whatsapp: "6285156497078" };
