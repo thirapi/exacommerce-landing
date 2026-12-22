@@ -1,21 +1,23 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import { WaLink } from "@/components/wa-link";
-import { rich } from "@/lib/rich";
+import Link from "next/link";
+import { WaLink } from "./_components/wa-link";
+import { rich } from "./_lib/rich";
 import markImg from "../../public/assets/exacommerce-mark.svg";
-import type { Qa, ShowStep, SiteCard, Template } from "./content";
+import type { Qa, ShowStep, SiteCard, Template } from "./_content";
 
 // Komponen landing Exa Commerce, sistem visual mengikuti Fashora (thirapi.github.io/fashora-landing):
 // putih + panel abu-kebiruan bersudut besar, judul Inter 500 rapat, satu aksen biru Exantara, tombol pil.
 // Semua kelas di bawah .ec (styles/exacommerce.css). Proposal /penawaran tetap memakai _ui.tsx.
-// Semua komponen di sini statis; gerak ditambahkan oleh motion.tsx lewat data-attribute.
+// Semua komponen di sini statis; gerak ditambahkan oleh _motion/* lewat data-attribute.
+// Import relatif (bukan @/app/exacommerce/...) supaya folder ini bisa disalin utuh ke repo demo (exacommerce-landing).
 
 export function Brand() {
     return (
-        <a className="ec-brand" href="#top" aria-label="Exa Commerce, ke atas">
+        <Link className="ec-brand" href="/" aria-label="Exa Commerce, beranda">
             <Image src={markImg} alt="" width={28} height={28} />
             <span translate="no">Exa Commerce</span>
-        </a>
+        </Link>
     );
 }
 
@@ -430,11 +432,11 @@ export function Templates({ items, note }: { items: Template[]; note: string }) 
 }
 
 /** Tanya jawab: judul + ajakan chat di kiri (menempel), daftar di kanan. `name` = hanya satu jawaban terbuka. */
-export function Faq({ title, items, aside }: { title: string; items: Qa[]; aside: ReactNode }) {
+export function Faq({ title, items, aside }: { title?: string; items: Qa[]; aside: ReactNode }) {
     return (
         <div className="ec-faq-wrap">
             <div className="side">
-                <h2>{title}</h2>
+                {title && <h2>{title}</h2>}
                 {aside}
             </div>
             <div className="ec-faq">

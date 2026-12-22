@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Semua gerak landing Exa Commerce. Pola Fashora: satu sekuens masuk di hero, sisanya statis (plus status: studi kasus, bar, carousel HP).
@@ -11,6 +12,8 @@ const DESK = "(min-width: 960px)";
 const MOTION = "(prefers-reduced-motion: no-preference)";
 
 export function Motion({ rootId }: { rootId: string }) {
+    // Dipasang di layout situs (multi halaman): semua pengikat dibuat ulang setiap kali pindah halaman.
+    const pathname = usePathname();
     useEffect(() => {
         const root = document.getElementById(rootId);
         if (!root) return;
@@ -74,6 +77,11 @@ export function Motion({ rootId }: { rootId: string }) {
 
             /* Satu momen gerak (pola Fashora): hero masuk berurutan saat halaman dibuka. Bagian bawah statis. */
             mm.add(MOTION, () => {
+                // Hanya beranda yang punya hero; halaman lain tidak dianimasikan (pola Fashora: satu momen gerak).
+                if (!root.querySelector("[data-hero]")) {
+                    root.classList.add("js-motion");
+                    return () => root.classList.remove("js-motion");
+                }
                 const h1 = root.querySelector<HTMLElement>("[data-hero] h1");
                 const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
                 tl.from("[data-top]", { y: -24, opacity: 0, duration: 0.8 }, 0);
@@ -113,7 +121,7 @@ export function Motion({ rootId }: { rootId: string }) {
             stopCarousel();
             cleanup();
         };
-    }, [rootId]);
+    }, [rootId, pathname]);
 
     return null;
 }

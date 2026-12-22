@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { waHref } from "@/lib/whatsapp";
+import { waHref } from "../_lib/whatsapp";
 
 /**
  * Tautan WhatsApp dengan pesan terisi. `cta` menandai posisi tombol untuk tracking

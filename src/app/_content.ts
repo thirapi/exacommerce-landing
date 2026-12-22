@@ -439,3 +439,172 @@ export const PLANS = {
 export const LP_STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };
 
 
+/* ───────── Situs multi halaman (pola expatify.co.id) ─────────
+   Header: Layanan, Harga, Hasil kerja ▾, Tentang ▾, Kontak + tombol WhatsApp. Setiap halaman berakhir dengan ajakan
+   ke /kontak atau WhatsApp. Isi halaman memakai fakta yang sudah ada di file ini; jangan menambah klaim tanpa data. */
+
+export type NavLink = { href: string; label: string; d?: string };
+export type NavItem = NavLink | { label: string; children: NavLink[] };
+
+export const SITE_NAV: NavItem[] = [
+    { href: "/layanan", label: "Layanan" },
+    { href: "/harga", label: "Harga" },
+    {
+        label: "Hasil kerja",
+        children: [
+            { href: "/situs-klien", label: "Situs klien", d: "Lima website klien yang sudah tayang" },
+            { href: "/studi-kasus", label: "Studi kasus", d: "Cara kami membangun website klien" },
+        ],
+    },
+    {
+        label: "Tentang",
+        children: [
+            { href: "/tentang", label: "Tentang kami", d: "Tim resmi Exantara" },
+            { href: "/tanya-jawab", label: "Tanya jawab", d: "Jawaban untuk pertanyaan umum" },
+        ],
+    },
+    { href: "/kontak", label: "Kontak" },
+];
+
+/** Beranda: empat pintu masuk (padanan "Why Choose Us?" Expatify), lalu ajakan "kebutuhan lain". */
+export const HOME = {
+    tilesTitle: "Mulai dari mana?",
+    tilesLead: "Pilih yang paling sesuai dengan kebutuhan Anda sekarang.",
+    tiles: [
+        { href: "/layanan", t: "Website & toko online baru", d: "Desain, domain, toko, input produk, dan pelatihan. Kami yang kerjakan.", cta: "Lihat layanan" },
+        { href: "/harga", t: "Satu paket, harga jelas", d: `${PRICE.amount} untuk tahun pertama, ${PRICE.renewal} per tahun berikutnya.`, cta: "Lihat harga" },
+        { href: "/situs-klien", t: "Lihat hasil kerja kami", d: "Kunjungi website klien yang sudah tayang dan nilai sendiri hasilnya.", cta: "Lihat situs klien" },
+        { href: "/tanya-jawab", t: "Masih ada pertanyaan?", d: "Lama pengerjaan, domain, biaya, dan hal lain yang sering ditanyakan.", cta: "Baca tanya jawab" },
+    ],
+    caseLink: "Baca studi kasus lengkap",
+    sitesLink: "Lihat semua situs klien",
+    packageLink: "Lihat isi paket",
+    other: { title: "Kebutuhan Anda berbeda?", lead: "Ceritakan usaha dan kebutuhan Anda. Kami bantu cari jalan yang paling pas.", cta: "Ceritakan kebutuhan Anda" },
+};
+
+/** /layanan */
+export const SERVICES_PAGE = {
+    title: "Layanan Exa Commerce",
+    lead: "Kami membangun website dan toko online usaha Anda di platform Exantara, lalu merawatnya setelah tayang. Anda cukup menyiapkan materi.",
+    metaDescription: "Jasa pembuatan website & toko online dari tim resmi Exantara: desain sesuai merek, toko online, domain .com, hosting, input produk, pelatihan, dan perawatan.",
+    listTitle: "Yang kami kerjakan",
+    list: [
+        { t: "Desain sesuai merek", d: "Halaman dirancang dari logo, warna, foto, dan produk Anda, bukan templat mentah." },
+        { t: "Website & toko online", d: "Katalog produk, keranjang belanja, transfer bank & QRIS, dan ongkir yang dihitung otomatis." },
+        { t: "Domain, hosting & keamanan", d: "Domain .com, server, dan keamanan kami pasang lalu kami rawat." },
+        { t: "Banyak bahasa & mudah dicari", d: "Tampil hingga 10 bahasa, dengan SEO dasar dan Google Search Console." },
+        { t: "Input konten & pelatihan", d: "Produk awal kami masukkan, lalu tim Anda dilatih sekitar 2 jam." },
+        { t: "Perawatan setelah tayang", d: "Situs tetap kami rawat. Anda tinggal fokus menerima pesanan." },
+    ] as Item[],
+    afterTitle: "Setelah tayang, Anda yang pegang kendali",
+    afterLead: "Semua alat di bawah ini sudah termasuk paket, dan bisa dipakai tim Anda sendiri.",
+    ctaTitle: "Siap mulai?",
+    ctaLead: "Lihat harga paket, atau ceritakan kebutuhan Anda lebih dulu.",
+    consult: "Konsultasi gratis via WhatsApp",
+    priceLink: "Lihat harga paket",
+};
+
+/** /harga */
+export const PRICE_PAGE = {
+    metaDescription: `Satu paket website & toko online: ${PRICE.amount} untuk tahun pertama (kurang dari Rp9 ribu per hari), ${PRICE.renewal} per tahun berikutnya. Domain, hosting, dan pemeliharaan sudah termasuk.`,
+    faqTitle: "Soal biaya",
+    unsure: { title: "Belum yakin paket ini cocok?", lead: "Ceritakan usaha Anda. Kami bantu menilai apakah paket ini pas, tanpa kewajiban.", cta: "Konsultasi dulu" },
+};
+
+/** /situs-klien (padanan "Built by expatify") */
+export const SITES_PAGE = {
+    title: "Situs klien",
+    lead: "Website yang sudah kami bangun dan sedang dipakai klien. Semuanya berjalan di platform Exantara; kunjungi dan nilai sendiri hasilnya.",
+    metaDescription: "Website klien yang dibangun Exa Commerce: Coco Katapiang, Hancoco, SPJ Teak Furniture, Kokitopia, dan Java Management.",
+    cta: { title: "Website Anda berikutnya?", lead: "Ceritakan usaha Anda, kami rekomendasikan arah desain yang paling pas.", wa: "Diskusikan desain", contact: "Ceritakan kebutuhan Anda" },
+};
+
+/** /studi-kasus */
+export const CASES_PAGE = {
+    title: "Studi kasus",
+    lead: "Cara kami membangun website klien, dari kebutuhan usahanya sampai yang bisa dilakukan pembelinya sekarang.",
+    metaDescription: "Studi kasus Exa Commerce: bagaimana website dan toko online klien dibangun di platform Exantara.",
+    read: "Baca studi kasus",
+    sitesLink: "Lihat semua situs klien",
+};
+
+/** /studi-kasus/coco-katapiang */
+export const COCO_CASE = {
+    slug: "coco-katapiang",
+    client: "Coco Katapiang",
+    title: CASE.title,
+    body: CASE.body,
+    tags: CASE.tags,
+    domain: CASE.link,
+    img: CASE.img,
+    imgAlt: CASE.imgAlt,
+    metaDescription: "Studi kasus Exa Commerce: website dua bahasa Coco Katapiang dengan toko, permintaan penawaran, dan dasbor pengunjung.",
+    servicesTitle: "Yang kami kerjakan",
+    visit: "Kunjungi cocokatapiang.com",
+    stepsTitle: "Yang bisa dilakukan pembeli sekarang",
+    ctaTitle: "Ingin website seperti ini?",
+    ctaLead: "Ceritakan usaha Anda. Kami tunjukkan bagaimana website Anda bisa bekerja.",
+    contact: "Ceritakan kebutuhan Anda",
+};
+
+/** /tentang (padanan "Meet Our Team"; tanpa daftar tim karena belum ada data yang boleh ditampilkan) */
+export const ABOUT_PAGE = {
+    title: "Tentang Exa Commerce",
+    lead: "Exa Commerce adalah tim resmi Exantara yang mengerjakan website & toko online untuk usaha di semua sektor, dari desain sampai perawatan setelah tayang.",
+    metaDescription: "Exa Commerce adalah tim resmi Exantara yang membangun dan merawat website & toko online untuk usaha Indonesia.",
+    howTitle: "Cara kami bekerja",
+    how: [
+        { t: "Satu paket, harga jelas", d: `${PRICE.amount} untuk tahun pertama, sudah termasuk toko online, domain, hosting, dan pemeliharaan. Tidak ada biaya tersembunyi.` },
+        { t: "Di platform kami sendiri", d: "Website dibangun di Exantara, platform yang kami kembangkan, jadi perbaikan dan pembaruan tidak bergantung pada pihak lain." },
+        { t: "Mendampingi setelah tayang", d: "Tim Anda kami latih sampai bisa mengubah isi sendiri, dan situsnya tetap kami rawat." },
+    ] as Item[],
+    sitesLink: "Lihat website yang sudah kami bangun",
+    cta: { title: "Mari bekerja sama", lead: "Ceritakan usaha Anda. Konsultasi pertama gratis, tanpa kewajiban.", contact: "Ke halaman kontak" },
+};
+
+/** /tanya-jawab */
+export const FAQ_PAGE = {
+    title: "Tanya jawab",
+    lead: "Jawaban untuk pertanyaan yang paling sering kami terima. Belum terjawab? Tanyakan langsung lewat WhatsApp.",
+    metaDescription: "Tanya jawab seputar jasa pembuatan website & toko online Exa Commerce: lama pengerjaan, domain, biaya, bahasa, dan toko online.",
+    form: "Isi formulir kontak",
+};
+
+/** /kontak: formulir yang membuka WhatsApp dengan pesan terisi (tanpa server, tidak ada data yang disimpan). */
+export const CONTACT_PAGE = {
+    title: "Kontak",
+    lead: "Ceritakan usaha dan kebutuhan Anda. Formulir ini membuka WhatsApp dengan pesan yang sudah terisi, jadi tim kami bisa langsung membalas.",
+    metaDescription: "Hubungi tim Exa Commerce lewat WhatsApp untuk konsultasi gratis pembuatan website & toko online.",
+    direct: "Hubungi langsung",
+    team: "Tim Exantara",
+    nextTitle: "Setelah Anda mengirim",
+    next: [
+        { t: "WhatsApp terbuka", d: "Pesan berisi data dari formulir sudah terisi. Tinggal tekan kirim." },
+        { t: "Tim kami membalas", d: "Kami pelajari usaha dan kebutuhan Anda." },
+        { t: "Konsultasi gratis", d: "Kami rekomendasikan desain dan langkah berikutnya, tanpa kewajiban." },
+    ] as Item[],
+    form: {
+        title: "Mulai percakapan",
+        name: "Nama Anda",
+        business: "Nama usaha",
+        sector: "Bidang usaha",
+        sectorHint: "Misalnya kopi, furnitur, fesyen",
+        need: "Yang Anda butuhkan",
+        needs: ["Website & toko online baru", "Memperbarui website yang sudah ada", "Tanya harga & paket", "Lainnya"],
+        domain: "Sudah punya domain?",
+        domains: ["Belum", "Sudah"],
+        message: "Ceritakan sedikit tentang kebutuhan Anda",
+        messageHint: "Produk yang dijual, target pembeli, atau tenggat waktu",
+        submit: "Kirim lewat WhatsApp",
+        note: "Tidak ada data yang disimpan di halaman ini. Pesan dikirim dari WhatsApp Anda sendiri.",
+        required: "Wajib diisi",
+    },
+};
+
+export const SITE_FOOTER = {
+    cols: [
+        { title: "Layanan", links: [{ href: "/layanan", label: "Layanan" }, { href: "/harga", label: "Harga" }, { href: "/situs-klien", label: "Contoh desain" }] },
+        { title: "Hasil kerja", links: [{ href: "/situs-klien", label: "Situs klien" }, { href: "/studi-kasus", label: "Studi kasus" }] },
+        { title: "Perusahaan", links: [{ href: "/tentang", label: "Tentang kami" }, { href: "/tanya-jawab", label: "Tanya jawab" }, { href: "/kontak", label: "Kontak" }] },
+    ],
+};

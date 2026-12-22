@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import "@/styles/marquee.css";
+import "../_styles/marquee.css";
 
 /** Tanda Exantara (putih) sebagai pemisah default. */
 export function ExantaraMark() {
