@@ -1,8 +1,0 @@
-node_modules
-.next
-design
-.git
-.env*
-!.env.example
-Dockerfile
-README.md

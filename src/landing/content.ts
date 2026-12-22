@@ -7,17 +7,17 @@
 // Jangan menambah testimoni, angka, atau kelangkaan yang tidak ada datanya.
 
 import type { StaticImageData } from "next/image";
-import cocoImg from "../../../public/assets/exacommerce/coco.webp";
-import dashboardImg from "../../../public/assets/exacommerce/dashboard.webp";
-import editorImg from "../../../public/assets/exacommerce/editor.webp";
-import heroImg from "../../../public/assets/exacommerce/hero.webp";
-import includedImg from "../../../public/assets/exacommerce/included.webp";
-import mobileImg from "../../../public/assets/exacommerce/mobile.webp";
-import havenImg from "../../../public/assets/exacommerce/tpl-haven.webp";
-import kopiteraImg from "../../../public/assets/exacommerce/tpl-kopitera.webp";
-import nexusImg from "../../../public/assets/exacommerce/tpl-nexus.webp";
-import silkImg from "../../../public/assets/exacommerce/tpl-silkstone.webp";
-import eliteImg from "../../../public/assets/exacommerce/tpl-elitebrew.webp";
+import cocoImg from "../../public/assets/exacommerce/coco.webp";
+import dashboardImg from "../../public/assets/exacommerce/dashboard.webp";
+import editorImg from "../../public/assets/exacommerce/editor.webp";
+import heroImg from "../../public/assets/exacommerce/hero.webp";
+import includedImg from "../../public/assets/exacommerce/included.webp";
+import mobileImg from "../../public/assets/exacommerce/mobile.webp";
+import havenImg from "../../public/assets/exacommerce/tpl-haven.webp";
+import kopiteraImg from "../../public/assets/exacommerce/tpl-kopitera.webp";
+import nexusImg from "../../public/assets/exacommerce/tpl-nexus.webp";
+import silkImg from "../../public/assets/exacommerce/tpl-silkstone.webp";
+import eliteImg from "../../public/assets/exacommerce/tpl-elitebrew.webp";
 
 export type Item = { t: string; d: string };
 export type Qa = { q: string; a: string };
@@ -206,18 +206,18 @@ export const STICKY = { title: "Rp2.999.999", sub: "Tahun pertama, semua termasu
    Fakta tetap dari konstanta di atas. Aturan sesi 19 Nov tetap berlaku: tanpa "by Exantara" di header,
    tanpa footer (ditutup marquee tagline), harga ditampilkan per hari, stabilo biru-ungu untuk kalimat penting. */
 
-import heroMiringImg from "../../../public/assets/exacommerce/hero/beranda-miring.webp";
-import heroKartuImg from "../../../public/assets/exacommerce/hero/kartu.webp";
-import heroMintaImg from "../../../public/assets/exacommerce/hero/minta.webp";
-import heroProdukImg from "../../../public/assets/exacommerce/hero/produk.webp";
-import etalaseBahasaImg from "../../../public/assets/exacommerce/etalase/1-dua-bahasa.webp";
-import etalaseKatalogImg from "../../../public/assets/exacommerce/etalase/2-katalog.webp";
-import etalasePermintaanImg from "../../../public/assets/exacommerce/etalase/3-permintaan.webp";
-import siteCocoImg from "../../../public/assets/exacommerce/live/site-coco.webp";
-import siteHancocoImg from "../../../public/assets/exacommerce/live/site-hancoco.webp";
-import siteJmImg from "../../../public/assets/exacommerce/live/site-jm.webp";
-import siteKokitopiaImg from "../../../public/assets/exacommerce/live/site-kokitopia.webp";
-import siteSpjImg from "../../../public/assets/exacommerce/live/site-spj.webp";
+import heroMiringImg from "../../public/assets/exacommerce/hero/beranda-miring.webp";
+import heroKartuImg from "../../public/assets/exacommerce/hero/kartu.webp";
+import heroMintaImg from "../../public/assets/exacommerce/hero/minta.webp";
+import heroProdukImg from "../../public/assets/exacommerce/hero/produk.webp";
+import etalaseBahasaImg from "../../public/assets/exacommerce/etalase/1-dua-bahasa.webp";
+import etalaseKatalogImg from "../../public/assets/exacommerce/etalase/2-katalog.webp";
+import etalasePermintaanImg from "../../public/assets/exacommerce/etalase/3-permintaan.webp";
+import siteCocoImg from "../../public/assets/exacommerce/live/site-coco.webp";
+import siteHancocoImg from "../../public/assets/exacommerce/live/site-hancoco.webp";
+import siteJmImg from "../../public/assets/exacommerce/live/site-jm.webp";
+import siteKokitopiaImg from "../../public/assets/exacommerce/live/site-kokitopia.webp";
+import siteSpjImg from "../../public/assets/exacommerce/live/site-spj.webp";
 
 export const NAV = [
     { href: "#platform", label: "Platform" },
@@ -439,5 +439,3 @@ export const PLANS = {
 export const LP_STICKY = { title: "Kurang dari Rp9rb\u2011an/hari", label: "Konsultasi gratis" };
 
 
-/** Kontak sales sesuai PDF. Landing publik memakai nomor tim Exantara (WA_NUMBER); proposal memakai sales dari ref (penawaran/_data.ts). */
-export const SALES = { name: "Syahrul Hanafi", whatsapp: "6285156497078" };

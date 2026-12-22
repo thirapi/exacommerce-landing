@@ -2,17 +2,18 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { WaLink } from "@/components/wa-link";
 import { rich } from "@/lib/rich";
-import type { Qa, ShowStep, SiteCard, Template } from "./_content";
+import markImg from "../../public/assets/exacommerce-mark.svg";
+import type { Qa, ShowStep, SiteCard, Template } from "./content";
 
 // Komponen landing Exa Commerce, sistem visual mengikuti Fashora (thirapi.github.io/fashora-landing):
 // putih + panel abu-kebiruan bersudut besar, judul Inter 500 rapat, satu aksen biru Exantara, tombol pil.
 // Semua kelas di bawah .ec (styles/exacommerce.css). Proposal /penawaran tetap memakai _ui.tsx.
-// Semua komponen di sini statis; gerak ditambahkan oleh _motion/* lewat data-attribute.
+// Semua komponen di sini statis; gerak ditambahkan oleh motion.tsx lewat data-attribute.
 
 export function Brand() {
     return (
         <a className="ec-brand" href="#top" aria-label="Exa Commerce, ke atas">
-            <Image src="/assets/exacommerce-mark.svg" alt="" width={28} height={28} />
+            <Image src={markImg} alt="" width={28} height={28} />
             <span translate="no">Exa Commerce</span>
         </a>
     );

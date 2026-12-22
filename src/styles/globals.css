@@ -1,4 +1,4 @@
-/* Hanya yang memang global. Gaya halaman ada di letter.css / product.css (ter-scope). */
+/* Hanya yang memang global. Gaya landing ada di exacommerce.css (ter-scope di .ec). */
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: #ffffff; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
