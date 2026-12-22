@@ -16,7 +16,7 @@ export default function KontakPage() {
     return (
         <>
             <PageHero title={CONTACT_PAGE.title} lead={CONTACT_PAGE.lead} />
-            <section className="ec-sec tight">
+            <section className="ec-sec tight" data-no-sticky>
                 <div className="ec-wrap ec-contact">
                     <div className="info">
                         <div className="direct">

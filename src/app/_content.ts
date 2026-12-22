@@ -565,7 +565,7 @@ export const ABOUT_PAGE = {
 /** /tanya-jawab */
 export const FAQ_PAGE = {
     title: "Tanya jawab",
-    lead: "Jawaban untuk pertanyaan yang paling sering kami terima. Belum terjawab? Tanyakan langsung lewat WhatsApp.",
+    lead: "Jawaban untuk pertanyaan yang paling sering kami terima soal pengerjaan, domain, biaya, dan toko online.",
     metaDescription: "Tanya jawab seputar jasa pembuatan website & toko online Exa Commerce: lama pengerjaan, domain, biaya, bahasa, dan toko online.",
     form: "Isi formulir kontak",
 };
@@ -590,7 +590,7 @@ export const CONTACT_PAGE = {
         sector: "Bidang usaha",
         sectorHint: "Misalnya kopi, furnitur, fesyen",
         need: "Yang Anda butuhkan",
-        needs: ["Website & toko online baru", "Memperbarui website yang sudah ada", "Tanya harga & paket", "Lainnya"],
+        needs: ["Website & toko online baru", "Perbarui website lama", "Tanya harga & paket", "Lainnya"],
         domain: "Sudah punya domain?",
         domains: ["Belum", "Sudah"],
         message: "Ceritakan sedikit tentang kebutuhan Anda",

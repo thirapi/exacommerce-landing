@@ -29,13 +29,18 @@ export function Motion({ rootId }: { rootId: string }) {
 
             const mm = gsap.matchMedia(root);
 
-            /* Bar bawah HP: sembunyi selama hero masih terlihat (status, bukan animasi). */
+            /* Bar bawah HP: sembunyi selama kepala halaman masih terlihat (status, bukan animasi). Berlaku di semua halaman:
+               beranda memakai hero ([data-hero]), halaman lain kepala halaman (.ec-page-hero). Halaman yang sudah punya
+               ajakan WhatsApp sendiri sepanjang layar (formulir /kontak, [data-no-sticky]) tidak menampilkan bar sama sekali. */
             const sticky = root.querySelector<HTMLElement>("[data-sticky]");
-            const hero = root.querySelector<HTMLElement>("[data-hero]");
+            const hero = root.querySelector<HTMLElement>("[data-hero], .ec-page-hero");
+            const noSticky = !!root.querySelector("[data-no-sticky]");
             // IntersectionObserver, bukan ScrollTrigger: trigger ini tidak lepas di mode reduced motion sehingga bar tak pernah muncul.
-            // Area pengamatan = 70% bawah layar; bar sembunyi selama bagian bawah hero masih di bawah 30% tinggi layar.
+            // Area pengamatan = 70% bawah layar; bar sembunyi selama bagian bawah kepala halaman masih di bawah 30% tinggi layar.
             let io: IntersectionObserver | undefined;
-            if (sticky && hero) {
+            if (sticky && noSticky) {
+                sticky.classList.add("hide");
+            } else if (sticky && hero) {
                 sticky.classList.add("hide");
                 io = new IntersectionObserver(([e]) => sticky.classList.toggle("hide", e.isIntersecting), { rootMargin: "-30% 0px 0px 0px" });
                 io.observe(hero);
