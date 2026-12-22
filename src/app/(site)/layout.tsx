@@ -8,7 +8,8 @@ import { ExaCommerceMark, StickyBar, WaBtn } from "../_landing";
 import { SiteFooter, SiteHeader } from "../_site";
 import { Motion } from "../_motion/motion";
 import { platformUrl, siteMetadata, TRACK_EVENT } from "../_lib/env";
-import { formatWhatsapp, WA_NUMBER } from "../_lib/whatsapp";
+import { WA_NUMBER } from "../_lib/whatsapp";
+import { ScrollToTop } from "../_nav";
 import "../_styles/exacommerce.css";
 
 // Kerangka semua halaman situs Exa Commerce (pola expatify.co.id): header dengan dropdown, isi halaman,
@@ -29,6 +30,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <div className={`ec ${inter.variable}`} id="top">
             <Tracker event={TRACK_EVENT} />
             <Motion rootId="top" />
+            <ScrollToTop />
             <SiteHeader nav={SITE_NAV} wa={wa} waMessage={WA.hero} />
             <main>{children}</main>
             <div className="ec-end">
@@ -41,7 +43,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                     {
                         title: FOOTER.contactTitle,
                         links: [
-                            { href: `https://wa.me/${wa}`, label: formatWhatsapp(wa), external: true, cta: "footer-number" },
                             { href: "/kontak", label: FOOTER.consult },
                             { href: platformUrl("/"), label: PLATFORM.link, external: true },
                         ],

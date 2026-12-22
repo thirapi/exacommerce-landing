@@ -98,3 +98,19 @@ export function MobileMenu({ items, cta }: { items: NavItem[]; cta: ReactNode })
         </details>
     );
 }
+
+/** Kembali ke atas setiap pindah halaman (Next hanya menggulir sampai segmen baru terlihat, bukan ke paling atas).
+ *  Render pertama dilewati supaya tautan bertanda #anchor dan pemulihan posisi saat "Kembali" tetap jalan. */
+export function ScrollToTop() {
+    const pathname = usePathname();
+    const first = useRef(true);
+    useEffect(() => {
+        if (first.current) {
+            first.current = false;
+            return;
+        }
+        if (window.location.hash) return;
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, [pathname]);
+    return null;
+}
